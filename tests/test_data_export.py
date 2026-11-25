@@ -100,3 +100,21 @@ def test_candidates_filter(tmp_path):
     repos = pd.concat([_read(tmp_path, "repositories", s) for s in ("train",)])
     assert sorted(repos["full_name"]) == ["o/a", "o/b", "p/x"]
     assert not (tmp_path / "out" / "data" / "repositories" / "validation.parquet").exists()
+
+
+def test_attr_states_reqs_and_card(tmp_path):
+    args = _setup(tmp_path)
+    at = tmp_path / "attr"
+    at.mkdir()
+    rows = [{"repo": "o/a", "gen_key": "g1", "label": 0}, {"repo": "o/c", "gen_key": "g2", "label": 1}]
+    (at / "m_attr.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    np.save(at / "m_attr.npy", np.ones((2, 3, 4), dtype=np.float16))
+    envs = tmp_path / "envs"
+    (envs / "o__a").mkdir(parents=True)
+    (envs / "o__a" / "reqs.txt").write_text("pkg==1.0\n")
+    main([*args, "--attr", str(at), "--reqs", str(envs)])
+    assert np.load(tmp_path / "out" / "attr_states" / "m.npy").shape == (1, 3, 4)
+    assert list(_read(tmp_path, "attr_states", "train")["gen_key"]) == ["g1"]
+    assert (tmp_path / "out" / "envs" / "o__a.txt").read_text() == "pkg==1.0\n"
+    card = (tmp_path / "out" / "README.md").read_text()
+    assert "config_name: attr_states" in card and "config_name: envs" not in card

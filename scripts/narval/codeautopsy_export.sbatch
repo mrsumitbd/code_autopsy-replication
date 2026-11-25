@@ -36,5 +36,7 @@ python -m rg5.data.export --repos study/repos.csv --pilot pilot/repos.csv \
     --table labels=study/labels_pool.jsonl --table labels=study/labels_test_release.jsonl \
     --table labels=study/labels_dev_release.jsonl \
     --replay $W/pool/replay --replay $W/rq1/test/replay --replay $W/rq1/dev/replay \
+    --table gen_labels=$W/pool/attrprobe/labels.jsonl --attr $W/pool/attrprobe \
+    --reqs $W/study/envs \
     --candidates $W/study/candidates --out "$OUT"
-du -sh "$OUT"; ls -R "$OUT" | head -60
+du -sh "$OUT"; ls "$OUT" "$OUT"/data
