@@ -147,7 +147,13 @@ All paths below are relative to `$RG5_WORK` (default `$SCRATCH/rg5`).
    sbatch scripts/narval/codeautopsy_attr_probe.sbatch
    ```
 
-8. **Export**
+8. **Harness example** (steering on the test split, judged by the tests)
+   ```bash
+   sbatch scripts/narval/codeautopsy_steer_demo.sbatch     # 4 arms: control and 1, 2, 4 class gaps
+   sbatch --array=0-$((N-1))%100 scripts/narval/codeautopsy_steer_eval.sbatch
+   ```
+
+9. **Export**
    ```bash
    sbatch scripts/narval/codeautopsy_export.sbatch
    ```
