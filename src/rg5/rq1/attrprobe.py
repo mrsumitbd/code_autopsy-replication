@@ -40,8 +40,10 @@ from __future__ import annotations
 import argparse
 import ast
 import builtins
+import functools
 import gzip
 import importlib
+import importlib.util
 import json
 import sys
 import textwrap
@@ -197,6 +199,47 @@ def _stdlib(dotted: str) -> bool:
     return dotted.split(".")[0] in sys.stdlib_module_names
 
 
+IMPORTS = "\0imports"  # binding key for the dotted modules a file imports
+
+
+def _stdlib_submodule(dotted: str) -> bool:
+    """True if `dotted` names a submodule of a standard-library package (urllib.request).
+    Such an attribute exists only if something imports the submodule, so the parent
+    module's attributes say nothing about it."""
+    if not _stdlib(dotted) or "." not in dotted:
+        return False
+    try:
+        return importlib.util.find_spec(dotted) is not None
+    except (ImportError, ValueError):
+        return False
+
+
+@functools.cache
+def _parent_exposes(parent: str, attr: str) -> bool:
+    """Whether a fresh interpreter has `parent.attr` right after `import parent` (os.path:
+    yes; urllib.request: no). Checked in a subprocess, because this process may already
+    have imported the submodule for another reason."""
+    import subprocess
+
+    code = f"import {parent}; print(hasattr({parent}, {attr!r}))"
+    p = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True,
+                       timeout=60, check=False)  # fmt: skip
+    return p.stdout.strip() == "True"
+
+
+def imported_modules(tree: ast.Module) -> set[str]:
+    """Dotted module names a file imports (`import a.b` gives a.b; `from a import b` gives
+    a.b too, since b may be a submodule)."""
+    out: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            out.update(a.name for a in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+            out.add(node.module)
+            out.update(f"{node.module}.{a.name}" for a in node.names if a.name != "*")
+    return out
+
+
 def file_bindings(tree: ast.Module, rel: str) -> dict[str, tuple[str, str]]:
     """Name -> ('module', dotted), ('from', 'mod:name') or ('class', name) for the imports
     and classes of a file. A name bound two different ways (e.g. `import datetime` and
@@ -250,6 +293,8 @@ def label_attr(idx: RepoIndex, binding: dict, enclosing: ast.ClassDef | None,
         sub = idx.module_file(f"{mod}.{name}" if mod else name)
         if sub is not None:
             kind, what = "module", f"{mod}.{name}" if mod else name
+        elif _stdlib_submodule(f"{mod}.{name}"):
+            kind, what = "module", f"{mod}.{name}"
         else:
             defs = idx.classes().get(name, [])
             if len(defs) == 1 and idx.module_file(mod) is not None:
@@ -275,6 +320,13 @@ def label_attr(idx: RepoIndex, binding: dict, enclosing: ast.ClassDef | None,
                 return "repo_module", 1
             return "repo_module", None if open_ended else 0
         if _stdlib(what):
+            if _stdlib_submodule(f"{what}.{attr}"):  # e.g. urllib.request, os.path
+                sub = f"{what}.{attr}"
+                imported = binding.get(IMPORTS, set())
+                if _parent_exposes(what, attr) or any(
+                        m == sub or m.startswith(sub + ".") for m in imported):  # fmt: skip
+                    return "stdlib", 1
+                return "stdlib", None  # may be imported elsewhere at run time: undecidable
             try:
                 return "stdlib", int(hasattr(importlib.import_module(what), attr))
             except Exception:  # noqa: BLE001
@@ -293,6 +345,7 @@ def label_target(idx: RepoIndex, target: dict, code: str) -> list[dict]:
         return []
     both = ast.Module(body=list(file_tree.body) + list(gen_tree.body), type_ignores=[])
     binding = file_bindings(both, target["file"])
+    binding[IMPORTS] = imported_modules(both)
     enclosing: ast.ClassDef | None = None
     owner = target["qualname"].split(".")[0] if "." in target["qualname"] else None
     gen_class = next((n for n in gen_tree.body if isinstance(n, ast.ClassDef)), None)
@@ -446,13 +499,80 @@ def capture(args) -> None:
                       "missing": sum(m["label"] == 0 for m in meta)}))  # fmt: skip
 
 
+def realign(args) -> None:
+    """Carry captured states over to a new labels.jsonl after a labelling-rule change,
+    without a GPU. Capture writes one state per old label row, in (gen_key, part) order and
+    label-file order within a generation (rows whose token cannot be found are skipped), so
+    the old rows are matched to the captured ones in that order. A row the new labels keep
+    takes its new label; a row they drop is dropped; a new row with no captured state is
+    listed in <model>_attr_uncaptured.jsonl."""
+    import numpy as np
+
+    def key(r):
+        return r["gen_key"], r.get("part"), r["line_index"], r["col_start"]
+
+    old = [r for r in _rows(args.old_labels) if r["model"] == args.model]
+    new = {key(r): r for r in _rows(args.labels) if r["model"] == args.model}
+    by_gen: dict[str, list[dict]] = {}
+    for gk, part in sorted({(r["gen_key"], r["part"]) for r in old}):
+        by_gen.setdefault(gk, []).extend(r for r in old if (r["gen_key"], r["part"]) == (gk, part))
+    meta = [json.loads(ln) for ln in (args.old_dir / f"{args.model}_attr.jsonl").open()]
+    X = np.load(args.old_dir / f"{args.model}_attr.npy", mmap_mode="r")
+    assert len(meta) == X.shape[0]
+    rows_at, i = [], 0  # old label row for each captured state
+    while i < len(meta):
+        gk = meta[i]["gen_key"]
+        cands, j = by_gen[gk], i
+        while j < len(meta) and meta[j]["gen_key"] == gk:
+            j += 1
+        c = 0
+        for m in meta[i:j]:  # greedy subsequence match on what capture copied over
+            while (cands[c]["attr"], cands[c]["base_kind"], cands[c]["label"]) != (
+                    m["attr"], m["base_kind"], m["label"]):  # fmt: skip
+                c += 1
+            rows_at.append(cands[c])
+            c += 1
+        i = j
+    assert len(rows_at) == len(meta)
+    keep, seen = [], set()
+    for n, r in enumerate(rows_at):
+        nr = new.get(key(r))
+        seen.add(key(r))
+        if nr is not None:
+            keep.append(n)
+            meta[n] |= {"base_kind": nr["base_kind"], "label": nr["label"]}
+    args.out.mkdir(parents=True, exist_ok=True)
+    out = np.lib.format.open_memmap(args.out / f"{args.model}_attr.npy", mode="w+",
+                                    dtype=X.dtype, shape=(len(keep), *X.shape[1:]))  # fmt: skip
+    for s in range(0, len(keep), 2048):
+        out[s : s + 2048] = X[keep[s : s + 2048]]
+    out.flush()
+    with (args.out / f"{args.model}_attr.jsonl").open("w") as f:
+        for n in keep:
+            f.write(json.dumps(meta[n]) + "\n")
+    unc = [r for k, r in new.items() if k not in seen]
+    with (args.out / f"{args.model}_attr_uncaptured.jsonl").open("w") as f:
+        for r in unc:
+            f.write(json.dumps(r) + "\n")
+    changed = sum(1 for n in keep if meta[n]["label"] != rows_at[n]["label"])
+    print(json.dumps({"model": args.model, "old": len(meta), "kept": len(keep),
+                      "dropped": len(meta) - len(keep), "label_changed": changed,
+                      "uncaptured_new_rows": len(unc)}))  # fmt: skip
+
+
 # ----------------------------------------------------------------------------- probe
 
 
 def probe(args) -> None:
     import numpy as np
 
-    from rg5.rq1.early import auroc, cluster_bootstrap_diff, cv_auroc, fit_predict, group_folds
+    from rg5.rq1.early import (
+        auroc,
+        cluster_bootstrap_diff,
+        cv_auroc,
+        fit_predict,
+        group_folds,
+    )
 
     X = np.load(args.out / f"{args.model}_attr.npy", mmap_mode="r")  # [N, L, d]
     meta = [json.loads(ln) for ln in (args.out / f"{args.model}_attr.jsonl").open()]
@@ -547,6 +667,12 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--gens", type=Path, required=True)
     c.add_argument("--out", type=Path, default=Path("runs/rq1/attrprobe"))
     c.add_argument("--limit", type=int)
+    r = sub.add_parser("realign", help="carry captured states over to new labels (CPU)")
+    r.add_argument("--model", required=True)
+    r.add_argument("--old-labels", type=Path, required=True)
+    r.add_argument("--labels", type=Path, required=True)
+    r.add_argument("--old-dir", type=Path, required=True, help="dir with the captured states")
+    r.add_argument("--out", type=Path, required=True)
     q = sub.add_parser("probe")
     q.add_argument("--model", required=True)
     q.add_argument("--out", type=Path, default=Path("runs/rq1/attrprobe"))
@@ -558,7 +684,7 @@ def main(argv: list[str] | None = None) -> None:
     q.add_argument("--exclude-targets", type=Path, help="csv with a target_id column to drop")
     q.add_argument("--tag", default="", help="suffix for the output file")
     args = p.parse_args(argv)
-    {"label": label, "capture": capture, "probe": probe}[args.cmd](args)
+    {"label": label, "capture": capture, "realign": realign, "probe": probe}[args.cmd](args)
 
 
 if __name__ == "__main__":

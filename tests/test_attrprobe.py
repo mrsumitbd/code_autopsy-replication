@@ -1,5 +1,7 @@
+import json
 from pathlib import Path
 
+from rg5.rq1 import attrprobe
 from rg5.rq1.attrprobe import RepoIndex, label_target
 
 BASE = """
@@ -66,3 +68,90 @@ def test_unknown_when_base_is_external(tmp_path):
     (tmp_path / "x").mkdir()
     got = _labels(tmp_path, "Ext.go", "def go(self):\n    self.anything\n")
     assert got["anything"] == ("self", None)
+
+
+def test_stdlib_submodule_needs_import(tmp_path):
+    from rg5.rq1.attrprobe import RepoIndex, label_target
+
+    (tmp_path / "m.py").write_text("import urllib.request\nimport json\n\ndef f():\n    pass\n")
+    idx = RepoIndex(tmp_path)
+    t = {"file": "m.py", "qualname": "f"}
+    code = (
+        "def f():\n    urllib.request.urlopen('x')\n    urllib.error.URLError\n    json.dumps({})\n"
+    )
+    labs = {(r["attr"]): r["label"] for r in label_target(idx, t, code)}
+    assert labs["request"] == 1  # imported in the file
+    assert labs["error"] is None  # submodule not imported here: undecidable, not missing
+    assert labs["dumps"] == 1
+
+
+def test_realign_carries_states(tmp_path):
+    import numpy as np
+
+    old = [
+        {
+            "model": "m",
+            "gen_key": "g1",
+            "part": None,
+            "line_index": 0,
+            "col_start": c,
+            "attr": a,
+            "base_kind": "stdlib",
+            "label": 1,
+        }
+        for c, a in ((4, "x"), (9, "y"), (14, "z"))
+    ]
+    old.append(
+        {
+            "model": "m",
+            "gen_key": "g2",
+            "part": None,
+            "line_index": 1,
+            "col_start": 2,
+            "attr": "w",
+            "base_kind": "self",
+            "label": 0,
+        }
+    )
+    # capture skipped g1/y (token not found)
+    meta = [
+        {
+            "gen_key": r["gen_key"],
+            "attr": r["attr"],
+            "base_kind": r["base_kind"],
+            "label": r["label"],
+            "repo": "r",
+            "target_id": "t",
+        }
+        for r in old
+        if r["attr"] != "y"
+    ]
+    X = np.arange(len(meta) * 2 * 3, dtype=np.float16).reshape(len(meta), 2, 3)
+    d = tmp_path / "old"
+    d.mkdir()
+    np.save(d / "m_attr.npy", X)
+    (d / "m_attr.jsonl").write_text("".join(json.dumps(m) + "\n" for m in meta))
+    (tmp_path / "old.jsonl").write_text("".join(json.dumps(r) + "\n" for r in old))
+    new = [old[0], old[3] | {"label": 1}, old[1] | {"col_start": 30, "attr": "v"}]  # z dropped
+    (tmp_path / "new.jsonl").write_text("".join(json.dumps(r) + "\n" for r in new))
+    attrprobe.main(
+        [
+            "realign",
+            "--model",
+            "m",
+            "--old-labels",
+            str(tmp_path / "old.jsonl"),
+            "--labels",
+            str(tmp_path / "new.jsonl"),
+            "--old-dir",
+            str(d),
+            "--out",
+            str(tmp_path / "new"),
+        ]
+    )
+    Y = np.load(tmp_path / "new" / "m_attr.npy")
+    got = [json.loads(ln) for ln in (tmp_path / "new" / "m_attr.jsonl").open()]
+    assert [m["attr"] for m in got] == ["x", "w"] and got[1]["label"] == 1
+    assert (Y == X[[0, 2]]).all()
+    unc = (tmp_path / "new" / "m_attr_uncaptured.jsonl").read_text().splitlines()
+    assert len(unc) == 1 and json.loads(unc[0])["attr"] == "v"
