@@ -1,0 +1,13 @@
+{
+ "class:1": 331,
+ "decidable": 6498,
+ "false_missing": 20,
+ "false_missing:self": 18,
+ "false_missing:stdlib": 2,
+ "repo_module:1": 96,
+ "self:1": 4835,
+ "site:other_file": 554,
+ "site:same_file": 4708,
+ "site:stdlib": 1216,
+ "stdlib:1": 1216
+}

@@ -26,6 +26,8 @@ gpu = [
 dev = ["pytest>=8", "ruff>=0.6"]
 # RQ statistics (run on the Mac)
 analysis = ["scipy>=1.11", "statsmodels>=0.14"]
+# recompute the paper's numbers from the released files (reproduce/)
+reproduce = ["numpy>=1.26", "scipy>=1.11", "openpyxl>=3.1", "huggingface_hub>=0.34"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rg5"]

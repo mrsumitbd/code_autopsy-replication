@@ -1,27 +1,77 @@
 # CodeAutopsy: replication package
 
 This package contains the code that builds CodeAutopsy, a dataset of code-generation
-decisions made by five open-weight LLMs on real-world open-source Python projects. The
-dataset is on Hugging Face (`mrahman2025/CodeAutopsy`):
+decisions made by five open-weight LLMs on real-world open-source Python projects, the
+released tables, and scripts that recompute every number reported in the paper.
+
+## Data
+
+| Part | Where | Size |
+|---|---|---|
+| Tables (one Parquet file per record type and split), `manifest.json` | `release/` in this repository (Git LFS) | 0.8 GB |
+| Everything, including the float16 arrays (`states/`, `attr_states/`) and the tuned lenses (`lenses/`) | Hugging Face dataset `HF_REPO` | 58 GB |
+
+`HF_REPO` is `codeautopsy-anon/CodeAutopsy` while the paper is under review. Load a table
+directly from Hugging Face:
 
 ```python
 # pip install datasets
 from datasets import load_dataset
 
-targets = load_dataset("mrahman2025/CodeAutopsy", "targets", split="test")
+targets = load_dataset("codeautopsy-anon/CodeAutopsy", "targets", split="test")
 ```
 
-It contains the repository manifests and every script needed to rebuild the dataset
-from scratch:
-- the offline environments
-- target sampling
-- counterfactual pairs
-- generation and test execution
-- failure localisation
-- static labels
-- internal states
-- tuned lenses
-- the export to the Hugging Face layout
+or download a local copy (the tables alone, or everything):
+
+```bash
+pip install -U huggingface_hub
+hf download codeautopsy-anon/CodeAutopsy --repo-type dataset --local-dir codeautopsy \
+    --include "data/*" "manifest.json"            # drop --include for the arrays as well
+```
+
+Every file's size and SHA-256 checksum are in `manifest.json`.
+
+## Reproducing the numbers in the paper
+
+Setup (Python 3.11 or later, CPU only):
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements-reproduce.lock
+pip install -e . --no-deps
+```
+
+Then, with the tables in `release/` (or a download as above):
+
+```bash
+python reproduce/paper_numbers.py --data release
+```
+
+This prints every number of the paper's tables and text next to the value in the paper
+(OK or DIFF) and takes a few minutes on a laptop: counts, the repository funnel and
+characterisation tables, outcomes and located cases, pair pass rates,
+static labels, replay fidelity, lens quality, the label check (agreement and
+precision), pair validity and the steering example. The inputs that are not in the
+release are in this repository: `study/`, `pilot/`, `label-check/` and `reproduce/inputs/`
+(per-candidate summary, pair checks, label statistics, lens metrics, and the steering
+example's generations and test outcomes).
+
+The learnability check needs the attribute-state arrays (37 GB; download everything):
+
+```bash
+bash reproduce/learnability.sh codeautopsy probe_out     # about 1 hour and 64 GB per model
+python reproduce/paper_numbers.py --data codeautopsy --probe-dir probe_out
+```
+
+### Label check
+
+`label-check/` holds the human check of the generation labels: the guideline given to the
+raters, the stratified sample (`label_sample.py`), both raters' blind answers, the
+adjudicated answers, and the automatic labels of the sampled reads under the first and
+the fixed labelling rules (`label_check_key.csv`, `label_check_key_v2.csv`).
+`agreement.py` computes Cohen's kappa with stratified bootstrap intervals and
+`final_precision.py` the precision of each label with Wilson intervals;
+`reproduce/paper_numbers.py` runs both.
 
 ## Layout
 
@@ -55,6 +105,10 @@ study/                repository list, split, build recipes, environment failure
 pilot/repos.csv       pilot repositories (part of the training split)
 models.lock.json      pinned model revisions
 tests/                unit tests (CPU): `pytest`
+release/              the released tables (Git LFS)
+reproduce/            paper_numbers.py, learnability.sh and their inputs
+label-check/          human check of the generation labels
+requirements-reproduce.lock   pinned dependencies for reproduce/
 ```
 
 Some modules import helpers from analysis modules that are also included

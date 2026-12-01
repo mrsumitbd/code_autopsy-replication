@@ -1,0 +1,5 @@
+release/data/generations/test.parquet filter=lfs diff=lfs merge=lfs -text
+release/data/generations/train.parquet filter=lfs diff=lfs merge=lfs -text
+release/data/pairs/train.parquet filter=lfs diff=lfs merge=lfs -text
+release/data/targets/train.parquet filter=lfs diff=lfs merge=lfs -text
+release/data/generations/*.parquet filter=lfs diff=lfs merge=lfs -text

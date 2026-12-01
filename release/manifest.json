@@ -1,0 +1,4411 @@
+{
+ "name": "CodeAutopsy",
+ "counts": {
+  "repositories": {
+   "test": 130,
+   "train": 883,
+   "validation": 38
+  },
+  "targets": {
+   "test": 901,
+   "train": 4982,
+   "validation": 279
+  },
+  "pairs": {
+   "test": 1168,
+   "train": 6733,
+   "validation": 386
+  },
+  "generations": {
+   "test": 10345,
+   "train": 58572,
+   "validation": 3325
+  },
+  "cases": {
+   "test": 3151,
+   "train": 17586,
+   "validation": 963
+  },
+  "labels": {
+   "test": 6478,
+   "train": 38285,
+   "validation": 2302
+  },
+  "gen_labels": {
+   "train": 153701
+  },
+  "states": {
+   "test": 6036,
+   "train": 35016,
+   "validation": 1869
+  },
+  "attr_states": {
+   "train": 153634
+  },
+  "envs": {
+   "files": 1051
+  }
+ },
+ "state_vectors": {
+  "codellama-7b": 8839,
+  "deepseek-coder-6.7b": 8508,
+  "llama31-8b": 8846,
+  "qwen25-coder-7b": 8281,
+  "starcoder2-7b": 8447
+ },
+ "attr_state_vectors": {
+  "codellama-7b": 30648,
+  "deepseek-coder-6.7b": 29829,
+  "llama31-8b": 34297,
+  "qwen25-coder-7b": 30330,
+  "starcoder2-7b": 28530
+ },
+ "repositories_by_split": {
+  "train": 883,
+  "dev": 38,
+  "test": 130
+ },
+ "pilot_repositories": 22,
+ "files": {
+  "README.md": {
+   "bytes": 2277,
+   "sha256": "fa881de35816e0e76e56ddb17f2cfe040c7a40111dea29c36c12fc450d871f8c"
+  },
+  "attr_states/codellama-7b.npy": {
+   "bytes": 8034189440,
+   "sha256": "57878238cea569e493aa8b8f72cc30982351d56718a7472788fefa65e789832e"
+  },
+  "attr_states/deepseek-coder-6.7b.npy": {
+   "bytes": 7819493504,
+   "sha256": "b8cb5b5c0aaf3dd1ae0f52579d3c6a55895fdf5e66d8fa3cd0774f89939036b6"
+  },
+  "attr_states/llama31-8b.npy": {
+   "bytes": 8990752896,
+   "sha256": "11f5495a3f1ff190841f4d45e3fef72ea220c4b7f1d7da660bda3f4f6971e84b"
+  },
+  "attr_states/qwen25-coder-7b.npy": {
+   "bytes": 6087352448,
+   "sha256": "82aa8f8fefbf2e409b44af2b37037e6c1c66fcffdbae1cd942c3a1df11b87428"
+  },
+  "attr_states/starcoder2-7b.npy": {
+   "bytes": 8413839488,
+   "sha256": "d80d8c8e1778646de602dbf99b208bbccbf84da54cc766822f54b6223c1f08a5"
+  },
+  "data/attr_states/train.parquet": {
+   "bytes": 3001213,
+   "sha256": "610f461fadd37d614531f758dbd5ad8b86ab42383ddc13e25f92e6e1b7009d68"
+  },
+  "data/cases/test.parquet": {
+   "bytes": 523285,
+   "sha256": "80effa068128969ff1b44e01d6830dc1585dbb91f298e2c501d229c7d7050b37"
+  },
+  "data/cases/train.parquet": {
+   "bytes": 3324272,
+   "sha256": "6de9aea50aa63b63009baea8f1b9304aab86403ff4f95ed4e197fb67981b9da4"
+  },
+  "data/cases/validation.parquet": {
+   "bytes": 171276,
+   "sha256": "ddf9c77ee8e9764b29a2b0b3158e4d5cdbd20c6456ce29718da2dae21e77ec60"
+  },
+  "data/gen_labels/train.parquet": {
+   "bytes": 2784978,
+   "sha256": "954d047cd3eb63b17c7181e6eb61c2bd965b711f08d0af9f975be2c6371bddc2"
+  },
+  "data/generations/test.parquet": {
+   "bytes": 109539148,
+   "sha256": "363908b54bc9b472e5b15429fd836a511623e9bd0c285372d5d8d64aed026d8e"
+  },
+  "data/generations/train.parquet": {
+   "bytes": 649441395,
+   "sha256": "ba8e8570b6b18726abec234c0959f255d12c98e7532758a9b9b1d8bee19a1e75"
+  },
+  "data/generations/validation.parquet": {
+   "bytes": 37520210,
+   "sha256": "e5bec075840c840d5334d44b9a79d78dfec337feaecead0826eb4bc8e6389425"
+  },
+  "data/labels/test.parquet": {
+   "bytes": 76249,
+   "sha256": "a57bf40fdd1631b541ba6444484b3c418749094e78027bc6d055a60565b4f58e"
+  },
+  "data/labels/train.parquet": {
+   "bytes": 393113,
+   "sha256": "754e14a08782388847f652b617e6bf5d1a6051d870e6b942e94d02b64c5d9085"
+  },
+  "data/labels/validation.parquet": {
+   "bytes": 32464,
+   "sha256": "21384f19abf4ffb6af6fb4201fb4b95fed3bdad01fc91e63d99e1c11b18f82fa"
+  },
+  "data/pairs/test.parquet": {
+   "bytes": 7929754,
+   "sha256": "c039e528c1e8b16d89044723b724e051d4b1dd07ec2c23d67d7571b22a1eb3c7"
+  },
+  "data/pairs/train.parquet": {
+   "bytes": 57950974,
+   "sha256": "658de0c407a27bcc5f299b61670a958960324bb1e6fca574945e8d63efe02d96"
+  },
+  "data/pairs/validation.parquet": {
+   "bytes": 4910296,
+   "sha256": "cc5741896c3e9f354e261bb468cc1ff132c6763834087cef29bf6f922d0334fa"
+  },
+  "data/repositories/test.parquet": {
+   "bytes": 30657,
+   "sha256": "de436841b47299c5bd2b4a72defa688f08378ee6a481fcc849577382822dcfff"
+  },
+  "data/repositories/train.parquet": {
+   "bytes": 123772,
+   "sha256": "ade040916b66826151939f650902b1117d14860a93a979219c97a041df820106"
+  },
+  "data/repositories/validation.parquet": {
+   "bytes": 17382,
+   "sha256": "a7732a37377a7143b7c26e606a9f79d2c37f6cdf486934b5b2461a1cf52e4687"
+  },
+  "data/states/test.parquet": {
+   "bytes": 4372414,
+   "sha256": "9c0d2d9cc8778b79232dbe1b90f88722b47e3ae4652812494ccbe1fbc9c3969a"
+  },
+  "data/states/train.parquet": {
+   "bytes": 25232881,
+   "sha256": "7d80617b2a259c2467519b2644f0d42beb92b1aa76db1146cb1e6d112f6ecba0"
+  },
+  "data/states/validation.parquet": {
+   "bytes": 1391213,
+   "sha256": "bd5892fa66dfb0a64fd1f9092a29c61811af214e10c943f933dc9b4539fe0043"
+  },
+  "data/targets/test.parquet": {
+   "bytes": 9579115,
+   "sha256": "16aba8acb6a8fddaae40818dd93ffee367186ef7dcf50bb708ebea467444a229"
+  },
+  "data/targets/train.parquet": {
+   "bytes": 55626152,
+   "sha256": "901427ce3efb7bf3b17f61b9650268141cb4d3d5c4d1ac3a7a923660feacc303"
+  },
+  "data/targets/validation.parquet": {
+   "bytes": 3932729,
+   "sha256": "a7d67e9d02811b1d3807822d977c96880d63d9c3026fdb3f3a05597194bfcb12"
+  },
+  "envs/001TMF__blatant-why.txt": {
+   "bytes": 849,
+   "sha256": "64d768af5c10bec6f6845366d41524ebd064b241e06841bdd957cf225a202a70"
+  },
+  "envs/0x1e93d__WeType_Monet.txt": {
+   "bytes": 228,
+   "sha256": "80448e34a3953d2c4ca788a33e53eecae8b612744b22d63ee416565ac222c3b3"
+  },
+  "envs/0xSero__turboquant.txt": {
+   "bytes": 871,
+   "sha256": "8ebc84af1fc4ad72b4c329ab01f448a959b662c4fa3e20f3ef76ca4499926646"
+  },
+  "envs/0xzr__freellmpool.txt": {
+   "bytes": 848,
+   "sha256": "67fbc63a5f74a08194356d66c2dc133514be71d5f3ee7b206799e33afbf86747"
+  },
+  "envs/1A7432__loreweaver.txt": {
+   "bytes": 1153,
+   "sha256": "eca6547a820ebba80015a732d21c6557b183c92c4db1cdf95cc20b65ca9488f1"
+  },
+  "envs/2akouwu__reverify.txt": {
+   "bytes": 228,
+   "sha256": "f1b0343284996211d0c1c11773ae41947509698493c74181188711c18e671d0e"
+  },
+  "envs/5uck1ess__tts-bench.txt": {
+   "bytes": 1180,
+   "sha256": "4e76a1f96f64bc392efcdaeab2b917d2c5d55b08f8a694a8e74d9e91f6acf54f"
+  },
+  "envs/69gg__Undefined.txt": {
+   "bytes": 4386,
+   "sha256": "636d8c4184089b264500633597d83901e961cfd8274da1d5b0b6273f5b6a3410"
+  },
+  "envs/863401402__she-love-me.txt": {
+   "bytes": 267,
+   "sha256": "9f5bb7817c095048cdd9bcf4e745bfe2aff531ca36278f433ba29f861c9aa2fa"
+  },
+  "envs/88lin__workbuddy-auto-signin.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/917017420__codex-register-fix.txt": {
+   "bytes": 793,
+   "sha256": "a6ca00638fffbe66f79e23a77c1c39ad135d1f0ce2182154141395893156765f"
+  },
+  "envs/917Dhj__DeepPaperNote.txt": {
+   "bytes": 442,
+   "sha256": "bbb61a3475127011d2cae2dff47ef27a3964296bd9edbcd5fb19d4251071e14c"
+  },
+  "envs/AI-Provenance__ai-dev-memory.txt": {
+   "bytes": 878,
+   "sha256": "c679fe670e8063a9176f128532b329a132984445bd732c43fe56562ac3015b67"
+  },
+  "envs/AI45Lab__TrinityGuard.txt": {
+   "bytes": 680,
+   "sha256": "ae6576c96958e2ee94318a09999900c509c6fae949a1ba3a54c2c3da520942b0"
+  },
+  "envs/AIPMAndy__goskill.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/AMAP-ML__LongHorizon-Harness.txt": {
+   "bytes": 591,
+   "sha256": "daa311147bb5cdf677be4c718449ff37bf7dd3ad27647458d27b691b3316d3b5"
+  },
+  "envs/AThevon__genjutsu.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/AZidan__codemap.txt": {
+   "bytes": 358,
+   "sha256": "d8d55bb5a46902f91c7151cf483dea3bd1050c412926b3fb4a607ae800a1fd2d"
+  },
+  "envs/Aaryanverma__graybox.txt": {
+   "bytes": 1169,
+   "sha256": "3d864a36e6db00f4da5757d76e04c9a76945102b8c1cb55c4185d75dac077d2c"
+  },
+  "envs/AbdelStark__worldforge.txt": {
+   "bytes": 1464,
+   "sha256": "78327a7c5174234be737a2a6c6bacea6d4d41dcd38263ae0d8fa4a55e7c71da2"
+  },
+  "envs/Abhinavexists__lev.txt": {
+   "bytes": 2152,
+   "sha256": "ea08776a7c6ccb205a8065b7b4a6c54802d598ce7845d3e80723bbbe96462ce0"
+  },
+  "envs/AdamWalt__myfitnesspal-mcp-python.txt": {
+   "bytes": 1441,
+   "sha256": "7d6db3129fd4b4d52a57ec8d479189f57585995a6ebcf2611feeb86f2beafd5b"
+  },
+  "envs/AetherLabsAI__RSIAgent.txt": {
+   "bytes": 874,
+   "sha256": "47cb65921419101b4d655da148f077d990ed87638fa190dca265d9ed5e69079c"
+  },
+  "envs/Agent-Field__reels-af.txt": {
+   "bytes": 1481,
+   "sha256": "3ec7934dabe6932d99f5f932b05fa81960925b976b2b653a9b63da827aaec442"
+  },
+  "envs/AgentBudget__agentbudget.txt": {
+   "bytes": 691,
+   "sha256": "36b58cf3a494a59896cb42a0d61bb973cac0ec24a747701e25c852835f969aad"
+  },
+  "envs/AgentDebugX__AgentDebugX.txt": {
+   "bytes": 376,
+   "sha256": "121042bd55f2310c942a21cda7345d3afceda0db81f715173b920cd0372887ed"
+  },
+  "envs/AgentLineHQ__AgentLine.txt": {
+   "bytes": 1581,
+   "sha256": "2369e23f980039b0e81700bf00775efd5f3157fc7fe7c683deac275f9e80d8e8"
+  },
+  "envs/Agents365-ai__drawio-skill.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/Agents365-ai__video-podcast-maker.txt": {
+   "bytes": 228,
+   "sha256": "eaa5f1a57b450923aca25e94cb79f5749687fa71345f2c2df3e65ec2a9179354"
+  },
+  "envs/Agile-V__agile_v_skills.txt": {
+   "bytes": 331,
+   "sha256": "76c9eeef3ebae4f0ee452943047c461705c9388a80926b995229185c765bacfc"
+  },
+  "envs/AgriciDaniel__chatgpt-seo.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/AhsanSheraz__pyresilience.txt": {
+   "bytes": 328,
+   "sha256": "e2760962b4a8e7ccfa50c1832e98c53ba213e539f8a7d3df0868886c1da9cf43"
+  },
+  "envs/AhsanSheraz__pywho.txt": {
+   "bytes": 502,
+   "sha256": "fffb3ae59f4a8107e9af28823030608a266952f957dc32e00e4436861a2d3c2c"
+  },
+  "envs/AlayaLab__AlayaRenderer-Flash.txt": {
+   "bytes": 2105,
+   "sha256": "f0db020c507f78774631917593c3e0f65569a6334b7f8f30695cdc7aafee975b"
+  },
+  "envs/AlekseiUL__hermes-researcher-agent.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/Alexxxxxxxxxxxxy__schinza-wechat-certificate.txt": {
+   "bytes": 1266,
+   "sha256": "9c84c213d4b5fa15784e68c1efcdaeb4dddc60b978c9837ec96209e9a5cee1b2"
+  },
+  "envs/Ali-Marandi__thermocycle-lab.txt": {
+   "bytes": 637,
+   "sha256": "07447b1a13eec1af84bce6f8a918bda194dbf235a1db85d5c69638b1fff7b1aa"
+  },
+  "envs/AliRash3ed__VUZA-Free-AI-Video-Creator-and-Pinterest-Video-Scraper.txt": {
+   "bytes": 1251,
+   "sha256": "4b7d98fdca37f7ca44ed80dfc4f9cd2b838966d32a1122336c2a9fcd1efaa291"
+  },
+  "envs/Alibaba-VELLDEPTH__MetaVideoAgent.txt": {
+   "bytes": 2048,
+   "sha256": "0038f8bf2952963975453497ec4d818bff767da5a283df806dc58f52fa8bbc4a"
+  },
+  "envs/AlphaLab-USTC__OhMyCode.txt": {
+   "bytes": 668,
+   "sha256": "f102ddedfa7448ce1460631f8c48df8bfbda67e2717555627a6aa1dc13e6ca1e"
+  },
+  "envs/Altman-conquer__bibtex-verifier.txt": {
+   "bytes": 398,
+   "sha256": "2bc858825baf34758b8b781234f49714e247a10d5bc4eee436ad1d4949e5e812"
+  },
+  "envs/Amal-David__awesome-jev.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/AmanCode22__deeperseeker.txt": {
+   "bytes": 904,
+   "sha256": "50aa6440707488a89bcedf1723ad75069d4428529bd99254378370a2f71f017e"
+  },
+  "envs/AnXMuy__AgenticASR.txt": {
+   "bytes": 4552,
+   "sha256": "f99afc0ad70819e21b14f2f4d1aff44088a771e7e8a0b7dd5fec4a1fa15f711c"
+  },
+  "envs/Andromeda-Collective__andro-cfw.txt": {
+   "bytes": 250,
+   "sha256": "c1b67ed283ab20a7c7450a62aac33cd78f3ee801c5b974c1faa704e9531497b3"
+  },
+  "envs/Apeironics__prompt-refine-skill.txt": {
+   "bytes": 228,
+   "sha256": "06efd6e0d0f83a9695590c7c751885cffa8f2a34abdfaa753a404041e18bc356"
+  },
+  "envs/ApodexAI__FrontierAgent.txt": {
+   "bytes": 2916,
+   "sha256": "69bd2e595190c0df2a9b20306e03061f5f62d561fe99c4aa6e0cd75fdedd8cf2"
+  },
+  "envs/AppitStudio__awesome-jev.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/Arcadia-1__virtuoso-bridge-lite.txt": {
+   "bytes": 650,
+   "sha256": "209550971e7866f448136766eafaefabc1c6e744e19a80916ed37b3a6b0f922a"
+  },
+  "envs/Arcadia-Science__agentic-pymol.txt": {
+   "bytes": 1016,
+   "sha256": "d4d26ffd2a163f08b4d9030e8dc56add53e42797aea10aa2d67d25ec896c04d7"
+  },
+  "envs/Ardha-Eco-System__synapse.txt": {
+   "bytes": 718,
+   "sha256": "9f179032b1d4eeed56991562c869d8b3eb32d25cee1375065f27e1452fa0ebbb"
+  },
+  "envs/Aryan-Pardeshi__CiteProof-AI-MCP.txt": {
+   "bytes": 2513,
+   "sha256": "95b383f77b28e4211881d50dcab89ebc6e69034174d70b673f8d735f80f99320"
+  },
+  "envs/Aswikinz__Helakit.txt": {
+   "bytes": 1647,
+   "sha256": "12b1747f906c4033b28f44bda6ee486571626cebb7e8f5aeb93aaf1cfabaf358"
+  },
+  "envs/AtlasOmnia__donna-starter.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/AtlasOmnia__hermes-custom-pack.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/AtlasOmnia__hermes-tool-router.txt": {
+   "bytes": 486,
+   "sha256": "8c85e339e6ef7b5212e9c1793bd4f72470b61ed959bb135827d51ee2526729b1"
+  },
+  "envs/AutoResearch-Factory__Agon.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/AvAdiii__rewardspy.txt": {
+   "bytes": 504,
+   "sha256": "1ddc4dc9603cd3c3a92636b8b6fde2b0330d0ea375570c80412d9ccf7ef8f0e7"
+  },
+  "envs/AvdLee__SwiftUI-Agent-Skill.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/AweAI-Team__AweAgent.txt": {
+   "bytes": 1520,
+   "sha256": "fb3fe577c4e5f493055c99289a2e14d35f9e34da3bc909cf7ca410bd2922619c"
+  },
+  "envs/Awesome-Embedded-Learning-Studio__rk-forge.txt": {
+   "bytes": 242,
+   "sha256": "3f4b2963bd3c3319a0760933dba38a7384fbd2908eb43503bce4baa173a546ee"
+  },
+  "envs/AxiomMath__axiom-lean-engine.txt": {
+   "bytes": 1123,
+   "sha256": "68321120448db8e8ea39ae54986e2658fff9ebb8ea24404ad064d3f4eef8f3b2"
+  },
+  "envs/Azure-Samples__agent-architecture-review-sample.txt": {
+   "bytes": 2794,
+   "sha256": "d5bd45398e89258a1e79f78584323a5ef32e69e8550d5b16a688e36764833a8d"
+  },
+  "envs/BV-Venky__excalidraw-architect-mcp.txt": {
+   "bytes": 1452,
+   "sha256": "d8611b386148b668291d3a5eb29a2baad370e0e574350a3d269eba833b2b0f68"
+  },
+  "envs/Backtthefuture__video-transcript.txt": {
+   "bytes": 294,
+   "sha256": "ea002ae53138945ac0f3a631bb6677f8c90d96ab1dfe15584de3921d8d8614ac"
+  },
+  "envs/BayramAnnakov__claude-reflect.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/Belluxx__Aleph.txt": {
+   "bytes": 275,
+   "sha256": "0ce6f84bdad3adcfe9062966aa70da41d36fc2c8d70e7e19b19c24b9210af7e9"
+  },
+  "envs/Bhanunamikaze__Agentic-SEO-Skill.txt": {
+   "bytes": 370,
+   "sha256": "37aed605e2690d79108ced0fe7b0e8bc3b13cd555ff13ac73ef3dff96e6d315a"
+  },
+  "envs/Boom5426__Nature-Paper-Skills.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/Bothari__Athenaeum.txt": {
+   "bytes": 971,
+   "sha256": "8cfe41104355729af3afeb35a6f2d61c068c0f1a46c5f209b2470a3ea1ab473d"
+  },
+  "envs/ByteDance-Seed__Cola-DLM.txt": {
+   "bytes": 1443,
+   "sha256": "bded9d69defaddbee38bb1002336a5ed1edf1399932a42287f3ca832a94c9cc5"
+  },
+  "envs/CRui5in__paper-ppt-agent.txt": {
+   "bytes": 2482,
+   "sha256": "16fb2eae3dbf96da826449a7d338a2e50c5ca2beb4f0bbd906918992173dafe6"
+  },
+  "envs/CYC2002tommy__Deep-Research-Agent.txt": {
+   "bytes": 652,
+   "sha256": "3b7cbdbd4913b1590cf339a448b141df1dc66f28ac391d1c8cd848001106403a"
+  },
+  "envs/Calix-L__awesome-latex-skills.txt": {
+   "bytes": 293,
+   "sha256": "5709ec985b327c66849aab2fa04904700396effbe0fa9965855a9a71c1f3e9fd"
+  },
+  "envs/Cassette-Editor__oh-my-cassette.txt": {
+   "bytes": 917,
+   "sha256": "b69f932c57066e330f2bdb028bdf786e26e66746a270939a54f031ff2e028cc7"
+  },
+  "envs/Caxson__swiftagentx.txt": {
+   "bytes": 534,
+   "sha256": "f5bb098cc09a27033b341440059c005bec1d26ae94014779df5b1a99c1190768"
+  },
+  "envs/Cheerwhy__hermes-lark-streaming.txt": {
+   "bytes": 573,
+   "sha256": "587d9f822921273d48f32fb50dfc40df103e06712e6d2bbfd7a647f0a72ed990"
+  },
+  "envs/Chenruishuo__posterly.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/CherYou__AutoResearchBench.txt": {
+   "bytes": 1412,
+   "sha256": "6d0847c42cdf17d1df2f2baedd660621f42650995f023fc6e304a0495731948a"
+  },
+  "envs/Chess-analysis-mcp__tintins-chess-analysis.txt": {
+   "bytes": 1016,
+   "sha256": "4ffbb756f240f275bb66fada13c4d5c69b11bee7cee00ed96c348fed7ecc80d2"
+  },
+  "envs/ChicagoHAI__OpenAIReview.txt": {
+   "bytes": 2455,
+   "sha256": "6135b53a51ca7406041116f5a41a7cc8dbceb117b2ff6a7f229b6fba411fce10"
+  },
+  "envs/ChidiebereNjoku__ModelBrief.txt": {
+   "bytes": 694,
+   "sha256": "fe42e9fcbfec1440cade565cb721522712f0db9458f0c1cf43bd5da321d5cb8a"
+  },
+  "envs/ChrisHayduk__minAlphaFold2.txt": {
+   "bytes": 854,
+   "sha256": "1d2ccf9217ef337b6bb985e6e1f9bd2d3091bb58e0af88e9ab1394fe4df930e1"
+  },
+  "envs/Claycui828__ASu-resume-skills.txt": {
+   "bytes": 228,
+   "sha256": "afff731732d0ed7c63620533ac4886a499f57e93a9b9c1851cbee9de442769a1"
+  },
+  "envs/Comfy-Org__comfy-mcp.txt": {
+   "bytes": 708,
+   "sha256": "81c1f52062dbc075201193e33c6edeb65e34eef4ae9836dc5498e606bdd0ad21"
+  },
+  "envs/Continuum-AI-Corp__OrcaRouter-Lite.txt": {
+   "bytes": 1613,
+   "sha256": "8dcb3b29b2642ede725345006ec390b120b3950a6f5f197fa26dae242bc5bb56"
+  },
+  "envs/Crypt0nly__plutus.txt": {
+   "bytes": 2032,
+   "sha256": "ec5141b1de5031c4ab46b01605625b4edadf0f8863e98a9c61ec1ae26dee06cf"
+  },
+  "envs/CyrilPeng__KokoroMemo.txt": {
+   "bytes": 786,
+   "sha256": "e13c2f11ab195435b9b534e32c10820a41d52db195af8593ed13afc7a32a4540"
+  },
+  "envs/DAB-LABS__smart-sniffer.txt": {
+   "bytes": 228,
+   "sha256": "b8590fc6fedaca48f61d8e14d84624de1584bcfa90c73f233b175a5f2c82760f"
+  },
+  "envs/Da7-Tech__mind.txt": {
+   "bytes": 228,
+   "sha256": "06efd6e0d0f83a9695590c7c751885cffa8f2a34abdfaa753a404041e18bc356"
+  },
+  "envs/DaVarga__bs-arm64.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/DareDev256__fcp-mcp-server.txt": {
+   "bytes": 830,
+   "sha256": "41a0de5204441c64e3532003e63d66fcf65cbdea2a676b4dffb3f4b1d622d116"
+  },
+  "envs/DarkNavySecurity__web3-skills.txt": {
+   "bytes": 228,
+   "sha256": "06efd6e0d0f83a9695590c7c751885cffa8f2a34abdfaa753a404041e18bc356"
+  },
+  "envs/Darwin-Agent__HarnessX.txt": {
+   "bytes": 2351,
+   "sha256": "dec03487bddf48b618105782b8015c38ab4380097aef53112c0cb8dfa5f1a4bc"
+  },
+  "envs/DasDigitaleMomentum__searxNcrawl.txt": {
+   "bytes": 2525,
+   "sha256": "4e8f5669ecb7589a8f1e3c4d1efad05c15748df94c70957c0f70e06265365279"
+  },
+  "envs/DeHor-Labs__mcp-agro-brasil.txt": {
+   "bytes": 1529,
+   "sha256": "929e9f54208ee155cfa923f56c94545dbe9b44f15c8687873e4e3ee1cba83728"
+  },
+  "envs/DeHor-Labs__mcp-fiscal-brasil.txt": {
+   "bytes": 2731,
+   "sha256": "27b8e6f8041324b6aeb40a7d8ee613b6872eace62d8ecada7d83b3abc168ddb2"
+  },
+  "envs/DeHor-Labs__mcp-juridico-brasil.txt": {
+   "bytes": 1813,
+   "sha256": "dc5bad0552b01108b6359b067c6a3c3954e220c35f1e94939b878c55379f063e"
+  },
+  "envs/DeepAgentLabs__agentic-chaos.txt": {
+   "bytes": 991,
+   "sha256": "eac71abba08bcfc084761a2d1f9473f7c6e87600e09a22adfd3e6597f0e0c958"
+  },
+  "envs/DeepAgentLabs__agentic-evals.txt": {
+   "bytes": 1207,
+   "sha256": "052b3633282129d48605445d019226b1e718c3d6a19435798f472e475dccf14c"
+  },
+  "envs/DeepAgentLabs__agentic-sidecar.txt": {
+   "bytes": 3617,
+   "sha256": "2eb2ed40d635b756dc67464ad3ffc7bb43d90ebc8a60b611d665f6be8847d53a"
+  },
+  "envs/DeepAgentLabs__agenticlens.txt": {
+   "bytes": 1966,
+   "sha256": "38318e68501151425ba8450cc3eacee9b3deab18a82dd4ed2fc7d015be0905e4"
+  },
+  "envs/DeepAgentLabs__agenticops-control-tower.txt": {
+   "bytes": 1834,
+   "sha256": "b2b8f940c5d5c6f257de15730d6329e9eda94ac997bcf107211b3c9a8c4da324"
+  },
+  "envs/DeepTempo__socbench.txt": {
+   "bytes": 2592,
+   "sha256": "87d51b83c8c7660c3cfbbd060a715613a63ec024932bd12a11f0942c1615d37e"
+  },
+  "envs/DeepXiv__deepxiv_sdk.txt": {
+   "bytes": 556,
+   "sha256": "fce66622aa28c89c6dbe30b9c6b22f60821a1c95fd892ff4a2949b4222336ddd"
+  },
+  "envs/DevDock-AI__claude-unlimited.txt": {
+   "bytes": 277,
+   "sha256": "da64a9984c385a301e5d8d55d27548d55ecda9eb3eb3d70d69532757f2f9d45e"
+  },
+  "envs/DevOpsAIguru123__awesome-agentic-devops.txt": {
+   "bytes": 216,
+   "sha256": "a3ec07995e2630f7f24659536c105ed1b7971e8547a3ef92dff64efb4ef85e42"
+  },
+  "envs/DiscoverBox__awesome-ai-reverse.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/Dpro-at__Tel-Agent.txt": {
+   "bytes": 943,
+   "sha256": "493b124b4c21896d5bfc7e077d655ebbb09f364391eada3e94fb149b5fd0ccae"
+  },
+  "envs/DreamEnding__NX_MCP.txt": {
+   "bytes": 949,
+   "sha256": "dffcf0cda2ca9a90267b6b45ff8eab41ac4daf2d048cd584beff6a11ede19a1e"
+  },
+  "envs/Dryxio__reagent.txt": {
+   "bytes": 579,
+   "sha256": "6fa6172ad899816571a466578f231528b321d8a5654c8c84cfdcd76baa1ac45c"
+  },
+  "envs/EastForce__worker-ai-spark.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/EdoardoFiore__StreamingCommunity-downloader.txt": {
+   "bytes": 1344,
+   "sha256": "80b2682364ea7db1e2e7a5322db853ec4eb57d0515a79ad19272b87639073673"
+  },
+  "envs/EfficientContext__ContextPilot.txt": {
+   "bytes": 2622,
+   "sha256": "9e065eeb8a620cf8f3ea1c9b550d85f18bdd4025b511e151470dfcc905c5e6d7"
+  },
+  "envs/Einsia__OpenChronicle.txt": {
+   "bytes": 1388,
+   "sha256": "e7f08e80560fd2eeaa1e34b5fee9ab373d368030cbe36369ba1f32389b564927"
+  },
+  "envs/EmbodiedCity__WorldVLN.code.txt": {
+   "bytes": 2667,
+   "sha256": "d2003811eaff3a2ea2cea95861845fff6edba507faf656372ed4cc3200442d54"
+  },
+  "envs/EmertonData__glide.txt": {
+   "bytes": 1323,
+   "sha256": "8f2be5374558b9a1c8f7278f50c67a881f7d5e571e89ab67dd11f6301dc53f86"
+  },
+  "envs/Equality-Machine__claude-p.txt": {
+   "bytes": 202,
+   "sha256": "200828423367d3b70bc48b1ceef6109a5e82b299db03ef471f84b277d9404e5c"
+  },
+  "envs/EvannZhongg__nanobot-desktop.txt": {
+   "bytes": 1758,
+   "sha256": "6be3855f72f20d6fabe533e7db7578fd72fdd00a731c4d50396ccddc3d4a5855"
+  },
+  "envs/ExtensionShield__ExtensionShield.txt": {
+   "bytes": 4745,
+   "sha256": "1a95f1d1a5b095f4c23d34312579f62d7a19a11a26dde34bf1e189e76c8dfbd5"
+  },
+  "envs/FROWNINGdev__orm-lens.txt": {
+   "bytes": 269,
+   "sha256": "75f6770622bd7af8ea693210f64dcfc7cd8c6d1af267509478f68b42b75384b3"
+  },
+  "envs/FTShare-Lab__FTShare-python-sdk.txt": {
+   "bytes": 374,
+   "sha256": "bbc7b3a992598314026103ee3c00094ea74494944ffc4820403f73e879866006"
+  },
+  "envs/FedericoTs__quantprobe.txt": {
+   "bytes": 1227,
+   "sha256": "4e37521ca222cfa088a72d5b693a954d93c9dd6e17b9b02aeb6446db77e9d37e"
+  },
+  "envs/Feloguarin__ai-fluency.txt": {
+   "bytes": 228,
+   "sha256": "bbc72cc541b31f871633bcdbd806ad0c6c592d6627109a1c0a4a09ac5d54abfa"
+  },
+  "envs/Fennec-AI__Fennec.txt": {
+   "bytes": 1592,
+   "sha256": "9cb340f6ca2a3e5550fb79e702f5b40a7a79a598e193f4fd9cec2e984c718af6"
+  },
+  "envs/Fenng__Tech-Doc-Style-Chinese.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/FireRedTeam__FireRed-Image-Edit.txt": {
+   "bytes": 1944,
+   "sha256": "a6095c6615376f8aefdd9c1930bc3ef3ed855c1be0d9288faa68fdec40d4ee88"
+  },
+  "envs/FlashML-org__flashlib.txt": {
+   "bytes": 1173,
+   "sha256": "816e0079f2181b3e109899a0190071fb2fd1c7efcfa25c0752237d3f038d108a"
+  },
+  "envs/Floe-Labs__floe-guard.txt": {
+   "bytes": 241,
+   "sha256": "5927ac639f46c678fadfd19251966bb1d478c50f101b9776018fc837fa299e45"
+  },
+  "envs/Flowseal__tg-ws-proxy.txt": {
+   "bytes": 511,
+   "sha256": "ba8007b0d6c241f412a8d8e8f4fe6f4c36cf85f9f7c45e57105692f24dacde45"
+  },
+  "envs/Forza-Love__fh6-virtual_tcu.txt": {
+   "bytes": 413,
+   "sha256": "c25a7d0b8ce4591b88c8d852f8081aa47cc8b69417fdde69bfa841e7b70ed629"
+  },
+  "envs/FoundationAgents__foundation-protocol.txt": {
+   "bytes": 1052,
+   "sha256": "bf4bb4722561bb691f6dec8b94616a0db21fbde369dd47b0ea1520f0052239b9"
+  },
+  "envs/FrontisAI__NatureBench.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/Fullive-AI__Anima.txt": {
+   "bytes": 1860,
+   "sha256": "f9bf86433f8fa1e4113b8fbd98237d156de8418b39c78ebf7f9f192ce268a7b2"
+  },
+  "envs/GGZ14__BetterBench.txt": {
+   "bytes": 241,
+   "sha256": "6d6f82f183ab3540e72d0ca21f5aad6e454306cb132fbfcc1e82ca6e043d18e5"
+  },
+  "envs/GHJJ123__brainrotguard.txt": {
+   "bytes": 954,
+   "sha256": "298ca27037dc428da2bb631bae7923da2696627bc5f1d9ae43f0d88e60bad749"
+  },
+  "envs/GODGOD126__codex-history-sync-tool.txt": {
+   "bytes": 228,
+   "sha256": "55e247c7a687f335e9040f41b5475b0400bec42c226f35d07e35f6563caf474d"
+  },
+  "envs/GPT-AGI__Clawd-Code.txt": {
+   "bytes": 1083,
+   "sha256": "563af6a54afe6c9179ac7d9870171a7700774954484a7c0f64e0099ec6f671b1"
+  },
+  "envs/Ge-Shun__origin-mcp.txt": {
+   "bytes": 939,
+   "sha256": "b45d0a194db6fd3cf3e26f862426bd448f8592fb4eef5d5d9f2991ad9497ed74"
+  },
+  "envs/GethosTheWalrus__proxmox-mcp.txt": {
+   "bytes": 1304,
+   "sha256": "27805ac517ecba746d634c0c9a4fd0c416f3cc2825d99b4b206f26a519119d2f"
+  },
+  "envs/Gheat1__tuistore.txt": {
+   "bytes": 432,
+   "sha256": "558cf13397e84744756421683ef09038a31345831a89007d3b9b54ad7b38b6da"
+  },
+  "envs/Git-on-my-level__self-improving-agent-ecosystem.txt": {
+   "bytes": 228,
+   "sha256": "80448e34a3953d2c4ca788a33e53eecae8b612744b22d63ee416565ac222c3b3"
+  },
+  "envs/GoogleCloudPlatform__cxas-scrapi.txt": {
+   "bytes": 3776,
+   "sha256": "2b9febbaafa9528c6c223647edf602c0cdacf203fe04aac8d0809db5112dedfc"
+  },
+  "envs/GoogleCloudPlatform__data-agent-kit-plugin.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/GuyMannDude__mnemo-cortex.txt": {
+   "bytes": 630,
+   "sha256": "b4231f8284402b94ade8827a1ffdcdf3867744460db4bc5d6bbc258d3e26f7c4"
+  },
+  "envs/HJCheng0602__paperwise.txt": {
+   "bytes": 2906,
+   "sha256": "13bdf5ba166279adebb771250d148114d96e19dcf40955b0f467cba2f0486b5a"
+  },
+  "envs/HKUDS__AutoSwarm.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/HKUDS__CatchMe.txt": {
+   "bytes": 1010,
+   "sha256": "77d06a77ed480fe5328f0189744252b5766092d1e1cc7f6c9cdef61a8e73a9b4"
+  },
+  "envs/HKUDS__OpenHarness.txt": {
+   "bytes": 1669,
+   "sha256": "00311f16bbc0c01f7c5e288a14c2d98bb20e4ca42f8a0652f74dfdcc1f271eb3"
+  },
+  "envs/HUANGCHIHHUNGLeo__claude-real-video.txt": {
+   "bytes": 437,
+   "sha256": "215d28f7d90e5ecf217748f87cd99a96aedfd85d1696929c239900b695bf663f"
+  },
+  "envs/HackingDave__nightwire.txt": {
+   "bytes": 2033,
+   "sha256": "068fb6ad85f33fe74700f9a87d815197cb2dcb943eec03c05d75c49b7e06de2e"
+  },
+  "envs/HeartMuLa__heartlib.txt": {
+   "bytes": 2242,
+   "sha256": "c78791c888c44e6c0e9c902745ac75ca3482c795090410fddf4156a4e81e64d0"
+  },
+  "envs/HexRaysSA__ida-mcp.txt": {
+   "bytes": 319,
+   "sha256": "616dd3d75a00b852f6322050f4a8d48364ebcbbe8296017f5a94407bd6713a04"
+  },
+  "envs/Hikhakk__higgsfield-mcp-unified.txt": {
+   "bytes": 1574,
+   "sha256": "31003a16bcaabe2f2b3173693d7bd75fd71bed6ccb845bf5b9db6a688e277dd0"
+  },
+  "envs/HimanshuJ16__Algo-Trading-Skills.txt": {
+   "bytes": 338,
+   "sha256": "9fdb865b75d77f8df69eca8a7ea1f0ab25016a823293d1071ee8dae0e167b209"
+  },
+  "envs/Hongjian01__ClimWorkflow.txt": {
+   "bytes": 1909,
+   "sha256": "8fa17d660f2240b8cb41802c8c20126d35ba09c7b9b913f41fdcfd580f98d093"
+  },
+  "envs/HongyeYangGT__DepthBenchCAD.txt": {
+   "bytes": 228,
+   "sha256": "25c60e9489b0b20ec23b32978ff38c4673b755a16228c2353b862822e682b3af"
+  },
+  "envs/HuangYuChuh__ComfyUI_Skills_OpenClaw.txt": {
+   "bytes": 513,
+   "sha256": "b3cb00016adffde06631a3e5ea80fcd5e6fefe1e29bcbd983c97a0a342cfe921"
+  },
+  "envs/Human-CLAW__HumanCLAW.txt": {
+   "bytes": 445,
+   "sha256": "ac7a911abbdcff5fc2279da78d4f4f14f29d0c86ce46a8ba7bca7e061292c588"
+  },
+  "envs/IOST-ASCOL__doc2tex.txt": {
+   "bytes": 383,
+   "sha256": "28236af73cb3a28bc44b3b70ff8a55a926e6e87bfea4c1f298cb8118bf758d83"
+  },
+  "envs/IRMVLab__awesome-robot-learning-from-human-videos.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/ImUpXuu__SIWX.txt": {
+   "bytes": 497,
+   "sha256": "3cc9570329bb6ef510f50b6a5b3c44cdd8f5aab4c050ad4e359d1d98b2b027ee"
+  },
+  "envs/InferMatrixLab__vllm-rlt.txt": {
+   "bytes": 1327,
+   "sha256": "b25a54b7fc0276c77ef1eaaa41e44f680cbeb0971f0250e7a1e2775fcd181d17"
+  },
+  "envs/Inferact__tpu-megakernels.txt": {
+   "bytes": 1819,
+   "sha256": "c83e4eb00c4b5ea7ace8939132b742f11c2e8707605ab578027672b307c2df58"
+  },
+  "envs/InternRobotics__REAL.txt": {
+   "bytes": 657,
+   "sha256": "7c7318351ca09b38d0e5e826d7b5efc5d2ba1c66b3deb6fc4f84fe170fc149c4"
+  },
+  "envs/Ishannaik__agent-sweep.txt": {
+   "bytes": 1162,
+   "sha256": "83eab6a3e11d3d1e0cb4a9ba258246130e97025c78282776381882cc6c9c8d6a"
+  },
+  "envs/JEen-wang__Adaptive-rag.txt": {
+   "bytes": 3922,
+   "sha256": "28e2b49bc9fb2675f87a1b448461c1c76b8d71d0d7d38d5c868076f19f0ed155"
+  },
+  "envs/JacobJandon__OnionClaw.txt": {
+   "bytes": 394,
+   "sha256": "bb215cbe28f3cdbfb452ea3068467001b37247375371173694afd90089f0f290"
+  },
+  "envs/JailbrokenAI__wallbreaker.txt": {
+   "bytes": 1106,
+   "sha256": "4ace6e74fe7c5a01e363ca31d8cc880f9290c76c915e1ab579fef42840893483"
+  },
+  "envs/JameZUK__os-kea-unbound.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/JamesKInner__Covalent-MAS.txt": {
+   "bytes": 228,
+   "sha256": "25c60e9489b0b20ec23b32978ff38c4673b755a16228c2353b862822e682b3af"
+  },
+  "envs/JamsusMaximus__trainingpeaks-mcp.txt": {
+   "bytes": 1018,
+   "sha256": "22aa213fc477267bbea842e060946467acb71d87cd86686149523a8fefcc1fff"
+  },
+  "envs/Jaxon1216__interview-analyzer-skill.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/JayCheng113__skill-retrieval-mcp.txt": {
+   "bytes": 765,
+   "sha256": "1f7e75be37f81754beca9694a6281dcc25973348582c09a1f20272bd90e50ac2"
+  },
+  "envs/Jesseovo__last30days-skill-cn.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/Jia-Ethan__claude-keysmith.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/Jia-Ethan__grok-keysmith.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/Jia-Ethan__zcode-keysmith.txt": {
+   "bytes": 228,
+   "sha256": "80448e34a3953d2c4ca788a33e53eecae8b612744b22d63ee416565ac222c3b3"
+  },
+  "envs/JiuliNuoyi__CodexRosetta.txt": {
+   "bytes": 662,
+   "sha256": "29bad01ae7329030963fa760961cc56f379ee9132e480775f46891f1a84f27df"
+  },
+  "envs/Jotham-LEC__greyline.txt": {
+   "bytes": 359,
+   "sha256": "28590b2b69e5a7f404f7bca7f11e327b08bc18cad726abbbbc6ef446b6d45863"
+  },
+  "envs/JuanjoFuchs__ccburn.txt": {
+   "bytes": 993,
+   "sha256": "2c42e4b05ccfe1496511571e05ae5113e842df55dae653f5375df47b23b483ab"
+  },
+  "envs/JudoChinX__rangarr.txt": {
+   "bytes": 1016,
+   "sha256": "6c1fd35afa77ab939c4eef397bb99a8160c9718b69e30a846cff26693a8a8ffc"
+  },
+  "envs/Jyzan__HypoForge.txt": {
+   "bytes": 1107,
+   "sha256": "49c4445f538b96936700409e52b149213427c8ac056d16dad3b90cddf4d3abeb"
+  },
+  "envs/Jz8Root__xiaomi-hyperos-bootloader-unlock.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/KAIKAKU-AI__epicure-mcp.txt": {
+   "bytes": 1248,
+   "sha256": "a744784066fd3cb418ecc75f039869089bf797a30f58b0d0853572b617d9637a"
+  },
+  "envs/Kaimen-Inc__Co-Scientist.txt": {
+   "bytes": 2123,
+   "sha256": "eefa0749ada7c7a9b5239df0ac7ee81c5896338a3bbb7cdb3f290259362f0f9d"
+  },
+  "envs/Kappaemme-git__codex-first-customer-finder-skill.txt": {
+   "bytes": 228,
+   "sha256": "25c60e9489b0b20ec23b32978ff38c4673b755a16228c2353b862822e682b3af"
+  },
+  "envs/KeWang0622__agent-zero-to-hero.txt": {
+   "bytes": 587,
+   "sha256": "2efbebd15cc55e8cf3290fb480ca715ceac5ab4a82b6530d02e66aa58cac65be"
+  },
+  "envs/KeWang0622__kaogong-skill.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/KevRojo__Dulus.txt": {
+   "bytes": 3322,
+   "sha256": "68924cf9e3d803a6c0102f9027bb40450febd05e72ed6336b8e4b226beb44b48"
+  },
+  "envs/King52HerTz__DaheiAIPusher.txt": {
+   "bytes": 381,
+   "sha256": "1e320a21912080bd2ad1997f2bdaffb5d38eb578ae3f5332d2506397e024e971"
+  },
+  "envs/Knowledgator__RetriCo.txt": {
+   "bytes": 1506,
+   "sha256": "7b57fbe4c4ad89b34aae43c3c27afbd5c2ce646ba9e6b89f5824c3a96a7a7d73"
+  },
+  "envs/L0NE-6__WorkBuddy-Daily.txt": {
+   "bytes": 306,
+   "sha256": "a88bdbfe53de6a69819b2c26b18916bb41162c7ab570c1ea3649d3eba2284d27"
+  },
+  "envs/LI-NA__zed-i18n.txt": {
+   "bytes": 273,
+   "sha256": "807ae1bd861349d23c8de6bc1e591afe8555ed7c1e761afffaf18f0bd01a1345"
+  },
+  "envs/LING71671__open-reverselab.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/LabRAI__LangSkills.txt": {
+   "bytes": 1880,
+   "sha256": "fb545ba259b66c00cdbc7c781d69f9d13f386d5906b240c115d57f428a10e2e2"
+  },
+  "envs/Laith0003__ux-skill.txt": {
+   "bytes": 916,
+   "sha256": "6e0151d3d116224bb435716697cceff8c69f6dcb883684fa9ca7f4d9e455bc72"
+  },
+  "envs/Larens94__codedna.txt": {
+   "bytes": 482,
+   "sha256": "7929a8f6d5b8fa31e7f2839e7a16ddbb1b244e1d16c35142dfc586a4ec270f79"
+  },
+  "envs/LearnPrompt__skillrush-town.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/LiJinHao999__astrbot_plugin_hapi_connector.txt": {
+   "bytes": 406,
+   "sha256": "d113cbbc69e58dd776dc17ceac6b28761513fde819131f950fb63f773d508922"
+  },
+  "envs/LiberCoders__CLI-Gym.txt": {
+   "bytes": 2208,
+   "sha256": "a244c8f2ef69bbe03bdb9f77e2b6adcdba1f7ce27424c1f0fa94ef122bbbf05d"
+  },
+  "envs/LiberCoders__FeatureBench.txt": {
+   "bytes": 2959,
+   "sha256": "0a17f90f22756f071a57dfe6477e2d6b020aa3cba25a3e6e4cdbf6e18695bb77"
+  },
+  "envs/Lihonggang-scnu__VeriTMM.txt": {
+   "bytes": 509,
+   "sha256": "61d9d6b5b66d6d544f4404022fce19b143d759d73378e585e186a66300536c1f"
+  },
+  "envs/Liquid4All__ifstruct.txt": {
+   "bytes": 340,
+   "sha256": "487c7ad02da2721892aed13452ac359e04551830902385d980e5e7b90b0de539"
+  },
+  "envs/LittlePyx__Pi_zaya.txt": {
+   "bytes": 1372,
+   "sha256": "98ecc7159bf6a950e30ca82b21f42294badf9ff7e82a30822b0d15003393796f"
+  },
+  "envs/LiuMengxuan04__shushu-internship-tool.txt": {
+   "bytes": 216,
+   "sha256": "607e8608288c0c4282052357efce52bbba56d5a918237689e810ae1d09ff96b8"
+  },
+  "envs/Liuziyu77__AnythingAtlas.txt": {
+   "bytes": 228,
+   "sha256": "af030f5b1915871bcdea4e185081c6132b8c38690067167a8ba47a0de3690af4"
+  },
+  "envs/Loki200399__india-itr-copilot.txt": {
+   "bytes": 228,
+   "sha256": "06efd6e0d0f83a9695590c7c751885cffa8f2a34abdfaa753a404041e18bc356"
+  },
+  "envs/LukasNiessen__ArchUnitPython.txt": {
+   "bytes": 365,
+   "sha256": "3a6ce80884c2aea62969b776d95caf7aa2170310793e59ee84c32c14c826f334"
+  },
+  "envs/MCERQUA__OpenVoiceUI.txt": {
+   "bytes": 937,
+   "sha256": "48adf98184f7bdbd964af2a01fc7c735a4fc3eadb832d2711c1adba22043b513"
+  },
+  "envs/MDX-Tom__gpt-instruct.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/MahanKenway__Freedom-V2Ray.txt": {
+   "bytes": 522,
+   "sha256": "e15b42e4a9a1914b722ebb30f408ed3233e2c085cb1809cdb704954e7adeab8c"
+  },
+  "envs/MarcBresson__schedium.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/Mascaraneous__Memory-palace-for-ai-by-mila-jovovic.txt": {
+   "bytes": 1937,
+   "sha256": "d59b668019cd7e0065490b162f6e89e17d81616dbf4fec9807c70ded3cd70e2e"
+  },
+  "envs/Masriyan__Claude-Code-CyberSecurity-Skill.txt": {
+   "bytes": 908,
+   "sha256": "25cd0927553c71f2f93e0773ef8b04d13b967fdd00bfa042d4ae69ef29b17dc7"
+  },
+  "envs/Mats2208__MCP-Packet-Tracer.txt": {
+   "bytes": 834,
+   "sha256": "bbbd06b4b743c48fd97ad0ea5dd9c9d737224b349ac65032d3465e98cbc97027"
+  },
+  "envs/MaxEllis__orcaslicer-mcp.txt": {
+   "bytes": 774,
+   "sha256": "dd49990aec7d6e35b7059563f014a9a7b4576b9b5f77bbda0556c24c3ef2e86c"
+  },
+  "envs/MaxFreedomPollard__Compartment.txt": {
+   "bytes": 977,
+   "sha256": "4e16bdad67f8518d4047aeec5aed965456ecd17042bc72bc5002f8feca8107da"
+  },
+  "envs/MaxHu-xuan__artifactproof.txt": {
+   "bytes": 202,
+   "sha256": "8ea37fec933c0973c31bb18efb138ed4f84bb6e9c22f17cf8593a7032450dbfa"
+  },
+  "envs/MaxHu-xuan__task-state-guard.txt": {
+   "bytes": 202,
+   "sha256": "8ea37fec933c0973c31bb18efb138ed4f84bb6e9c22f17cf8593a7032450dbfa"
+  },
+  "envs/MayersScott__rkn-block-checker.txt": {
+   "bytes": 305,
+   "sha256": "73980085adb0651aaa420229520a27571ddbe222c938e8ec2ebaa68ae03d4248"
+  },
+  "envs/Mcp-Brasil__mcp-brasil.txt": {
+   "bytes": 1934,
+   "sha256": "45753cd76e0048e8ba5394bbb239f4409076155f9e7bb07ba90ed02e163d1abb"
+  },
+  "envs/MemTensor__OmniMemEval.txt": {
+   "bytes": 742,
+   "sha256": "46059778af7b9a1dcf6131d1036a838344ec5d4177857dc6cf2b140922a54d4f"
+  },
+  "envs/MiaAI-Lab__Qwen3.8-27B-16gb-NVIDIA-GPUs-one-click-install.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/Miguok__fable-harness.txt": {
+   "bytes": 228,
+   "sha256": "80448e34a3953d2c4ca788a33e53eecae8b612744b22d63ee416565ac222c3b3"
+  },
+  "envs/MisiteQ__fnmonitor.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/Miso2233__SonettoHere.txt": {
+   "bytes": 2189,
+   "sha256": "f35c66a3243ff0a6e5b7eff54db01146c839bb77198fcb6fcc59a444ce09c19b"
+  },
+  "envs/MohamedAbdallah-14__unslop.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/Mosaibah__oreilly-ingest.txt": {
+   "bytes": 669,
+   "sha256": "edf6bb70d6da1c549a88720b733e30fd3484776df4c30770ee9bfdc7aa1f954a"
+  },
+  "envs/MrSpideyNihal__FixMySlop.txt": {
+   "bytes": 725,
+   "sha256": "e36452c7787cf32b6e38b45232bb33aef3d6ca628b92bf67f793178711565179"
+  },
+  "envs/NVIDIA-AI-Blueprints__Retail-Agentic-Commerce.txt": {
+   "bytes": 1313,
+   "sha256": "3e211bd30f121ce08e1dfe0854743b28d5fc359e8da49de541fb919f44f498af"
+  },
+  "envs/NVIDIA-AI-Blueprints__nemotron-voice-agent.txt": {
+   "bytes": 2646,
+   "sha256": "ec8d0015136b1d996f4ff41a82060b54af549e499a96ff0d3d21bff5d81f2a90"
+  },
+  "envs/NVIDIA-NeMo__labs-molt.txt": {
+   "bytes": 5569,
+   "sha256": "a373d9d02b9ffedd371c8e82973754ff1c97178aac3a82e4e52f49209d079a66"
+  },
+  "envs/NVIDIA__nvidia-kaggle.txt": {
+   "bytes": 1305,
+   "sha256": "135dc51bf440250c5b3aa3b0fcb9254892b7fe4a55dbc7f8c8e6939e07fe7cc3"
+  },
+  "envs/NVlabs__CuTe.txt": {
+   "bytes": 289,
+   "sha256": "958bd33ebe10a80ddde77bb236b41385a540680f164beb50ee6c7e53c09e7d64"
+  },
+  "envs/NVlabs__kda.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/Nanako0129__pilotfish.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/Nanako0129__sepia.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/Nebutra__MinerU-Skill.txt": {
+   "bytes": 345,
+   "sha256": "810fea8f7034eaa244aeb53a384d87012a44b4110b31a92ef062ece6ea591cb5"
+  },
+  "envs/Necrosiak__Steamcord.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/NetSPI__AD-PathFinder.txt": {
+   "bytes": 536,
+   "sha256": "6396ac3ef46579f7db4403306b32325150f554b9943e174849caefcee89f88eb"
+  },
+  "envs/NetSPI__ForceHound.txt": {
+   "bytes": 659,
+   "sha256": "6b19911aa0404d09340b16405c22b4bb7fd3452f2504554418257e63800a3f1d"
+  },
+  "envs/Netw0rkNoob__VulnClaw.txt": {
+   "bytes": 1130,
+   "sha256": "e34ae13d2a90827289e745bdb7ee30b81802489875b7a9fbf17d33a214be2828"
+  },
+  "envs/NingyuSUN__bioai-evidence-validator.txt": {
+   "bytes": 1888,
+   "sha256": "1ebb8ea8a590a4c633655f07e400658f8302a571e1d31c7741d538e48e5fd64f"
+  },
+  "envs/OPTIMETA__PAIDEIA.txt": {
+   "bytes": 228,
+   "sha256": "bbc72cc541b31f871633bcdbd806ad0c6c592d6627109a1c0a4a09ac5d54abfa"
+  },
+  "envs/OSideMedia__higgsfield-ai-prompt-skill.txt": {
+   "bytes": 292,
+   "sha256": "cd152c35ecff7ee02ce9d8183b1737d4a8fdcffe29f52d62927fc17fdac20388"
+  },
+  "envs/OWASP__Agent-Security-Regression-Harness.txt": {
+   "bytes": 478,
+   "sha256": "341523a5f36323bdb1f75b1b2e36c32d76e045c78d75c0da6c0dd66fb1521ec3"
+  },
+  "envs/OWASP__openshield.txt": {
+   "bytes": 1879,
+   "sha256": "2e0cbadddb1cfca33f1aae1ea26c3541172462cb61c723b8229e187fe5c3b8f4"
+  },
+  "envs/OWASP__www-project-agent-memory-guard.txt": {
+   "bytes": 628,
+   "sha256": "47bceeb0c5be1648c23a218dc3875abc04d67a16ff70d12d463a6791e6ba32b2"
+  },
+  "envs/OliverDOU776__From-Calibrated-Confidence-to-Calibrated-Reliance.txt": {
+   "bytes": 488,
+   "sha256": "d3e9761ba25ddd1d1e6543fd55bf51988ef5e702c87a2dfe6a0b2e3a6ec90431"
+  },
+  "envs/OnlyTerp__prompt-cache-skills.txt": {
+   "bytes": 202,
+   "sha256": "f51f30e278e563f39806dbe821052d8754fbfade3b28deb02ce4359039162430"
+  },
+  "envs/OnlyTerp__turboquant.txt": {
+   "bytes": 1420,
+   "sha256": "98227fe51b44328370e8a0c63decad68e79756f2154f3edb1669a77e331c7ccf"
+  },
+  "envs/OpenDCAI__DataMind.txt": {
+   "bytes": 2486,
+   "sha256": "8835488f519ea88a425aaa00d49ca953b9cb127acc338065c3110608327c1d79"
+  },
+  "envs/OpenDCAI__ThinkFlow.txt": {
+   "bytes": 3417,
+   "sha256": "abb448fffe8c5120c2c9528d6be79c6d09df436b2bdfb20aea9351952dd6660a"
+  },
+  "envs/OpenFormosa__BlueMagpie-TTS.txt": {
+   "bytes": 1724,
+   "sha256": "9a1718c4fe88c57ba6bfd459ddc28381d1540828c5f2bc1d57c83af0282dbb30"
+  },
+  "envs/OpenGradient__ghost.txt": {
+   "bytes": 2631,
+   "sha256": "2cb1946bc5d3e8cff8eab0e0af782bcbbf0563a86eee1d492c8203944e47803f"
+  },
+  "envs/OpenMili__aimili-vpngate.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/OpenRaiser__NanoResearch.txt": {
+   "bytes": 1208,
+   "sha256": "f2bf0c05afdd49c83c76564e9566ed09fc6dea907a1d048a22fbd3a45f88c98e"
+  },
+  "envs/OpenSenseNova__Looped-DiT.txt": {
+   "bytes": 2018,
+   "sha256": "d17afa51fe36213cd92498951a890c12f03227a52ea17d100dfa80fec0db146c"
+  },
+  "envs/OpenSenseNova__SenseNova-U1.txt": {
+   "bytes": 1391,
+   "sha256": "1d6d1332d1b8d6cd3037041623982fe14f6320ed85ca2a1149f08ea1eddba6d1"
+  },
+  "envs/OpenVanta__GrantGuard.txt": {
+   "bytes": 202,
+   "sha256": "2a175bcda925fab32d86d732fbd2a350273f60f9369edfa0df6945c5591bc638"
+  },
+  "envs/Oruk-AI__orukeet.txt": {
+   "bytes": 678,
+   "sha256": "5689e7073288e52a949cb7eba169e97806f101af62d5b08a9e3e2fa6a13dbe04"
+  },
+  "envs/P-Adamiec__Free-Games-Claimer-Remaster.txt": {
+   "bytes": 797,
+   "sha256": "bcb796e872c27e475a0bfc1b648318cd35d3854f2aa2c42ae06d2a14bffd2667"
+  },
+  "envs/PCinkusz__hermes-achievements.txt": {
+   "bytes": 228,
+   "sha256": "62c7a99ca5cf3e9f87aefb1994701927c73c879cdc13b5197cb4111e8fcb20f1"
+  },
+  "envs/PXSYS13__yadisk_backup.txt": {
+   "bytes": 659,
+   "sha256": "d479ffe808e14e84dcfd0307f0eadf158c0fb2b33bbfa2df8754d4a5985c4f3f"
+  },
+  "envs/Panniantong__Agent-Reach.txt": {
+   "bytes": 601,
+   "sha256": "07b62784c7c37506d90f2d7095861b9cf7127bd656fe6b94060bcfdabc19d267"
+  },
+  "envs/Parcle-AI__parcle-memory.txt": {
+   "bytes": 277,
+   "sha256": "a7bc13915f5a480cac70a7effe97d8291f8983090d8dfcb67387451d5ed355a9"
+  },
+  "envs/PentHertz__grimoire.txt": {
+   "bytes": 285,
+   "sha256": "0047c4ed66eec1aa4e4f9c4114357898f0d8dcb1637b403269c5a2c33de88a11"
+  },
+  "envs/PhonePe__nika.txt": {
+   "bytes": 1683,
+   "sha256": "6bda50a01bbf2d7ec7d80455620fef07358d95efa4d3806afe25cf4015034cdd"
+  },
+  "envs/PhyAgentOS__PhyAgentOS-core.txt": {
+   "bytes": 2250,
+   "sha256": "dbc4e5de0f062d808bf90f50a629b184f2480a1eba656ba8c689ae92d69247e4"
+  },
+  "envs/PiaoyangGuohai1__cli-anything-zotero.txt": {
+   "bytes": 279,
+   "sha256": "194f765bf43652c70be05c714f32b22ee7150ff0e33170b9e1d5259fcdc41d2f"
+  },
+  "envs/PolarPatch__BlueWatch.txt": {
+   "bytes": 536,
+   "sha256": "13ac69dab19197e1dc6b58e3f2cce4a057e8a5598c9b3cb6814b7d93af503099"
+  },
+  "envs/Polymarket__py-clob-client-v2.txt": {
+   "bytes": 955,
+   "sha256": "cd1ee3526e0d78daa9634a7387d5422bbafc4bbc5ab8cce4aab092203c6e4632"
+  },
+  "envs/Prateek-squadron__hyprconf2lua.txt": {
+   "bytes": 228,
+   "sha256": "f1b0343284996211d0c1c11773ae41947509698493c74181188711c18e671d0e"
+  },
+  "envs/Prescott-Data__jarviscore-framework.txt": {
+   "bytes": 1385,
+   "sha256": "fbd2c5b3176d230903cd180ae291ff208a06fa57fb47451547bff0084f72039d"
+  },
+  "envs/PrimeFoldTools__Andon.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/Priyanshu-byte-coder__contextrot.txt": {
+   "bytes": 462,
+   "sha256": "da06fa31b7581b542e050cb046c9c99ca3715ed8396d41a2308492968c72be3e"
+  },
+  "envs/PurrPod__purrcat.txt": {
+   "bytes": 4222,
+   "sha256": "6e1f149013ee42e9252def0e36f71bf89a832694cc0ab9f3754890fb7859092e"
+  },
+  "envs/QNIX-Dev__eligibility-antigravity-patcher.txt": {
+   "bytes": 333,
+   "sha256": "a8584763c792858e7978e70ba17ab7f436ed1321c1f6e2d73d2b1c0404d22531"
+  },
+  "envs/QuantJourneyOrg__quantjourney-bt.txt": {
+   "bytes": 1733,
+   "sha256": "b8631c4906162a1fbe91a506348b5fbc2644bcc85cc0bd4f58674617fb99ad75"
+  },
+  "envs/QuantumBFS__sci-brain.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/RHEcosystemAppEng__agentic-plugins.txt": {
+   "bytes": 542,
+   "sha256": "fcab1cf13ce7f78a00fae91aa19f7c8cae63318215a12d628bfe91f33e4d7646"
+  },
+  "envs/Rainman69__SNISPF.txt": {
+   "bytes": 202,
+   "sha256": "74da0933d0c1c0034dd93c94211daed828dad6758aa52b871edf8eab7e66f9b3"
+  },
+  "envs/RainyMarks__DeepX.txt": {
+   "bytes": 670,
+   "sha256": "c54e26f041f8340cbb665b157f82963e8a6c728229705a6886334766bde0fa81"
+  },
+  "envs/RayFernando1337__rayfernando-skills.txt": {
+   "bytes": 228,
+   "sha256": "06efd6e0d0f83a9695590c7c751885cffa8f2a34abdfaa753a404041e18bc356"
+  },
+  "envs/RedRanger14__decky-nexus.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/ReikanYsora__Helios-Forecast.txt": {
+   "bytes": 228,
+   "sha256": "f1b0343284996211d0c1c11773ae41947509698493c74181188711c18e671d0e"
+  },
+  "envs/RenaGao__jev-dataops.txt": {
+   "bytes": 547,
+   "sha256": "dacccc68534220be9fadfb03914be2308da0a8349463efa55f827de8148d241b"
+  },
+  "envs/ResearAI__DeepReviewer-v2.txt": {
+   "bytes": 1083,
+   "sha256": "56095f0cd180b9af295ae5ae411e39b1938c572289b73996678b0aaa0300d701"
+  },
+  "envs/ReyemTech__mcp-canada.txt": {
+   "bytes": 2035,
+   "sha256": "105f129a10024a433fd12c56d67c62833b8ef5663353b237d6215886d3d8f3ec"
+  },
+  "envs/Riccardo8888__agent-link.txt": {
+   "bytes": 250,
+   "sha256": "556bd882b34765acc18d628c1e189badb776f707c5f71a9f9f04af69b84a7218"
+  },
+  "envs/RipperdocNiladri__ASCII-Art.txt": {
+   "bytes": 256,
+   "sha256": "4af99051da4f34e0f59cfc65d2d913c03732e7edb21eebfe48c4740a1b6860f7"
+  },
+  "envs/Rizzo-AI-Academy__rizzo-flow.txt": {
+   "bytes": 505,
+   "sha256": "4236afeeb625d382aa558cb07b6db019c58dc98a215666ec871fc148adf6dde1"
+  },
+  "envs/RogoLabs__VulnRadar.txt": {
+   "bytes": 753,
+   "sha256": "801069eaaa4059153f63f61352c19bd24debec1d3e9bd86893001bcffb5a296f"
+  },
+  "envs/Rohithkadaveru__ha-pass.txt": {
+   "bytes": 741,
+   "sha256": "5bc2a68f562ff5a8640e89cd4ae10fe6b00a56f1d57be01b353b726c0f7e8933"
+  },
+  "envs/Role1776__netmon.txt": {
+   "bytes": 771,
+   "sha256": "103661beb0a5d4a4feaec575f07a641ed05e0773a70f24f96b871a434977abbf"
+  },
+  "envs/Runnin4ik__dpi-detector.txt": {
+   "bytes": 420,
+   "sha256": "1afdbc02daba2f389ffd646558a9dce0e39aab696b859e94002e90fa934fa912"
+  },
+  "envs/SENSE-Lab-Security__SplashAds-Countermeasures.txt": {
+   "bytes": 276,
+   "sha256": "f3a1fd7ea169389c44ef4786b4914174dd94a9b474137b826b2b5bb125682ac1"
+  },
+  "envs/SYuan03__Skill-Anything.txt": {
+   "bytes": 891,
+   "sha256": "8652e755abc726e4c4a72f68da8b7a7c778c71cf735f1ef8cb77d7e4fea97f2b"
+  },
+  "envs/SalesforceAIResearch__VoiceAgentRAG.txt": {
+   "bytes": 454,
+   "sha256": "a2065a4bbf66d926caf4fdba07902fe1b287f39547bcf92541c514b80fefd593"
+  },
+  "envs/Sank6__iCloud-Keychain-for-Linux.txt": {
+   "bytes": 429,
+   "sha256": "6cc9f56507da11b5ad74c45ff5b07db249b6511e5cad98d9569cc8c2b28df66d"
+  },
+  "envs/SantanderAI__autoguardrails.txt": {
+   "bytes": 202,
+   "sha256": "9527c88650ee1fcc25aff07faf51a8f10c0c7a31beb508a3e72e99c8aba12185"
+  },
+  "envs/SantanderAI__gen-fraud-graph.txt": {
+   "bytes": 473,
+   "sha256": "785536f683829c0468ea3717715cdf6f6b741634d2aa2fb4c437d82660fead02"
+  },
+  "envs/SantanderAI__llm_bridge.txt": {
+   "bytes": 392,
+   "sha256": "b70c727a1280511f3fc440fa0cde23d1af991e79eebf90781b565bbab319fcf6"
+  },
+  "envs/SantanderAI__ralph-vault-skill.txt": {
+   "bytes": 228,
+   "sha256": "cd3cd9db273a931a63dd5ccef796eb66f00cf1cce91d9d8a334454eb2715111e"
+  },
+  "envs/Scottcjn__bounty-concierge.txt": {
+   "bytes": 305,
+   "sha256": "4275a45124b6bfb4e1e32cab6a4635895eb9caad153a60a15f1a11ed9685841d"
+  },
+  "envs/Scottcjn__echoes-silicon-age-bridge.txt": {
+   "bytes": 228,
+   "sha256": "ef77639b73e2b41c7e915e079368a1d10f55d7ddd12d5c1e3e994cc4cb951f23"
+  },
+  "envs/Scottcjn__grazer-skill.txt": {
+   "bytes": 456,
+   "sha256": "7ed71cf165de38f5a003f1941a26cb6b8446c4e161f1c2f9af18ce924c4ee05a"
+  },
+  "envs/Scottcjn__mlx-coffers.txt": {
+   "bytes": 689,
+   "sha256": "f2fc27720652300fca531c2fafd7a7a3c79b48676f6f13dbff199228b3aed639"
+  },
+  "envs/Scottcjn__qb-auto.txt": {
+   "bytes": 228,
+   "sha256": "afff731732d0ed7c63620533ac4886a499f57e93a9b9c1851cbee9de442769a1"
+  },
+  "envs/Scottcjn__rustchain-monitor.txt": {
+   "bytes": 305,
+   "sha256": "73980085adb0651aaa420229520a27571ddbe222c938e8ec2ebaa68ae03d4248"
+  },
+  "envs/Scottcjn__shaprai.txt": {
+   "bytes": 772,
+   "sha256": "b279cc2c95d6bcdcbdc9de9814ee81f9d3f8d5603ceae2fb78870a4f79b4e217"
+  },
+  "envs/Scottcjn__trashclaw.txt": {
+   "bytes": 228,
+   "sha256": "25c60e9489b0b20ec23b32978ff38c4673b755a16228c2353b862822e682b3af"
+  },
+  "envs/ScrapingBee__scrapingbee-cli.txt": {
+   "bytes": 1444,
+   "sha256": "c79f7e3d72035c17cda78cb18f590c970ebf7916e5f23064e0bf5cfb2f73fd60"
+  },
+  "envs/SeanJ1ang__design-judge-skills.txt": {
+   "bytes": 228,
+   "sha256": "afff731732d0ed7c63620533ac4886a499f57e93a9b9c1851cbee9de442769a1"
+  },
+  "envs/SeanWong17__album-assetizer.txt": {
+   "bytes": 508,
+   "sha256": "b1eff1649815a9368fcf0b4f42937f39acc643f1852c5e77016ee122989b94a6"
+  },
+  "envs/SecurityRonin__docx-mcp.txt": {
+   "bytes": 1618,
+   "sha256": "599d461d16ce4f97bbcc0659797412a550052bcb7ae691615e2af15b2459f0fa"
+  },
+  "envs/SerendipityOneInc__ZooData-Skills.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/SesameAILabs__turnbench.txt": {
+   "bytes": 1096,
+   "sha256": "f531e9e64a00005f54964a7423b7f7e37ea4d373c73bc5325cff5a73eb5ad832"
+  },
+  "envs/ShahabSL__twoman.txt": {
+   "bytes": 365,
+   "sha256": "ce799c6f3365f98b67615230c94723ac5a35baf4f28eeee5cf13a3d33690076e"
+  },
+  "envs/Shelpuk-AI-Technology-Consulting__kindly-web-search-mcp-server.txt": {
+   "bytes": 1362,
+   "sha256": "e555f02cc4ce78fb968d52ee56838235e25000e75d6a9dea312d2c72862b1322"
+  },
+  "envs/ShinnAsukha__oxware-hypervisor.txt": {
+   "bytes": 228,
+   "sha256": "ef77639b73e2b41c7e915e079368a1d10f55d7ddd12d5c1e3e994cc4cb951f23"
+  },
+  "envs/Shopify__claude-for-commerce-examples.txt": {
+   "bytes": 1550,
+   "sha256": "6803d3cc845a7a162709b2cbf6ff4a26a7c1892375d1f34b050bc2aee98f2f9b"
+  },
+  "envs/SikamikanikoBG__homelab-monitor.txt": {
+   "bytes": 852,
+   "sha256": "c230c6ef37d24eb87dd5052bea295e5c481a1ec16e7ddfa2b10ec03b98bedc9a"
+  },
+  "envs/Simbastack-hq__framedex.txt": {
+   "bytes": 3574,
+   "sha256": "a8698fb72bd9e86120ad75e489824c01a2cbfece65ecc91fb11e4b1e985a0f4e"
+  },
+  "envs/SirBlondieDK__HADocs.txt": {
+   "bytes": 317,
+   "sha256": "dd49f2783a65c6e0a6c57475077fe4df6afe723625f6e95f4d2257abed924b43"
+  },
+  "envs/Slickorps__ReinforceTrade.txt": {
+   "bytes": 2360,
+   "sha256": "3aee4fb11a7d6235f0df318c3c61f98a6784965832826427fc694b8b5b32cf24"
+  },
+  "envs/Sophomoresty__gemini-web2api.txt": {
+   "bytes": 263,
+   "sha256": "1d3e28bdfe5f5bb59a56df60ee74ea35bfc9eee01988a46ed737b39664f9b2ee"
+  },
+  "envs/SpikeCalls__FlyDrones.txt": {
+   "bytes": 442,
+   "sha256": "2ecb786ca5f3a5c86cf9b6b43ae84d8897c77a1b5f3b9a282a2689b47747d681"
+  },
+  "envs/Staatsgeheim__MathKernel.txt": {
+   "bytes": 1769,
+   "sha256": "833a21b45e63bab352751fc4d6863e78afbe31390187534cf163394d92848588"
+  },
+  "envs/StepaniaH__port-light.txt": {
+   "bytes": 709,
+   "sha256": "5364bfc28d37a03003790e435100009d7b272aed602e471e380b53081558a5e2"
+  },
+  "envs/Strategic-Automation__violin.txt": {
+   "bytes": 698,
+   "sha256": "2c833680450d9e1d3594fe32c69d8f4646c0b2846696b8ed80991d5cc3615ac0"
+  },
+  "envs/SupercmoHQ__superCMO-skills.txt": {
+   "bytes": 301,
+   "sha256": "32539d1ac77a08719b1aa44443bf86ac42804a939540ddd5e568ef1c9f845835"
+  },
+  "envs/TIGER-AI-Lab__ClawBench.txt": {
+   "bytes": 901,
+   "sha256": "4819bae6cb9fb659dedaf9bc67771bf54a1d08ff69ec86b7a5be105728575f07"
+  },
+  "envs/TNT-Likely__PanWatch.txt": {
+   "bytes": 2754,
+   "sha256": "0166f43d76bcf77cf3fdadcb2f1536849dc612586b72725d31f58d6ccaff40f4"
+  },
+  "envs/Tako-Research__TakoVM.txt": {
+   "bytes": 1308,
+   "sha256": "b3b0f593d936964d8be3246625233d0d50c7fdfa0375fed62a78fee4e2d64e5a"
+  },
+  "envs/TaraHome__taraassistant-public.txt": {
+   "bytes": 983,
+   "sha256": "26ab2da231deec881e72155cca949bcf769c553c093615acd1221372d519fe01"
+  },
+  "envs/TeichAI__teich.txt": {
+   "bytes": 1305,
+   "sha256": "7160316679268243f6987b36c28eb2577cd4d07e4c6898c39f04e58b331ac5d2"
+  },
+  "envs/Tejas-TA__predikit.txt": {
+   "bytes": 2574,
+   "sha256": "03e3f3287050cbc73bd0fcf424e8ade61536b4e34f593ab70aa73462538d1f60"
+  },
+  "envs/TencentCloud__octop-browser.txt": {
+   "bytes": 1127,
+   "sha256": "379ab78387fd48fbeb8a54ae7e871c5da5f98a3016e8e9d5c9da2ae4b0b58b96"
+  },
+  "envs/TencentCloud__octop-harness.txt": {
+   "bytes": 3502,
+   "sha256": "f990fba8787f41b2fd5d15bbf665f802166738ecad10db865badc1233d1eb032"
+  },
+  "envs/TencentCloud__octop-memory.txt": {
+   "bytes": 3111,
+   "sha256": "cfe5ebf5ff94b20ddc908d7243cf6fbda853bf5c4b74c95fcbb0faa8448c3d90"
+  },
+  "envs/TheAwaken1__Spark-Studio.txt": {
+   "bytes": 1594,
+   "sha256": "0f7c0e73c59da24478209e2a4bceb985ee6e36cf2b821ef3d9724419e2d5ab53"
+  },
+  "envs/TheJustinSunPrize__awards.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/TheQmaks__phantom-frida.txt": {
+   "bytes": 277,
+   "sha256": "15bb1c62443adc3cce663c6572f3c6b0f5d0f85aa7b64c64b80b5783488740d4"
+  },
+  "envs/TheSecuredAnalyst__security-suite.txt": {
+   "bytes": 1514,
+   "sha256": "9f422c4f7a362d35f86af347c6d8d94b1ccd9f88c3f99ba531b0df57e0c0c692"
+  },
+  "envs/TheTom__turboquant_plus.txt": {
+   "bytes": 665,
+   "sha256": "72510e4a80860bfa45afeddaafccab476fde6c5a6eed8966bcd00004c4717cfa"
+  },
+  "envs/TheoLeeCJ__SemIf-OpenJev.txt": {
+   "bytes": 1275,
+   "sha256": "030c58ea1b937067c17a55eadcc15ac0ec7633bfb332fc63bea30c96402720db"
+  },
+  "envs/ThinkOffApp__CarWatch.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/ThreatRecall__zettelforge.txt": {
+   "bytes": 2674,
+   "sha256": "51b06a21088a24cc7ea5e728d4c466ef14e7a8e22e2c935aad9636f49d6a36b4"
+  },
+  "envs/Tiger3807861189__J-Space-Cognition-Suite.txt": {
+   "bytes": 228,
+   "sha256": "eaa5f1a57b450923aca25e94cb79f5749687fa71345f2c2df3e65ec2a9179354"
+  },
+  "envs/ToRvaLDz__monique.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/TocConsulting__awsmap.txt": {
+   "bytes": 844,
+   "sha256": "3efaee688012774177fdee84cb66d44dde3b64c02457c7d53e50a2362dbe2b81"
+  },
+  "envs/TokenRhythm__claw-swe-bench.txt": {
+   "bytes": 742,
+   "sha256": "9919dc28f0e012b37d291fcae77198113871aaab93b9541390d4c9844de8bcb0"
+  },
+  "envs/Tonner-Zech-Group__chem-diagrams.txt": {
+   "bytes": 515,
+   "sha256": "948ed12a14495580e5c67625a3be024c987bad315bd604ff01a8e6f3b58b3cf6"
+  },
+  "envs/TonyWang-hub__mcp-cn-commerce.txt": {
+   "bytes": 1489,
+   "sha256": "bf4b29be4dc85bb76ee9067c69250f8326e498c4abf22d01a8f32354f750b21c"
+  },
+  "envs/Trampoline-AI__fractal.txt": {
+   "bytes": 1438,
+   "sha256": "f41121f61ad2a726cb32a769dc02f49ea3d38dead5946f095d6ba7b4373727dd"
+  },
+  "envs/TryCaspian__caspian-sdk.txt": {
+   "bytes": 410,
+   "sha256": "0a8b18e3e078914c8ef747cc4ace54316d8c08417fab28cc55355565a6d6de28"
+  },
+  "envs/TypeLLM__TypeLLM.txt": {
+   "bytes": 675,
+   "sha256": "bbb5d85a79d610b5e3e39091fab17ecc9f5ccdb48725ec5eb0babcf5fcb37a8b"
+  },
+  "envs/Unclecheng-li__DeepSec.txt": {
+   "bytes": 909,
+   "sha256": "d0a611f72eb11aa40a85f4b594f6c0289729dbdd7bac02cae27bd9dfafd75e7e"
+  },
+  "envs/Universal-Commerce-Protocol__python-sdk.txt": {
+   "bytes": 355,
+   "sha256": "ca1c15478639944acefc19aa246580011e8c64bf28438296a8280c4a58d0d827"
+  },
+  "envs/VRSEN__OpenSwarm.txt": {
+   "bytes": 4921,
+   "sha256": "40bea38dfa05e1fc293b875c450292fb2c28206fed3a7103544cbbc6d5b513b8"
+  },
+  "envs/VexedWilosn__AetherSwap.txt": {
+   "bytes": 743,
+   "sha256": "7150abaa61ee273aa6eadecd26734e8e14fe8bbc6804ba5546f6380e3993ffc6"
+  },
+  "envs/VibePod__vibepod-cli.txt": {
+   "bytes": 693,
+   "sha256": "0a472658ab2af9979160ca2607cf407312663aad81686e92901b708870c6b8f0"
+  },
+  "envs/Vigil-SOC__vigil.txt": {
+   "bytes": 3112,
+   "sha256": "e7f4491830e81248557e839ddfc24528e5ce313edcd0df8cffedd240fdab9900"
+  },
+  "envs/VladUZH__qwen-scribe.txt": {
+   "bytes": 836,
+   "sha256": "0e2d35503efcbee4614cdb7c3b613e18c5c50e8b1e5c585b188bd0e8930438ec"
+  },
+  "envs/Vladimir-Human__humanizer-ru.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/Waybox-AI__roadtrip-skill.txt": {
+   "bytes": 714,
+   "sha256": "4f6040efc9e25515ce474cb53f62ffdac502f7f8dd55a5c2678eea96834e01ee"
+  },
+  "envs/Windy3f3f3f3f__claude-code-from-scratch.txt": {
+   "bytes": 228,
+   "sha256": "bbc72cc541b31f871633bcdbd806ad0c6c592d6627109a1c0a4a09ac5d54abfa"
+  },
+  "envs/Worldbuilder013__HEXIS.txt": {
+   "bytes": 847,
+   "sha256": "ac5caaaf9f7430bef59fabba012c16c729907c98f6570178d1d9e565e90e2c75"
+  },
+  "envs/Wuuu-uu__nanobot-feishu-specilized.txt": {
+   "bytes": 1502,
+   "sha256": "9f027cd38e543b2f0751e8a2fbfc11577b47db81d7b6b7a038ebc9746aa6a151"
+  },
+  "envs/XMihura__Kanvas.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/Xiaowen-Jiang__agent-enterprise.txt": {
+   "bytes": 1365,
+   "sha256": "a0e6ab805b0b3f40a0763216f3e91a3b13d1ac009b026065f9ac86fb23d238a7"
+  },
+  "envs/XxxXTeam__freebuff2api.txt": {
+   "bytes": 577,
+   "sha256": "e936359ea08720d082d6026553511f6a230df14b50cddf187502cebba3b56459"
+  },
+  "envs/XxxXTeam__glm2api.txt": {
+   "bytes": 228,
+   "sha256": "afff731732d0ed7c63620533ac4886a499f57e93a9b9c1851cbee9de442769a1"
+  },
+  "envs/YeQing17-2026__OmniAgent.txt": {
+   "bytes": 981,
+   "sha256": "38a5b336a04f13bca697774773a27bd005a8d7753e1997c8794d21a4a92dc37e"
+  },
+  "envs/YichengYang-Ethan__oracle3-prediction-market-agent.txt": {
+   "bytes": 1826,
+   "sha256": "999d30967c5d8aa1a4db739ddd9b18fa9be3d9abbedb98ec0e47a6f9596ff06c"
+  },
+  "envs/Yila-AI__awesome-research-skills.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/YordiLorenzo__hbkit.txt": {
+   "bytes": 419,
+   "sha256": "1ecdcaed0b36917bc3940d4b314b54536ab4ee36321014c62360dca4ae118758"
+  },
+  "envs/ZIB-AOPT__QOBLIB.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/ZhuLinsen__alphaevo.txt": {
+   "bytes": 1127,
+   "sha256": "6274e6b26ab78b71292f5c43df6c824009426658aa5ed44a50b94b4b308ef7fb"
+  },
+  "envs/ZhuLinsen__alphasift.txt": {
+   "bytes": 1802,
+   "sha256": "93af2b8fcc0879032a82db248d3135ea89fe8f994e68c5d0a6bf0980d30f0105"
+  },
+  "envs/Zijian-Ni__awesome-ai-agents-2026.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/Zyphra__zuna.txt": {
+   "bytes": 1461,
+   "sha256": "2c0eb7ffa01bfd921e2b589551d003406273e9163f557dba8deb4611ba9bcac6"
+  },
+  "envs/a-pavithraa__springboot-skills-marketplace.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/aaadanzghe__ecommerce-content-agent.txt": {
+   "bytes": 816,
+   "sha256": "e1d76df6c815d397630abc0a8ae61b1e3938b7e735129b115eb6cde558da4d79"
+  },
+  "envs/aaronsb__bosectl.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/abduznik__instrumation.txt": {
+   "bytes": 1257,
+   "sha256": "613e6c7dd4efed06c3b98c5a2c6526b8d21a8b1661e2d447f22d822036bf9168"
+  },
+  "envs/abhishekkrthakur__webterm.txt": {
+   "bytes": 859,
+   "sha256": "8b88e3bca9f8176ee6dc90af6af89a1f2665335136113e826dd9f193625d5870"
+  },
+  "envs/actions__upload-code-coverage.txt": {
+   "bytes": 256,
+   "sha256": "c4bd15891947f13569b76b909f6c659b5fe20f7122678c66e4a5dbcd18031d75"
+  },
+  "envs/activeing123__mcptoon.txt": {
+   "bytes": 241,
+   "sha256": "1afd6048006a601b1190d43bbed2c3bafa470d647c50ff124be625a46e78b858"
+  },
+  "envs/adamzhang1987__kingdee-k3cloud-mcp.txt": {
+   "bytes": 1001,
+   "sha256": "0f831c5bfb9e996ea631e3b2aeab491042717f201170263d7750c66bf8253f24"
+  },
+  "envs/adongwanai__learn-workbuddy.txt": {
+   "bytes": 560,
+   "sha256": "413e8aeeb5ff0b6245ad0df8ff69db21210f3cb67b835d72be9cd2d223c03aa9"
+  },
+  "envs/advai-x__advai-cli.txt": {
+   "bytes": 377,
+   "sha256": "3c7a3bdf422e47a4f24383aa1db5910c4976f1d29dcd4ea7271c3bafec2ef217"
+  },
+  "envs/advent259141__astrbot_plugin_debounce.txt": {
+   "bytes": 990,
+   "sha256": "657f3ed9db357a6128d7d9661624b78cef938e2510de1ba1c8c89f2ea986f1df"
+  },
+  "envs/ag-donald__Antigravity-Database-Manager.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/agenthatch__agenthatch.txt": {
+   "bytes": 1496,
+   "sha256": "e1aa23e8274b41fcedf2d3bf0b3b8875df85f765ce732902e8c9cd7c4394ef7c"
+  },
+  "envs/agentodyssey__agentodyssey.txt": {
+   "bytes": 4735,
+   "sha256": "9075d1838bacb4cbb0825146d3d166d78547c82532214599cff06911af216ee6"
+  },
+  "envs/agentrebench__AgentRE-Bench.txt": {
+   "bytes": 379,
+   "sha256": "c77c5fbc8428a83658517dad119ea6530665893122d25a7354b40e789f7d9fdf"
+  },
+  "envs/agentrhq__authsome.txt": {
+   "bytes": 1968,
+   "sha256": "b3034847f15d9f2c9d8793d78cc27bdf2ae061e13b95776a5851ebbc11c6e418"
+  },
+  "envs/agilexrobotics__pyAgxArm.txt": {
+   "bytes": 260,
+   "sha256": "1660c0fde6d950820f811ac41f151bd7d84aa62d5ece6d9bec4987b95dd207c6"
+  },
+  "envs/agodianel__esp32-claude-workbench.txt": {
+   "bytes": 1783,
+   "sha256": "95a864dab968a79cafec49b6b5d52e8d47009c6c52c1d8aa4e26d3d2c6ec38e7"
+  },
+  "envs/ahnafnafee__songmirror.txt": {
+   "bytes": 748,
+   "sha256": "823e9e8deacac6ea8e8501d11687e422f0baec9170019317d04d1884193716b2"
+  },
+  "envs/aiedwardyi__claude-usage-monitor.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/aieng-abdullah__production-rag-assistant.txt": {
+   "bytes": 3044,
+   "sha256": "3c2d5b3fc40d6e74eb22fe023db045a53ab6527099dea0f937278870859c34f3"
+  },
+  "envs/aiming-lab__AutoHarness.txt": {
+   "bytes": 468,
+   "sha256": "b05fba38f531b3b5c88a9a24658708e32aee5a8af2b6b13770fdb7ecd9f482fe"
+  },
+  "envs/aitechnav__Sentinel_Guard.txt": {
+   "bytes": 1286,
+   "sha256": "71fd9c6fb19fdcbf6617986581a00ce7ec6299b30ba79cbdf51736521be9e312"
+  },
+  "envs/aklofas__kicad-happy.txt": {
+   "bytes": 228,
+   "sha256": "80448e34a3953d2c4ca788a33e53eecae8b612744b22d63ee416565ac222c3b3"
+  },
+  "envs/akseolabs-seo__AK-Threads-booster.txt": {
+   "bytes": 228,
+   "sha256": "bbc72cc541b31f871633bcdbd806ad0c6c592d6627109a1c0a4a09ac5d54abfa"
+  },
+  "envs/albond__DGX_Spark_Qwen3.5-122B-A10B-AR-INT4.txt": {
+   "bytes": 228,
+   "sha256": "afff731732d0ed7c63620533ac4886a499f57e93a9b9c1851cbee9de442769a1"
+  },
+  "envs/alexpospekhov__searchstack-aeo.txt": {
+   "bytes": 712,
+   "sha256": "9e17d4da27fbd2725b888496a2a91b2bcb2c4996306f2eebe2be5e5362773af5"
+  },
+  "envs/alfadur7__llm-wiki-newsroom.txt": {
+   "bytes": 423,
+   "sha256": "e30ce0c374ceb1a74f8f7f2c0120f6373eb619399e06064dc849dc22416eb2fe"
+  },
+  "envs/ali2000hos__persian-writing.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/aliaihub__awesome-hermes-usecases.txt": {
+   "bytes": 228,
+   "sha256": "80448e34a3953d2c4ca788a33e53eecae8b612744b22d63ee416565ac222c3b3"
+  },
+  "envs/alibaizhanov__mengram.txt": {
+   "bytes": 1466,
+   "sha256": "3f439b96e134dc1675fdb263b122174cea54ec116a4d1699c3e8699692f302ba"
+  },
+  "envs/amd__skills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/amnottdevv__AtDork.txt": {
+   "bytes": 1116,
+   "sha256": "63d6073b1658debd3a6aa6c2dd2f82d3f84b938e41e3acc746b8157e18ab48c6"
+  },
+  "envs/aniketpanjwani__skills.txt": {
+   "bytes": 228,
+   "sha256": "af030f5b1915871bcdea4e185081c6132b8c38690067167a8ba47a0de3690af4"
+  },
+  "envs/ant-intl__AMP.txt": {
+   "bytes": 553,
+   "sha256": "176d76ac4fe3871f79fc9d407a8332690b2c08fc5a4179d8611c1e2d513dc76d"
+  },
+  "envs/anthroos__openexp.txt": {
+   "bytes": 836,
+   "sha256": "1915128be8b47374ba12e2f5af6c91a561c71d35b8a9d95865da1e40fde049ed"
+  },
+  "envs/antoinezambelli__forge.txt": {
+   "bytes": 436,
+   "sha256": "50a25e56b13ae797a5c6c6f332bb6cce59a32b5ec41c7c14eebaae8a3c44f2b6"
+  },
+  "envs/apollosenvy__kernel-anvil.txt": {
+   "bytes": 1022,
+   "sha256": "dcb8aed9934bbe89ac89c61bfdb70b68fcab6ef37d8e0b0058db62ea229ca123"
+  },
+  "envs/arcahyadi__odysseus.txt": {
+   "bytes": 2059,
+   "sha256": "30afe0edc1ab6b8c4e7254537bdd6433fe2dfa05999e88a83d0b4084aeeeea68"
+  },
+  "envs/aresyn__codex-control-plane-mcp.txt": {
+   "bytes": 264,
+   "sha256": "7de7e36e56480266f99fdce12aca985348bc9594bb7ff94851d9374b4e10a0eb"
+  },
+  "envs/argahv__sisyphus-academica.txt": {
+   "bytes": 705,
+   "sha256": "55288112b8be3c4b19e90b347ff39d7ab8e87b36ba8a336568b3174aeb7f93c4"
+  },
+  "envs/arjunkmrm__recall.txt": {
+   "bytes": 228,
+   "sha256": "06efd6e0d0f83a9695590c7c751885cffa8f2a34abdfaa753a404041e18bc356"
+  },
+  "envs/arthurpanhku__DocSentinel.txt": {
+   "bytes": 4977,
+   "sha256": "63e72e0ec30264f970b1da566c91123575d6c2bc226cae7fa89899094fa01ca0"
+  },
+  "envs/arumwu__local-workspace-mcp.txt": {
+   "bytes": 1210,
+   "sha256": "b9a9859b893a5d9b31d0fbd70d3dbbfb707a2c16d2d320fe0451ef37b706b563"
+  },
+  "envs/ashutoshsinghpr7__wikiskill.txt": {
+   "bytes": 228,
+   "sha256": "eaa5f1a57b450923aca25e94cb79f5749687fa71345f2c2df3e65ec2a9179354"
+  },
+  "envs/ashuttl__linecast.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/asimons81__hermes-dreaming.txt": {
+   "bytes": 202,
+   "sha256": "9527c88650ee1fcc25aff07faf51a8f10c0c7a31beb508a3e72e99c8aba12185"
+  },
+  "envs/aspain__git-sweaty.txt": {
+   "bytes": 405,
+   "sha256": "80242e61ca9f65a1af8186127a8ca092dfc8127794e145f8b1637ca75e26d78c"
+  },
+  "envs/atameric__ps5-portal-high-bitrate.txt": {
+   "bytes": 241,
+   "sha256": "5327e4b2a227e311dd506579bf280485a080021450b92d468f3d5a99201bdc2f"
+  },
+  "envs/attentiontech__gtm-superintelligence.txt": {
+   "bytes": 598,
+   "sha256": "30395ea235cb2cbbf2f5d8160cf6fed23d2d9fcafb6ac3d5a3f34203b162becf"
+  },
+  "envs/aurekaresearch__OpenDDE.txt": {
+   "bytes": 1330,
+   "sha256": "0b15926601000c78e99fd248ddf93bb5f653d57840e7d1b078c02273518ba419"
+  },
+  "envs/auth0__agent-skills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/avasol__galadriel-public.txt": {
+   "bytes": 2072,
+   "sha256": "7e8eb9abf5c948b56b91cd36791ea3a018d41a9fef86a7ff61aaeca5feb6326c"
+  },
+  "envs/avbiswas__text-albumentations.txt": {
+   "bytes": 1393,
+   "sha256": "840b4f524134a0494e6200afafb265e1ecfd289ce14629aee586d82b90d236ec"
+  },
+  "envs/avenoxai__avenoxskills.txt": {
+   "bytes": 228,
+   "sha256": "25c60e9489b0b20ec23b32978ff38c4673b755a16228c2353b862822e682b3af"
+  },
+  "envs/awarexone__Agentic-Bug-Hunter.txt": {
+   "bytes": 774,
+   "sha256": "14360b51e1a4675b08c226d63323954fa5916c0abe81f9cb6b43caa6f2e37c8a"
+  },
+  "envs/aws-samples__sample-agent-cost-bench.txt": {
+   "bytes": 615,
+   "sha256": "ba92daa0699f2b7e802ac8441193532363a7b3658e37fc439f731e3f98111dc5"
+  },
+  "envs/aws-samples__sample-building-with-strands-course.txt": {
+   "bytes": 1711,
+   "sha256": "e948a4a638c99337757acb09306fabbd284db107608aca6db6d86ed5a69dbcd2"
+  },
+  "envs/aws-samples__sample-spec-driven-presentation-maker.txt": {
+   "bytes": 1176,
+   "sha256": "84bfe459d22e683101bcc77a4ac986f9d369ed02d432f787361094e50266a5f3"
+  },
+  "envs/awslabs__agent-plugins.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/awss1i__assay.txt": {
+   "bytes": 276,
+   "sha256": "f2ce7c18d8bbd59367eef6731f1385c35da3a4a424f99f9be67a1cae690539fc"
+  },
+  "envs/axoviq-ai__synthadoc.txt": {
+   "bytes": 1765,
+   "sha256": "cfde6e286872df19020e15b707615b4ce5ba2c21f00e33312cf3686b9901ec2c"
+  },
+  "envs/bagowix__interlock.txt": {
+   "bytes": 2023,
+   "sha256": "5a2225850e9d66f0695e27a19c7a26ce7036be88b18b9add6a1b77bf0df6b28b"
+  },
+  "envs/baojiachen0214__web-rooter.txt": {
+   "bytes": 1202,
+   "sha256": "7f77eae1c8374dc27260cb3adb9dde700b5c932e9809778e0367017b470890a9"
+  },
+  "envs/batrachianai__textual-diff-view.txt": {
+   "bytes": 675,
+   "sha256": "36d8075caecf0b5a88f88d18ea13b640164201eb8c3ded3b6f565b5a350d44de"
+  },
+  "envs/batubozkan__pods-head-tracker.txt": {
+   "bytes": 228,
+   "sha256": "afff731732d0ed7c63620533ac4886a499f57e93a9b9c1851cbee9de442769a1"
+  },
+  "envs/bbbuilt__fragment-stars-api.txt": {
+   "bytes": 405,
+   "sha256": "67dff1d1eb44a08ec50c726f42709f4562f7a93eaa552d82bee270df0adb04a5"
+  },
+  "envs/bcurts__agentchattr.txt": {
+   "bytes": 860,
+   "sha256": "f23f233392b75293c9a71a7cc90d8a278b1d8cb0155fc9f04fd0cf8ef03a5213"
+  },
+  "envs/benchjack__benchjack.txt": {
+   "bytes": 1635,
+   "sha256": "eb013f9f07e0e963602044f87f679fb6b94bfeff976f7d6fcf6f2db4032ef681"
+  },
+  "envs/bgts-ai-org__bgts-context-engine.txt": {
+   "bytes": 891,
+   "sha256": "328d8dd6e76cb05a318123b2cba6130a0b2a63a406dbc9370aa503328689d9a1"
+  },
+  "envs/billysams21__SilverSpoon.txt": {
+   "bytes": 421,
+   "sha256": "3ff9fbffffa0e912f78fcaeb500e34eab5d14650f3545dd11bdb85587f45416a"
+  },
+  "envs/binggandata__bggg-skills.txt": {
+   "bytes": 228,
+   "sha256": "55e247c7a687f335e9040f41b5475b0400bec42c226f35d07e35f6563caf474d"
+  },
+  "envs/bintocher__mcp-superset.txt": {
+   "bytes": 1652,
+   "sha256": "1e9087ecbe460fa5fc82d58a8ed1518ce150897b54641afbd1668e19709512cf"
+  },
+  "envs/bitwize-music-studio__claude-ai-music-skills.txt": {
+   "bytes": 1932,
+   "sha256": "67b75a99814291b3af1b7b089dfdee885d7593575adbceb5a6b875e8ca24624c"
+  },
+  "envs/black-forest-labs__flux-action.txt": {
+   "bytes": 1341,
+   "sha256": "72eb802a4bb8cad29ecb497381119aab3a3fedab8ba517f80607e4cd817192b2"
+  },
+  "envs/blakebratcher__bitwig-nitro-tools.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/bloomberg__causal-ts.txt": {
+   "bytes": 2397,
+   "sha256": "9d7b86247369fb498da4a63c7276d69132ee05f134e2e0e57fab1ae1d379a362"
+  },
+  "envs/bogdanticu88__threatmap.txt": {
+   "bytes": 1130,
+   "sha256": "c1b4b7e8768cf098d127b3040611dfd7c5ae1edf36176f4c102bbb4e9e232940"
+  },
+  "envs/borski__travel-hacking-toolkit.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/brainstormity__Jev-X-Sentiment-Analysis.txt": {
+   "bytes": 1063,
+   "sha256": "1bbefdd16302a3ebeba529088e1c4205323de8c4890fe75e4a050878088374d9"
+  },
+  "envs/brcrusoe72__agent-search.txt": {
+   "bytes": 909,
+   "sha256": "216c1baad7c7216ff1d7303aadc0ec942455b1bc2b5629f1d399658089196714"
+  },
+  "envs/breezeblue-ai__breeze-tts.txt": {
+   "bytes": 2112,
+   "sha256": "3ed3441b2952ca78bc25c479d124da346755e3b722ab33fafd547d7a865612e8"
+  },
+  "envs/brentkastner__ai-qa-framework.txt": {
+   "bytes": 634,
+   "sha256": "9acdd71959e8eb33ca498d739127004cc74198b260a4772457102e66ff32b51c"
+  },
+  "envs/browser-use__browser-harness.txt": {
+   "bytes": 356,
+   "sha256": "1a5229d805385378111ba729e6535e9189d857f125e42a1f8bc90025cc9d6834"
+  },
+  "envs/browser-use__video-use.txt": {
+   "bytes": 769,
+   "sha256": "6f02deaddfd296ecd74ec1a54579e5e12298799d95196a2f297ada17d2977a00"
+  },
+  "envs/brycewang-stanford__Auto-Research-Skills.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/brycewang-stanford__many-ppt-skills.txt": {
+   "bytes": 228,
+   "sha256": "e30b00317c8ff4c9af12461fbcb94b1ca4656472f2abac6311645a3554e7c00d"
+  },
+  "envs/buzzer-re__Rikugan.txt": {
+   "bytes": 1174,
+   "sha256": "45e8963ac7761807fd98f33f5cb05560ad1a78c6ca2ee0dc85eddcceda66c74c"
+  },
+  "envs/bx33661__Wireshark-MCP.txt": {
+   "bytes": 1117,
+   "sha256": "1df87bd9e9ebc09c0b15950fafdaee61e93f29c9951b2554f8cf8a100bf8b99e"
+  },
+  "envs/cathrynlavery__agent-improvement-loop.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/cathrynlavery__repo-atlas.txt": {
+   "bytes": 228,
+   "sha256": "ef77639b73e2b41c7e915e079368a1d10f55d7ddd12d5c1e3e994cc4cb951f23"
+  },
+  "envs/chAng-L19__codex-redteam-mode.txt": {
+   "bytes": 244,
+   "sha256": "f134fe4dc3afc23d5df9fb774a9fa671a1f3066283af5a2a12b97cdefcb9dacd"
+  },
+  "envs/chaseai-yt__claudex-loop.txt": {
+   "bytes": 242,
+   "sha256": "6cf9543e849dcb99f1cfdb863f8ed16194900cf261b5e1edd36a373e3a85c48c"
+  },
+  "envs/chengmarc__minecraft-citygen.txt": {
+   "bytes": 352,
+   "sha256": "bd639dae8fb4b8bbf8195c808ff6d74a59b716d7d5049dddeefe539011d75c88"
+  },
+  "envs/chenluQwQ__astrbot_plugin_bilibili_ai_bot.txt": {
+   "bytes": 778,
+   "sha256": "715ad5d23bbbfdbf05ff3a462235680779384b51020278496c165ad23824e554"
+  },
+  "envs/chrisyangsong__citegate.txt": {
+   "bytes": 316,
+   "sha256": "04fbbd64e7fc429addfb8bfc254255661f4ca4f8a62154d40485c9d3f3318c2b"
+  },
+  "envs/chubbyguan__chubbyskills.txt": {
+   "bytes": 2283,
+   "sha256": "ffb8c80f7309270b1cece9be9d0d94cffdca63e7d0453c19909a420ea69a0714"
+  },
+  "envs/circle-group__DiGeo.txt": {
+   "bytes": 955,
+   "sha256": "e6c9a69bba6f05577cca79c376648f8e8cc0334825ababe51a8b687d8954d4a9"
+  },
+  "envs/cisco-ai-defense__model-provenance-kit.txt": {
+   "bytes": 2209,
+   "sha256": "1dc48b1ad15d2c0e70ae3a0b9d170171fc019b829e2785791b04cdcdb57d460e"
+  },
+  "envs/ckryptickunal__OpenDesigner.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/claude-world__trend-pulse.txt": {
+   "bytes": 1516,
+   "sha256": "d85bb635e651177cbc0cb7579379224fb103236abb5c12e744bb548620427668"
+  },
+  "envs/clawyi-com__china-market-data.txt": {
+   "bytes": 648,
+   "sha256": "94bb3f1b3c3e0026f1632efa9e4d4cf4bcab31c8e33738a21cd94742902426d0"
+  },
+  "envs/clong365__easy_tdx.txt": {
+   "bytes": 424,
+   "sha256": "f4aa0eb763c939d7b633efabdbc5db6f83f764b5689a4c4f47dfb2d4ba549828"
+  },
+  "envs/coaxk__subarr.txt": {
+   "bytes": 737,
+   "sha256": "d19cfe7d93c06e6a8ec14f80aeb5d7876681167f20e290a5b3a3fade23c4a374"
+  },
+  "envs/cocoindex-io__cocoindex-code.txt": {
+   "bytes": 2333,
+   "sha256": "2e94c1c552ee3f39187aad1fcd8ccfc17f1ef29b9312472fb2782f6ffcac4e5d"
+  },
+  "envs/codejunkie99__agentic-stack.txt": {
+   "bytes": 466,
+   "sha256": "7710ac17ae8c0415650c529218f48c028fbd6454bef458392b543e7988ecab59"
+  },
+  "envs/cognica-io__bayesian-bm25.txt": {
+   "bytes": 228,
+   "sha256": "31aac2d200d2cc24becf96b995f1b7958912e3564839d783e97ca7cf54e3c7d0"
+  },
+  "envs/cognicore-dev__cognicore-env.txt": {
+   "bytes": 4298,
+   "sha256": "e173bbf9142b74a0abe91c2e17d880615e3c15499c7ac13b30c27ae242a05845"
+  },
+  "envs/color4-alt__CiteCheck.txt": {
+   "bytes": 396,
+   "sha256": "3b4d1618b50473170418a2f19168fb9e869447df0e1f4d311b04a8c7ab58cca3"
+  },
+  "envs/computerlovetech__ralphify.txt": {
+   "bytes": 903,
+   "sha256": "e5e0f90f8874101c850e971ecda0c669fa142146ecc021e8e2acb6649c196ce8"
+  },
+  "envs/countbot-ai__CountBot.txt": {
+   "bytes": 1530,
+   "sha256": "400fb01605af8cb76d3a5a4c45cf261c4c3c21c88307ef42c748a2b7a4e4acce"
+  },
+  "envs/crimeacs__auto-improve.txt": {
+   "bytes": 305,
+   "sha256": "47994c653b1367aadb7b8d2cd8cf0b0613b72cfd449e6e09c54cc8c4617990f9"
+  },
+  "envs/crow-hq__llm-wiki-v2.txt": {
+   "bytes": 975,
+   "sha256": "5fae224d864a94965312463b04a5ea218682284c485b2455a88c477ffbc36206"
+  },
+  "envs/crucible-security__crucible.txt": {
+   "bytes": 2836,
+   "sha256": "fe4ac01bf43ed4442fa796fff74781a83700cd7f56396c6b07911fd9b93381df"
+  },
+  "envs/cutemarkets__cutebacktests.txt": {
+   "bytes": 1055,
+   "sha256": "daaeb6ebf0f73cb930391e6573f1de6f31f561517d6a6f939c338dd3b2376604"
+  },
+  "envs/cutemarkets__cutemarkets-python.txt": {
+   "bytes": 490,
+   "sha256": "ea380045a821fa55b95385df27d5ef4bbd409bd048e6ca256f7441a75aac28c5"
+  },
+  "envs/cygnusb__coros-mcp.txt": {
+   "bytes": 1522,
+   "sha256": "47518b6e5ed72e5780ff631f4fb63bffbf91b59889fa8031a125c073da28f75c"
+  },
+  "envs/danieldeer__seriousdb.txt": {
+   "bytes": 447,
+   "sha256": "a35fbfd18da0b6503c96896092b7390048ba27338e5207216d01e797719ce8fe"
+  },
+  "envs/danshapiro__trycycle.txt": {
+   "bytes": 228,
+   "sha256": "62c7a99ca5cf3e9f87aefb1994701927c73c879cdc13b5197cb4111e8fcb20f1"
+  },
+  "envs/darkxex__ps5-homebrew-catalog.txt": {
+   "bytes": 243,
+   "sha256": "2edbcc1584bdc5803c228cce53d02c2760b0d4a7460bf3575f084a6601fa2aab"
+  },
+  "envs/darshil3011__codedrift.txt": {
+   "bytes": 269,
+   "sha256": "ff74be05e76d5e56c8d6716e74425703f3e3205c8f9a4a36d26a4d380d75dc3f"
+  },
+  "envs/daseinlabs__open-jev.txt": {
+   "bytes": 1471,
+   "sha256": "62feb6ac6da256f61ee84a38a9230ac85be1502f0a15c638edd9319b06232cce"
+  },
+  "envs/datagallery-lab__enterprise_agent_platform.txt": {
+   "bytes": 228,
+   "sha256": "bbc72cc541b31f871633bcdbd806ad0c6c592d6627109a1c0a4a09ac5d54abfa"
+  },
+  "envs/datamllab__OpenEBFM.txt": {
+   "bytes": 2080,
+   "sha256": "0d7d6598c5c22b84bde5a19b234fd91b618e847448a95b1c1c268f559784d145"
+  },
+  "envs/dawnop__dawn-lang.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/dbreunig__dspy-monty-interpreter.txt": {
+   "bytes": 1572,
+   "sha256": "9263cd3a0d06e608e00de2627750cc1936e1b4eee2ab90fcaae1913d7768ce37"
+  },
+  "envs/dbt-labs__dbt-agent-skills.txt": {
+   "bytes": 418,
+   "sha256": "567883e438cff89a76644647bdb42eb49fca0b4aca3c51843a779ef6099bb9a7"
+  },
+  "envs/dbwls99706__ros2-engineering-skills.txt": {
+   "bytes": 927,
+   "sha256": "c3e61834d637ba629fe618f5092fe643c1dc21ddee0cbf0416c3146b87dd7105"
+  },
+  "envs/dddabtc__winremote-mcp.txt": {
+   "bytes": 1863,
+   "sha256": "25fed3b981c99360d146d9342fd9bae43f61ba3b2bdf4c366ed436f5e5b18f9b"
+  },
+  "envs/ddickmann__vllm-factory.txt": {
+   "bytes": 1458,
+   "sha256": "7ceac0ce1ab93c3dbc36bd33d4a00ef60078d099e62e025561383571dceeb01f"
+  },
+  "envs/ddrayne__openclaw-homeassistant.txt": {
+   "bytes": 313,
+   "sha256": "916130545c293aabfa598ff9da75d3c48156bce039cb23a72544778704260a4b"
+  },
+  "envs/deimantasnork__captains-deck.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/derabbink__ha_hacs_ventilation_assistant.txt": {
+   "bytes": 202,
+   "sha256": "9527c88650ee1fcc25aff07faf51a8f10c0c7a31beb508a3e72e99c8aba12185"
+  },
+  "envs/derv82__wifit3.txt": {
+   "bytes": 871,
+   "sha256": "640a02da0f303bdad194b253b0764e3cb4d474571db4952a71e100a6af84e663"
+  },
+  "envs/deusyu__translate-book.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/device-context-protocol__dcp.txt": {
+   "bytes": 243,
+   "sha256": "fb14dee0673e5e7f5ea496b3c0d33005b160b3ba3c0de49f479aa50150f739f3"
+  },
+  "envs/devploit__geminiHunter.txt": {
+   "bytes": 944,
+   "sha256": "071925bf40cde63e48af16735e2cf019e31e7f6ad070941ebe32faa6744c7bcf"
+  },
+  "envs/dexoravla__Dexora.txt": {
+   "bytes": 2843,
+   "sha256": "b10da9ea15b83a7e3abdc68614345115dc2fb4bd5dddeac280851cbd6c0c01b4"
+  },
+  "envs/discountifu__polymarket-trading-bot.txt": {
+   "bytes": 973,
+   "sha256": "2d7d22fa2638f212bfea1257490f54e065d2fdc74e7be50847cceb9e2a0f3f8c"
+  },
+  "envs/divyaprakash0426__autoshorts.txt": {
+   "bytes": 3658,
+   "sha256": "144f76dc58ba9b878430978734f34499983b91877ec67530f3ea6fbb2ef727ab"
+  },
+  "envs/django-control-room__dj-control-room.txt": {
+   "bytes": 1357,
+   "sha256": "caff5821b003611af269b0c20ca4cc2ff3f6d82b66b05567aab12c7b416724ce"
+  },
+  "envs/django-control-room__dj-urls-panel.txt": {
+   "bytes": 1275,
+   "sha256": "003ce5875c432a6f41ce36f173059533d0aa3267303feb1501cda3b485a757e3"
+  },
+  "envs/djayatillake__studybible-mcp.txt": {
+   "bytes": 994,
+   "sha256": "fa046d23e5e37957233c7e9915c3f782358417533efb9add2350a0c4e6ff5479"
+  },
+  "envs/djfksjd__ir-search.txt": {
+   "bytes": 228,
+   "sha256": "06efd6e0d0f83a9695590c7c751885cffa8f2a34abdfaa753a404041e18bc356"
+  },
+  "envs/djkurlander__knock-knock.txt": {
+   "bytes": 1139,
+   "sha256": "6faa43afb182c9709715841f2adc8caef799b47eee8ba712746541698d206d82"
+  },
+  "envs/djunekz__termux-app-store.txt": {
+   "bytes": 456,
+   "sha256": "7e015af7ddcc2567a9ff251ea0c4c759fe20383c107e2486201d8979dbba6f18"
+  },
+  "envs/dleerdefi__claude-code-construction.txt": {
+   "bytes": 982,
+   "sha256": "1935203793a6a5001d34fe212eeb5858f328e68a2ea441d139e65105fd88a70c"
+  },
+  "envs/docglow__docglow.txt": {
+   "bytes": 703,
+   "sha256": "6559a29dcef5e6331fc82c7fef8dc51c173a5cde7eeba5813eed81df20fe0b5a"
+  },
+  "envs/doneyli__claude-code-langfuse-template.txt": {
+   "bytes": 820,
+   "sha256": "00b4794047990ee057aaac61b4d43d0f471dcbc5b60f29a6c8bc7e7d4d36b54b"
+  },
+  "envs/donvito__codex-astra-luna-orchestrator.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/doofzoff__SIMURG.txt": {
+   "bytes": 241,
+   "sha256": "a8c7cf1b527e8de65af7c2f32adb78cf6d03904b0341dd40a571b1d77a73f05b"
+  },
+  "envs/draco-agent__tech-news-digest.txt": {
+   "bytes": 380,
+   "sha256": "d13bc14a06e742fef81402ba3f0ce0ff89fd702a93d299b58f72075697b4e8b1"
+  },
+  "envs/dsta022__Loop-Engineering-for-VLA.txt": {
+   "bytes": 596,
+   "sha256": "9c31aa49438587a8f4e35009bb721c57ee5e917e52e85fe61a35f101834975b8"
+  },
+  "envs/duhubz__Rosetta-Magazine-Researcher.txt": {
+   "bytes": 436,
+   "sha256": "effad21bc1bd002e71b9c0f06ad6386a188db8113d8251c3de6040b48c1a890a"
+  },
+  "envs/duoduoler-ops__Table-skills.txt": {
+   "bytes": 228,
+   "sha256": "a56b527b568ddd01a046247154214c5569aa88e9b4bfaa936bfc03400e23e523"
+  },
+  "envs/dwzhu-pku__PaperBanana.txt": {
+   "bytes": 1739,
+   "sha256": "162a19dccb0c0f60d5161505a2198c61721e8a3cda03df76b6dc3d5696a6e60b"
+  },
+  "envs/eatmoreduck__boss-zhipin-scraper.txt": {
+   "bytes": 329,
+   "sha256": "fbda0ad2dafcc2df82166b9a0e4c42600437d273a262c40f47bbe1aaf6221635"
+  },
+  "envs/ecwilsonaz__mediasage.txt": {
+   "bytes": 1078,
+   "sha256": "239357fd8176a95d952685dee602a865e12d55ca19da69df20a90d729425ba8b"
+  },
+  "envs/eliasbiondo__reddit-mcp-server.txt": {
+   "bytes": 1627,
+   "sha256": "885ebec7cefac7a5817d44ff3e6c58ac298c6d8054b552395ffaff5727af53f3"
+  },
+  "envs/elpsykongloo__PaperBanana-Pro.txt": {
+   "bytes": 1500,
+   "sha256": "71370aa418ee51b6030b4e216f6af0ebf0700227a53d10f6464f9ca864afaaba"
+  },
+  "envs/elvezjp__excel2md.txt": {
+   "bytes": 236,
+   "sha256": "5002b8b8d88a617fa9336638b9164e4b509f46f436c5f359df476b49a102897a"
+  },
+  "envs/elzobrito__ESAA-Core.txt": {
+   "bytes": 979,
+   "sha256": "f0876915a4bcfe8883e03c055da0869c580609696963b5788c5c779a1234aa58"
+  },
+  "envs/elzobrito__ESAA-Security.txt": {
+   "bytes": 977,
+   "sha256": "3c69ca4283e30eece949998026e7792259ba8f9e62c0123e7a24158db45b1541"
+  },
+  "envs/emidio-trancoso__advocacia-aberta.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/emson__elfmem.txt": {
+   "bytes": 2313,
+   "sha256": "7cb20b0f23132a2a3af4e23e213b873e3b766518254540b608fe66a203859c8d"
+  },
+  "envs/epoko77-ai__im-not-ai.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/erfnzdeh__Gossip-Protocol-P2P-Information-Dissemination.txt": {
+   "bytes": 401,
+   "sha256": "18bb646380dd41bf146334ce5d5477862044774b83626c569453ca3bb8e26d54"
+  },
+  "envs/eryflow__telos-sdk.txt": {
+   "bytes": 641,
+   "sha256": "971b4cbd3afd8988afa3095235930edf220561b7255853cb203f7bcb25019bac"
+  },
+  "envs/ethanplusai__harvey.txt": {
+   "bytes": 678,
+   "sha256": "68e9d42e5a07b370d19944efb60e3a0cb19ec8c2933c5b99a32abb40845812f6"
+  },
+  "envs/eunomia-bpf__agentcgroup.txt": {
+   "bytes": 862,
+   "sha256": "a1e2bb1bbc648d16d23bf3ffe83051d0a0852382f19c8783edd0a94acfe98353"
+  },
+  "envs/facebookresearch__ProgramBench.txt": {
+   "bytes": 668,
+   "sha256": "b153dc740afe57900ba7a6e48030e50003ef095c6b1a5cc0edf6965978252c1f"
+  },
+  "envs/facebookresearch__tensor-layouts.txt": {
+   "bytes": 389,
+   "sha256": "710386fa039f355d163cee0bd7e480d772926243c7814b6e7e406f17b799207d"
+  },
+  "envs/fasouto__termaid.txt": {
+   "bytes": 397,
+   "sha256": "2ebd517368e1ce28f50678166d0dec3443f72729730412e4ef75f6c83c4009c8"
+  },
+  "envs/faust-machines__fusion360-mcp-server.txt": {
+   "bytes": 725,
+   "sha256": "25217fdcaafd80d30f1bb0302af830f9b37b1dd8a4c430593ede8256f588af89"
+  },
+  "envs/feelingai-team__CodeBrain.txt": {
+   "bytes": 1666,
+   "sha256": "b5a5ca3a6deaf68118a89ec9fbacab33434fa023dcf6547f1ac1c2dcaf0aae95"
+  },
+  "envs/felipelobomotta-blip__book-genesis-studio.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/ffind-dev__pve-ups.txt": {
+   "bytes": 763,
+   "sha256": "cc807ed3f5c2343921dea407dfbb6a298c6c3e9b29646c3f4f6250425db0a01f"
+  },
+  "envs/ffunes__Marstek-Venus-Energy-Manager.txt": {
+   "bytes": 2425,
+   "sha256": "01867ae357d75f1d494a77fa09045acec000ec0fcab398ce7c7751555556a86d"
+  },
+  "envs/fidecastro__jevify.txt": {
+   "bytes": 1577,
+   "sha256": "b3256dbc71340df1cd9a692027472571a84dd0db356a6bc963163c452acbcfc3"
+  },
+  "envs/fireform-core__FireForm.txt": {
+   "bytes": 3067,
+   "sha256": "85c781a3c022c950b10a152599603e775e70f1d516085e561bab9e182a09b161"
+  },
+  "envs/firstbatchxyz__watchmen.txt": {
+   "bytes": 934,
+   "sha256": "672a118bd29683aa6fba4abbe0f2623a78b67bd95ab9c076dc0ba8dbb70374b4"
+  },
+  "envs/fivetran__connector_sdk_tools.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/fl-sean03__OpenSDL.txt": {
+   "bytes": 1625,
+   "sha256": "80bbea0b53a3c4daabbbb0a1842e26d380823a3a4f0979e08a1e0f7670e3f9c6"
+  },
+  "envs/flop-labs__technocore-chat.txt": {
+   "bytes": 1285,
+   "sha256": "a2718765ae43ca83e1ac133e96badf48fac7b45a52e62e73960dc36545617915"
+  },
+  "envs/forjd__better-writing.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/fr820__tts-server.txt": {
+   "bytes": 2298,
+   "sha256": "16295b95d627bcafc4ff8e4184a324a8ebf4825df4c467c7de0f3e1c8baa0435"
+  },
+  "envs/frappe__frappectl.txt": {
+   "bytes": 785,
+   "sha256": "7bfe1a90e601ff11176744b04c0da6724b7f335613f551f27460f28ee8e33d7e"
+  },
+  "envs/frozenpepper__deepseek-and-destroy.txt": {
+   "bytes": 228,
+   "sha256": "afff731732d0ed7c63620533ac4886a499f57e93a9b9c1851cbee9de442769a1"
+  },
+  "envs/fstandhartinger__jevbench.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/fzakaria__omniflake.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/gaaiyun__joinquant-skill.txt": {
+   "bytes": 419,
+   "sha256": "87959e532926aa443af6667e6edb5f567bcfc4da2ad463310fc5a13c7cfb8472"
+  },
+  "envs/gamedev-skills__awesome-gamedev-agent-skills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/gaojizhou__MCPs.txt": {
+   "bytes": 228,
+   "sha256": "06efd6e0d0f83a9695590c7c751885cffa8f2a34abdfaa753a404041e18bc356"
+  },
+  "envs/garethbeaumo__originlab-mcp.txt": {
+   "bytes": 908,
+   "sha256": "d600996b7aeb893cac5c1f291c863b814678c12bb354cb50a877d71117e53cf3"
+  },
+  "envs/gathertown__grapevine.txt": {
+   "bytes": 3980,
+   "sha256": "76427ea02b419189c374643c546451a2b55981aa70e8c58e2a0527b24bdaf54a"
+  },
+  "envs/gebalamariusz__cloud-audit.txt": {
+   "bytes": 1953,
+   "sha256": "24d1b135fbc5ee636a77cc2bc8241031d50d004cccb2f2a7f876f32e28a2fa37"
+  },
+  "envs/genlab-1c__prism.txt": {
+   "bytes": 732,
+   "sha256": "4904301f756b3bb4a93de1bf3c0b410d0d7adc24b2a9beb46ccef88c97612e00"
+  },
+  "envs/ghost-in-the-droid__android-agent.txt": {
+   "bytes": 2089,
+   "sha256": "678cd35878a943072bac71860c84f526d1a907bfc0f26afd053316554a46028a"
+  },
+  "envs/gigioneggiando__argo.txt": {
+   "bytes": 884,
+   "sha256": "160a1be65e3da9d7fd141bc3de8a6b737f95441ec934330107d183feff1eba23"
+  },
+  "envs/gokmengokhan__endnote-mcp.txt": {
+   "bytes": 1011,
+   "sha256": "0044d1529c5383161e22166aad3cf2fbb9a750bf2bd975feba63891730b731c3"
+  },
+  "envs/google-research__envharness.txt": {
+   "bytes": 1036,
+   "sha256": "71ebdc56a9abc93a6692d97dddecc5b1c144a1c15ffff2f71d9f9972c6ad9713"
+  },
+  "envs/google-research__tabfm.txt": {
+   "bytes": 852,
+   "sha256": "9576dd43f75e6de645be707930202a06290ac3e7d7ecc0d0ffe88b4b9ef80dd8"
+  },
+  "envs/gorlev__stremio-altstore.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/groundingpi__GroundAnything.txt": {
+   "bytes": 257,
+   "sha256": "9646ec4f63796dfc2ef5268250c865e003c4b82e7ffa80990f469f6fd55602fd"
+  },
+  "envs/guhcostan__claude-mega-brain.txt": {
+   "bytes": 228,
+   "sha256": "06efd6e0d0f83a9695590c7c751885cffa8f2a34abdfaa753a404041e18bc356"
+  },
+  "envs/guhou-hvi__elsevier-figure-style.txt": {
+   "bytes": 522,
+   "sha256": "015bde4410be58508309c8ad99292d3bb873737a9f41191fdb9b616d3fee66b1"
+  },
+  "envs/guillaumemeyer__watermarks-remover.txt": {
+   "bytes": 1146,
+   "sha256": "88df9f058b8fe2d1d0f7afd306e7ef6d7a0602d9431398838c8f27371a978365"
+  },
+  "envs/guilyx__grip.txt": {
+   "bytes": 810,
+   "sha256": "cb5f9d1f2e0cc2ae860c204b911d4c32c251e67240e94569fc775179682b5af8"
+  },
+  "envs/gwerneckp__garmin-ble.txt": {
+   "bytes": 275,
+   "sha256": "2ab004bebe4cd6882d34c9125adeba615ca0f4fc079c419d8c77cf69e0609c7c"
+  },
+  "envs/hackmatelabs__hackmate.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/harness__harness-skills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/harveyai__harvey-labs.txt": {
+   "bytes": 1593,
+   "sha256": "04587e233f261a5f2ab2eccd21a3fffbadc86c19f94a7461af47234c2218f2ae"
+  },
+  "envs/hdl-tools__digital-chip-design-agents.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/he-yufeng__CoreCoder.txt": {
+   "bytes": 543,
+   "sha256": "94a7f0fc221c4bebe69fd9542068dcb6685aa5d7357737a679ac2ce14e18dbf3"
+  },
+  "envs/helasaoudi__llm-inspector.txt": {
+   "bytes": 846,
+   "sha256": "6eb39221a60a628be3dd17ef230646199455f13c75e44b4370ecbc14af504587"
+  },
+  "envs/henriquebastos__beans.txt": {
+   "bytes": 507,
+   "sha256": "4a85c4a5761ea2061d293a6c3c437fdb020292f38cdfe148fe2da46c9787baac"
+  },
+  "envs/hermes-labs-ai__lintlang.txt": {
+   "bytes": 604,
+   "sha256": "af9dde7d771b03592794f62af9d33972fb21403e2c012003255318be965423f5"
+  },
+  "envs/hermes-labs-ai__zer0dex.txt": {
+   "bytes": 2036,
+   "sha256": "fa386309783070f4089864ce8d16a02b12caa8822358dba9b8fb3c085f964214"
+  },
+  "envs/hexo-ai__sia.txt": {
+   "bytes": 1010,
+   "sha256": "01cc0f50e76905d02ba98c3291e6df014fb5c60bbabea8c991988288fefa3b7d"
+  },
+  "envs/heyixuan2__bambu-studio-ai.txt": {
+   "bytes": 486,
+   "sha256": "870eb6bd92af058628eefda68bd5a6282f9932797991ebf78af0192f3ca78ff7"
+  },
+  "envs/hina-saif64__advanced_ids.txt": {
+   "bytes": 776,
+   "sha256": "9bf10e2846dc24d58c1bf2257d54bb97e6ae4b38e4a285392e2f4ee3048dde07"
+  },
+  "envs/hogeheer499-commits__strix-halo-guide.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/hope-sun123__LaTeX-Converter.txt": {
+   "bytes": 518,
+   "sha256": "0b1123625ca5d8e824d6beecac9bf119b814d73bb7b726cb0a34890ef73f515c"
+  },
+  "envs/hopit-ai__india-trade-cli.txt": {
+   "bytes": 2689,
+   "sha256": "eed8ffb4d3a14d693e91d7518a90c3d909eb136a61b485773ab160f4bf2e83dc"
+  },
+  "envs/howdeploy__ObsidianDataWeave.txt": {
+   "bytes": 433,
+   "sha256": "4c135d4a973f9c93c52721e66adb00a07dfca1c36760cbe54b7328b707ef72b6"
+  },
+  "envs/huggingface__Repo2RLEnv.txt": {
+   "bytes": 3331,
+   "sha256": "f56910775c340e8dcdead20e081cb2fdbb0b42cf7779a22057226e569eca1273"
+  },
+  "envs/huggingface__upskill.txt": {
+   "bytes": 2911,
+   "sha256": "6eba5bdafe3a1e2366bcf9b75124b40711cc37a39e45a83ad0b833f2190e7731"
+  },
+  "envs/hugoguerrap__crypto-claude-desk.txt": {
+   "bytes": 1967,
+   "sha256": "02715d5b103d02eccf5c99435a708a7424496ff4fc9feda656c1b626b51c4601"
+  },
+  "envs/hyperfx-ai__marketing-skills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/hypnguyen1209__offensive-claude.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/iLearn-Lab__NovelClaw.txt": {
+   "bytes": 890,
+   "sha256": "0bbb588b276ad698cedaaa73649daa252d68eba0ab4ed74ae142080229e53aaf"
+  },
+  "envs/ianalloway__solvent-agent.txt": {
+   "bytes": 241,
+   "sha256": "47be212fffb913a47c107c3be6de374e8a7d14647f2ddf78d1adc6b65962052a"
+  },
+  "envs/igmunv__cryptolayer.txt": {
+   "bytes": 600,
+   "sha256": "90c53ce44d2a82975fef478883852f1f754b2f7cc84fad58debdb9d2359ee5da"
+  },
+  "envs/igoropaniuk__stonks-cli.txt": {
+   "bytes": 1166,
+   "sha256": "697167ae7e321426ce7a9c3ec7d8b2dc4d1d187d3a2fb7fbd136020fa174c1e8"
+  },
+  "envs/ikermoel__open-alternative-jev.txt": {
+   "bytes": 1204,
+   "sha256": "8d946c8a31c1243d60727b4d6321d745009892ea345cdbe7800d1ae6ed3c0b59"
+  },
+  "envs/ilyautov__marketplaces-mcp-ru.txt": {
+   "bytes": 1338,
+   "sha256": "e215e31d53af2f46149b7d9a72069e8b03e9bb5c35288e1f1ac85d8f4595159d"
+  },
+  "envs/imMamdouhaboammar__chatgpt-codex-plugin-autopilot.txt": {
+   "bytes": 228,
+   "sha256": "f1b0343284996211d0c1c11773ae41947509698493c74181188711c18e671d0e"
+  },
+  "envs/imbue-ai__darwinian_evolver.txt": {
+   "bytes": 925,
+   "sha256": "982bd19f684bff12d8ce84e1d0c6f15e36592540e36b3e06ccb55a8066afb3c0"
+  },
+  "envs/imdinu__apple-mail-mcp.txt": {
+   "bytes": 1569,
+   "sha256": "4da0406085045ed7534631757ddc50338b7be0ae67ea0f679d8f848ca8b8f4b5"
+  },
+  "envs/imperia-ran__DTLN_v2.0.txt": {
+   "bytes": 287,
+   "sha256": "600502a59b36029a12fac3e3716ace263049de43cafab61754ffb59289c21860"
+  },
+  "envs/imraywang__wewrite.txt": {
+   "bytes": 463,
+   "sha256": "9b89525d67497c711906478c9fc9ebe65b2e9c18097568c523c698d56747c62f"
+  },
+  "envs/inclusionAI__PanelWise.txt": {
+   "bytes": 326,
+   "sha256": "d73b927d84c5ec53623a0db3de816b002395eb55d7fab92c3a67607740bae5c8"
+  },
+  "envs/int-brain-lab__ibl-ai-agent.txt": {
+   "bytes": 2473,
+   "sha256": "236c180c51f3cbe4feaf85a52e32919e02df72dbdcbb739186683cd8b860bfb3"
+  },
+  "envs/ios-bundles__CarrierSIM.txt": {
+   "bytes": 1959,
+   "sha256": "39ea5dd20357fb02158b230616a67bac0e4a1815e83aaedf4255411465df5628"
+  },
+  "envs/ioteverythin__OpenDocs.txt": {
+   "bytes": 620,
+   "sha256": "756adac9d76ccfe5b2b887ba61d24d0200dc613c6a39c6438af6480bd5822ec1"
+  },
+  "envs/ipariket__MoR-TurboQuant-Recursion-Aware-Compressed-KV-Cache.txt": {
+   "bytes": 897,
+   "sha256": "fe7c5d31a8d5c892ac0faaa2026557d4d1534393aa9e87ea6559432c4be950be"
+  },
+  "envs/ipenywis__laya-ultrafast.txt": {
+   "bytes": 592,
+   "sha256": "4dd84cc57bd5c0945f5d16a3235d9426b9f412f9e82689da848c6326b5555381"
+  },
+  "envs/itzluthfi__petani-proxy.txt": {
+   "bytes": 945,
+   "sha256": "00a0c35cf85f0d4fd02eec4b13966c34edc5f0be72dd7855c77334bea57d762e"
+  },
+  "envs/izeigerman__claude-thermos.txt": {
+   "bytes": 975,
+   "sha256": "80bcd37fd62f5e624a214c8d03d322a7cbded14c73f9ee87051b0f8df0013190"
+  },
+  "envs/jackswl__deep-researcher.txt": {
+   "bytes": 1376,
+   "sha256": "acd904d538735da79e5a7f09fe04e2295cc88f2e387f9dc96d9b35c3d3fd1436"
+  },
+  "envs/jackwener__tg-cli.txt": {
+   "bytes": 747,
+   "sha256": "b68fee93a7a64e65e8e5697f455ad0933f471c6c78fbe9eba638e167a048dfed"
+  },
+  "envs/jacob-bd__the-ai-counsel.txt": {
+   "bytes": 1570,
+   "sha256": "99a21586e3a9728d292bde5fb728cca72c5abdad29442d3da1764dabfb7b0e1e"
+  },
+  "envs/jahnavik186__AI-Github-Contributor-Automation-Agent.txt": {
+   "bytes": 423,
+   "sha256": "4cf8907102c79e8610a39e1ffb319d566f8d27e7935dcd434c8a1923091529dc"
+  },
+  "envs/jaimaann__LangHire.txt": {
+   "bytes": 2588,
+   "sha256": "53a0a47e58b1f432c26279100b7f22aec674b6c0fae0298fec7a9e348e3ee997"
+  },
+  "envs/jamespember__omascribe.txt": {
+   "bytes": 1524,
+   "sha256": "8ec8683e5ccefd1723de516469880ae7849e3ad74713f84c50dbdcb6154b3ce5"
+  },
+  "envs/jeremylongshore__cad-ai-agent.txt": {
+   "bytes": 2414,
+   "sha256": "ed7eb1e3b0187d3bb2c515a62d8422d9a80834b9a3fff5142fffecd5578e3301"
+  },
+  "envs/jerryjliu__docjev.txt": {
+   "bytes": 1109,
+   "sha256": "746962b1bef4d886c3005f2655d0ee78864990344f70211ad5f39f3408eaf136"
+  },
+  "envs/jessielw__Reclaimerr.txt": {
+   "bytes": 2348,
+   "sha256": "072bfcee3119261adb279808b5843f72924cca983c98e46c9e3d840818bdcc8a"
+  },
+  "envs/jgamblin__OpenClawCVEs.txt": {
+   "bytes": 260,
+   "sha256": "711490e7eca1cf39b8da527e3ce5a6e8325ab83c402d356c0751f5848dde8f39"
+  },
+  "envs/jhaizhou-ops__pinrule.txt": {
+   "bytes": 342,
+   "sha256": "4f7e2ecc4151ba36f6ed05e6f8b50b4bc3e3e5553dd93fb5c46184095c191c4c"
+  },
+  "envs/jiangchaokang__awesome-generative-models.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/jianshuo__claude-skills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/jigripokri__POHA.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/jimprosser__obsidian-web-mcp.txt": {
+   "bytes": 907,
+   "sha256": "4caf0a38eaa89d7ebf999d50fcb8c1a4328177ee657c58b941b473cc0546a170"
+  },
+  "envs/jina-ai__cli.txt": {
+   "bytes": 276,
+   "sha256": "0d9ca34f5b4c3dba821c2ed91ec93853ca1a4530443942b5474775a536c33a22"
+  },
+  "envs/jkingsman__Remote-Terminal-for-MeshCore.txt": {
+   "bytes": 1393,
+   "sha256": "39f700eda4749a6ee4089e281930a334581a042b4cb4904e16d450a3104796d3"
+  },
+  "envs/jmuncor__tokentap.txt": {
+   "bytes": 847,
+   "sha256": "c2ac156c50a34be22cab6cf4500f32efcd48288c586dd255af94152c37f1083d"
+  },
+  "envs/joeynyc__hermes-hudui.txt": {
+   "bytes": 603,
+   "sha256": "f7ea4d77f38f003191c0ce158b03ca61e459d7a3a7ab22acad35eed48abf8760"
+  },
+  "envs/joeynyc__spark-doctor.txt": {
+   "bytes": 445,
+   "sha256": "a447ac2dd2b04e045c49ca156b05eb45361acd7e1f152ccecd681f82de3b1e07"
+  },
+  "envs/jokull__icelandic-data.txt": {
+   "bytes": 1034,
+   "sha256": "2bd3a2243977b19898bfec18ebf663f37a2e5071df19a4d47642000c07d15f32"
+  },
+  "envs/jordan-gibbs__hyperresearch.txt": {
+   "bytes": 2285,
+   "sha256": "cd8cea30870f2e4b44a72257122ad83655e0b42fe85b3f0a3ed2ac6f636cc4d2"
+  },
+  "envs/joshuaswarren__omarchy-apple-dev.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/jtsylve__re-mcp.txt": {
+   "bytes": 1712,
+   "sha256": "746df4fb12ad23f04b5d7628b51acad10a2253330fde01e6f1eb016f5ac247a7"
+  },
+  "envs/juanceresa__sift-kg.txt": {
+   "bytes": 1960,
+   "sha256": "1c8f1ab32bc7d8351128a58c7fa4ee24d8f63eafe979fa3cbcdc683402e55e8c"
+  },
+  "envs/julianmb__q38rocm.txt": {
+   "bytes": 441,
+   "sha256": "f8d03269b52fa2f73d64f4eb29afd1d932c1709ac9031b0530cad91fd5ff11e7"
+  },
+  "envs/jvanderberg__kicad_jlcimport.txt": {
+   "bytes": 242,
+   "sha256": "682ed4bf5412a07567be62342d70f8fc97e78eec0620673f2efe6f517b211b1d"
+  },
+  "envs/jx-wang-s-group__JAX-AMG.txt": {
+   "bytes": 1091,
+   "sha256": "f6ced24f103992e57f5dfd73e1df6bdae96b400d4a8ef5e6aa122a4a6a12f29a"
+  },
+  "envs/kLOsk__adloop.txt": {
+   "bytes": 1816,
+   "sha256": "804884d0996a7a5d1562e729d4d442f159b9fb849ae2fa5c4391b35a8aa8b72b"
+  },
+  "envs/kael-odin__awesome-academic-research-skills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/kaibush__grok-register.txt": {
+   "bytes": 1362,
+   "sha256": "207f7c030519718d4f160e800aec67fd3d89faf354fe7d2f32cbbc909e714241"
+  },
+  "envs/kap-sh__zapros.txt": {
+   "bytes": 1140,
+   "sha256": "96caab3a3b23cd9494926e8a524268e05b14b455ac23b3df925418f5604c4ede"
+  },
+  "envs/karanb192__itr-wala.txt": {
+   "bytes": 228,
+   "sha256": "80448e34a3953d2c4ca788a33e53eecae8b612744b22d63ee416565ac222c3b3"
+  },
+  "envs/kayba-ai__recursive-improve.txt": {
+   "bytes": 202,
+   "sha256": "6f06b26a2017f326bb13c9faf0f34fa77e541ecc4d4eb6b8878651c27de86f76"
+  },
+  "envs/kazukinagata__shinkoku.txt": {
+   "bytes": 829,
+   "sha256": "d80d2b78e883e1f973e4e0f1cbfd0e730f67723092e96490ccf08c405c9c5956"
+  },
+  "envs/kennethwolters__litelm.txt": {
+   "bytes": 1396,
+   "sha256": "975a24f291fa88edfbd754d248690c40c89f74fdac7e4a2685ac519c36634003"
+  },
+  "envs/keras-team__kinetic.txt": {
+   "bytes": 2408,
+   "sha256": "686ad31064f5ae7cbcfd7c32e33b919b7fdad5bb52e21735e633f321d5e91f35"
+  },
+  "envs/kevin801221__stock-strategies-only.txt": {
+   "bytes": 1214,
+   "sha256": "a403fe9fdd5261c172866dec8d9b5cd2b39daa53f154f8203e109f88a1867b00"
+  },
+  "envs/kildahldev__unofficial-polestar-api.txt": {
+   "bytes": 887,
+   "sha256": "04269944f25b592cf6d6f42b454ea11a99168dc572a6d365c80cba85a9ad4177"
+  },
+  "envs/kishanraj41__autolineage.txt": {
+   "bytes": 1270,
+   "sha256": "bc1e86141705e13bc3cca6bfda1030930913686540490f5866cff52938e6dcf3"
+  },
+  "envs/kishormorol__cli-faq-shortcuts.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/kitchen-engineer42__Anything2Ontology.txt": {
+   "bytes": 1808,
+   "sha256": "32cad28b971ebc6a4e727bb133de328a32aff6ee7024bbee710fe0d59a0e1b85"
+  },
+  "envs/kiyoakii__is-gpt-nerfed.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/kiyotakali__Miru.txt": {
+   "bytes": 1218,
+   "sha256": "0464ac49ca4e0e236ba5b28b25d31084a0e1df314c8d6339239d42c44d98d15e"
+  },
+  "envs/knightinfected__PipeWireController.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/knowbe4__frieren-dast-ai.txt": {
+   "bytes": 1255,
+   "sha256": "eac4120f5a5f349abe0f01fc60f4f25419bce3261311a5582a0694d6e4515dfd"
+  },
+  "envs/kristianvast__hermes-claude-auth.txt": {
+   "bytes": 228,
+   "sha256": "afff731732d0ed7c63620533ac4886a499f57e93a9b9c1851cbee9de442769a1"
+  },
+  "envs/krmisystems__fantasy-football-manager.txt": {
+   "bytes": 1212,
+   "sha256": "67c3f63b4370f271607253d87d2a9fe4d912311f750e9a8641a6dbbe66120bd3"
+  },
+  "envs/kszenes__moltui.txt": {
+   "bytes": 769,
+   "sha256": "702d06434bf9dbdbba3dd33b2f39ddeb583365568d65f88dbf020da6b23a86f9"
+  },
+  "envs/kytmanov__obsidian-llm-wiki-local.txt": {
+   "bytes": 548,
+   "sha256": "46da88dc681548c8f500216905837f8350ebe0d7abdd723981ccdb26d507cf2f"
+  },
+  "envs/kytmanov__synto.txt": {
+   "bytes": 1082,
+   "sha256": "2fc790bde8008c79c5f57b6a477830f33a6c60cefe0b07fd08fb9affb6dc7d86"
+  },
+  "envs/labazhou2024__chatlog-keeper.txt": {
+   "bytes": 280,
+   "sha256": "664b8db4b1f5e9e774f199ef4be7f4b188dbc5a88908c20aab45547b158ddf34"
+  },
+  "envs/labazhou2024__memexa.txt": {
+   "bytes": 706,
+   "sha256": "ab4b54d588f4c22d422de0da54fe8164368c4106074e818af570ce8ef4e53842"
+  },
+  "envs/laboratoiresonore__spellcaster.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/lamm-mit__scienceclaw.txt": {
+   "bytes": 2198,
+   "sha256": "9c2940c325c9d6a795ab23d85e1e4d6efa824539efa5899bfb5ee82c263861d3"
+  },
+  "envs/landonbtw__NostalgiaBox.txt": {
+   "bytes": 242,
+   "sha256": "c1bb59b95e194a449acb3bc608ca7928184dfbb5dd405a8a920a5b7a5af0bd23"
+  },
+  "envs/langchain-ai__langsmith-skills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/langchain-ai__paid-media-agent.txt": {
+   "bytes": 2497,
+   "sha256": "bc5ae54525385abe0f2da8407d53500457dd155c6faa3faa51f519889fb0da3d"
+  },
+  "envs/langchain-samples__sre-agent.txt": {
+   "bytes": 1895,
+   "sha256": "37310034fa0f9da1c9e0e6ea3be638b2a72bdb66e411fae6df8c50a7dcd4fd4c"
+  },
+  "envs/lanzm__MetaFetch.txt": {
+   "bytes": 304,
+   "sha256": "962d7430d14b0aa3c545c3045b275e0fec96f70511425ab76f4efd91fdd61ffd"
+  },
+  "envs/laolaoshiren__claude-code-skills-zh.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/lawchat-oss__mcp-taiwan-legal-db.txt": {
+   "bytes": 1016,
+   "sha256": "c39d59e128c13641be47a4e654a9c0807ef6f05ffd562284572421d9cdb0732a"
+  },
+  "envs/lenucksi__aur-malware-check.txt": {
+   "bytes": 228,
+   "sha256": "bbc72cc541b31f871633bcdbd806ad0c6c592d6627109a1c0a4a09ac5d54abfa"
+  },
+  "envs/leochlon__ntkmirror.txt": {
+   "bytes": 1662,
+   "sha256": "a9e07a8e074af26bd2ed56240e8bcf3b960248de9c22b180d8a42a479331ba5e"
+  },
+  "envs/lhl__tweetxvault.txt": {
+   "bytes": 1105,
+   "sha256": "77d42b1f44af643a79d82ac39f42d6f62b3a457adfd643098f96d692de8d523d"
+  },
+  "envs/libingzheren__Jev-Mem.txt": {
+   "bytes": 1834,
+   "sha256": "f1af1398e5d14125c6d0b43f27bb2602d8c3398f82c9d4ef84b51ca4381eb345"
+  },
+  "envs/lichengiggs__free-proxy.txt": {
+   "bytes": 614,
+   "sha256": "f141a0ebe8c208a62e9e8708bb29be2952e7dbc32fef63a86e63d0f2ebd9cd65"
+  },
+  "envs/lightorigins__LightNav-0.txt": {
+   "bytes": 1224,
+   "sha256": "2d84b335da8c6045aebd4c013880c47f69ce487124a3c781fcf1e58d8b9fa73a"
+  },
+  "envs/limenagent__prodagent.txt": {
+   "bytes": 241,
+   "sha256": "ce051dffd6afab4a499beb142b4c4fc3aed9591880027c5dc569eb0e82431971"
+  },
+  "envs/lin1111-1__academic-integrity-rewrite.txt": {
+   "bytes": 228,
+   "sha256": "f1b0343284996211d0c1c11773ae41947509698493c74181188711c18e671d0e"
+  },
+  "envs/lingxiaoyiyu-hub__grok-register-win.txt": {
+   "bytes": 1349,
+   "sha256": "2848d604f183ecb4bb7bcf2d6529146ccd5ac70d343f24ff93da2a67af4e96fe"
+  },
+  "envs/linuxrebel__DocuBrowser.txt": {
+   "bytes": 670,
+   "sha256": "c9bb036d0d291d3a1f50db1d250974c7abc7a52d419a241370a5365fe17f92ea"
+  },
+  "envs/littledivy__mimic.txt": {
+   "bytes": 279,
+   "sha256": "01d88e7f327373a2c336d10e98d7a901d042541b7906265f4c5d6666783920cb"
+  },
+  "envs/ljagiello__ctf-skills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/llm-as-a-verifier__TurboAgent.txt": {
+   "bytes": 1287,
+   "sha256": "0c97bedae45b7ae381e213ca38e9ad7444191d72f4dcfe6e17fe63f0da425f1b"
+  },
+  "envs/llmsresearch__paperbanana.txt": {
+   "bytes": 1468,
+   "sha256": "54ccd66f58acf6947a336a35d1adb3c9119dea66f0e92a8c11e4577eb4b91883"
+  },
+  "envs/loLollipop__team-manage-refresh.txt": {
+   "bytes": 941,
+   "sha256": "ff1577a28e1917e14e901b58dad8605fe18ba1c7cb52f9be65b05ff0d8d6f780"
+  },
+  "envs/logabell__dewarr.txt": {
+   "bytes": 1246,
+   "sha256": "0aabf815dfa9fd4a5c7bd29565e81ae77714c6d232be4515ca8a2d07f263e37f"
+  },
+  "envs/lonexreb__site2cli.txt": {
+   "bytes": 1639,
+   "sha256": "498fd1453ac332148ded7094345b92b52a497776d89ed93fb8af719e70b678d1"
+  },
+  "envs/loopgain-ai__loopgain.txt": {
+   "bytes": 749,
+   "sha256": "f51739a99e5540c79495233bedb7434bae65c10d1a4bdfebe007d9b7ff7787f6"
+  },
+  "envs/lucidrains__RLT.txt": {
+   "bytes": 1009,
+   "sha256": "900b1f5656f37a6e4831281d0b5c99d89ef552195aea06ebcf18cd5134cbaf7c"
+  },
+  "envs/lucidrains__poly-attention.txt": {
+   "bytes": 958,
+   "sha256": "9278177319b734a20e41b8308de0b023e7449b5e4fe301950d7c03400da63f29"
+  },
+  "envs/lululu811__zettaranc-skill.txt": {
+   "bytes": 755,
+   "sha256": "f8ee570f815bf0aa3f84ca7980d8b5e072245ff36e9750b594722d1e6b71d480"
+  },
+  "envs/lync-cyber__CataForge.txt": {
+   "bytes": 2747,
+   "sha256": "4f56da1c01b7673898de6cb5ced2033fc7b554fb9bba65b63e749da38c2a2653"
+  },
+  "envs/lynote-ai__ai-image-detector.txt": {
+   "bytes": 1260,
+   "sha256": "cc4dadb1e63b1e7af6513e318c7b274d35316af464274168e2104be97fb66f20"
+  },
+  "envs/lynote-ai__ai-text-detector.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/machinefi__trio-retina.txt": {
+   "bytes": 483,
+   "sha256": "0491db18223e38d5600006801212da6c11d7223609343ec85421b04326c06d9c"
+  },
+  "envs/maemreyo__omnivoice-server.txt": {
+   "bytes": 2317,
+   "sha256": "8fe66b464d71f1be3b6ea4dae13a2a75e27cc396aeb299bee859af3b263c31b6"
+  },
+  "envs/maiphucgiang__codebuddy2api.txt": {
+   "bytes": 562,
+   "sha256": "205e5fdf37619c49e756cd70b7d64de95abb56d6bfd3e473979045889f2d0942"
+  },
+  "envs/maltzsama__dagster-authkit.txt": {
+   "bytes": 1902,
+   "sha256": "0cb746f106cd5a7d5ac71caecbb14043f6b136cd685dc22e21db15016ff72374"
+  },
+  "envs/mapleleavessssssss-wq__vivado-mcp.txt": {
+   "bytes": 709,
+   "sha256": "d592a3d12d8467c31e81caa2a5f55663de2880a507401d7ae3980c11bbd88c33"
+  },
+  "envs/marcj__papernews.txt": {
+   "bytes": 949,
+   "sha256": "2d5fb29a382ecc037ae6f9604ee81fc573cd124a5da97e9b662b50ffdc477804"
+  },
+  "envs/mars-tw__anti-gambling-trader-tw.txt": {
+   "bytes": 242,
+   "sha256": "6cf9543e849dcb99f1cfdb863f8ed16194900cf261b5e1edd36a373e3a85c48c"
+  },
+  "envs/martin-marek__score-centering.txt": {
+   "bytes": 3499,
+   "sha256": "9e5cd4b618a026d88ddad48cc5b0e97a20ed9c62abc922d013c811fa66f10b7e"
+  },
+  "envs/masterking32__MasterHttpRelayVPN.txt": {
+   "bytes": 368,
+   "sha256": "3694102e65d791aa54c28361eadc7e834e5be12f27c163c50a711c03de7d0a03"
+  },
+  "envs/matheusht__redthread.txt": {
+   "bytes": 2700,
+   "sha256": "bb9758b2cd10617d7cdb1989055c5cad6aa163b26eaeb3e2f7e2e11b6a21094f"
+  },
+  "envs/matthewprice__JobFinderOS.txt": {
+   "bytes": 242,
+   "sha256": "5b250e114423c62bc7c42dd0979bab0f590611ef17c80570fe92778b5867341d"
+  },
+  "envs/matzalazar__rhizome.txt": {
+   "bytes": 828,
+   "sha256": "81ef5c735ddae29ade214c75bf885210619d4801b79530b80dcfd3afee2e199d"
+  },
+  "envs/maximilianfeix__proxy-scraper.txt": {
+   "bytes": 383,
+   "sha256": "f8e38215b125eb3b160140a95e77ba006a57054c76e070a42335ed8082be380b"
+  },
+  "envs/maxmelichov__BlueTTS.txt": {
+   "bytes": 1405,
+   "sha256": "d92e35219a14e3c184688fa1c2992eb7bb16c93f28d99249e01023b4e558e8f0"
+  },
+  "envs/mbeher2200__DarkHours.txt": {
+   "bytes": 1148,
+   "sha256": "b6bbf048714788cf921a14053631eee7df9e5d90ba641f9d8dd4c53995ef077e"
+  },
+  "envs/mbillow__localthings.txt": {
+   "bytes": 2709,
+   "sha256": "516c16696974272199c6ee5f3ced4a048a831e6205b89fb00b184566d8cc925c"
+  },
+  "envs/mchittineni__ultimate-devops-guide.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/mcpads__create-retro-game-kr-patch.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/mdowis__anansi.txt": {
+   "bytes": 1052,
+   "sha256": "17ee9d8fc60bd17d2b7a3fbb062aa83f41314ac9dc5a56280d7bf8d587627d13"
+  },
+  "envs/mertizci__noai-watermark.txt": {
+   "bytes": 1733,
+   "sha256": "f26355875198f670f8a33acffc48b59417bb22aa8aae1ae80d6ac51aefaf7410"
+  },
+  "envs/metalogico__issued.txt": {
+   "bytes": 1019,
+   "sha256": "e039183d329dca71ef3564185cdcd4f9ea9bc1d2b66039c3ee148cbc5c607dad"
+  },
+  "envs/mfranzon__print3d.txt": {
+   "bytes": 711,
+   "sha256": "ba851b250c3ae06599c07a761df174fdc13a02805cc1a8835989441b7091d045"
+  },
+  "envs/mhiqrambg__github-regkit-mibp.txt": {
+   "bytes": 1234,
+   "sha256": "9a71b6148bca61f91cf6c461f29fa7717c80fc6dedafc47afd2fb35bde950d8d"
+  },
+  "envs/michellzappa__headroom.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/microsoft__STATE-Bench.txt": {
+   "bytes": 901,
+   "sha256": "6c3126baf0354d42de5fde74dc90b840403f46c956b22697e1b7c75777e8f722"
+  },
+  "envs/microsoft__cat-agent-skills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/microsoft__clarity-agent.txt": {
+   "bytes": 1794,
+   "sha256": "69872fee2b2b5a0e2051d498cd0107264f70985e57b80fb346112e1e2706dbc6"
+  },
+  "envs/microsoft__fabric-task-flows.txt": {
+   "bytes": 202,
+   "sha256": "74da0933d0c1c0034dd93c94211daed828dad6758aa52b871edf8eab7e66f9b3"
+  },
+  "envs/milanm__aztree.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/minihellboy__factorminer.txt": {
+   "bytes": 2657,
+   "sha256": "7019a47574dcce91af90b23cf63cdfd40caed67ff0902ea717031451d150abe0"
+  },
+  "envs/misantronic__RAOfflineProxy.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/miyang-ai__Mi-Ripple.txt": {
+   "bytes": 469,
+   "sha256": "99077fd420d077efc4ff0e5bbc98254074451dd0060b67c52c0b3dd08ab628ee"
+  },
+  "envs/mkbhardwas12__mcp-bridgekit.txt": {
+   "bytes": 1085,
+   "sha256": "96ad797141bb1af08423e1a3dcc186cdaa065f6225e9f059ea05dc906bc7b66d"
+  },
+  "envs/mli55__pdfdelta.txt": {
+   "bytes": 218,
+   "sha256": "3b15e12acaf3d584c3c9ee5c82fcfaaae319bfcae93bdce1ccd62a65accc0dfe"
+  },
+  "envs/mnemox-ai__idea-reality-mcp.txt": {
+   "bytes": 1418,
+   "sha256": "cacf6930286c5d85fcb279d7633cdff2bd5b1ec54942ff4b8a277afa5e836c9a"
+  },
+  "envs/modal-projects__modal-dojo.txt": {
+   "bytes": 1975,
+   "sha256": "07cc81a4130e703016dae30258c8d5768918090b9c1c9dbce5493ea65062f406"
+  },
+  "envs/momenbasel__malware-check.txt": {
+   "bytes": 334,
+   "sha256": "3ca10d9c8c3011451c4e31731d4acf14eaba9e761f4c9825d02c0493904de436"
+  },
+  "envs/moorcheh-ai__memanto.txt": {
+   "bytes": 790,
+   "sha256": "efcf6e96fe3719007d9b426bfa9b88221a05fa61291ea45d1bdbc339b095124d"
+  },
+  "envs/morluto__flameox.txt": {
+   "bytes": 4157,
+   "sha256": "90f01678f708d680f9ab16594a8095b3e831d00057da15527dcf68674b5fce10"
+  },
+  "envs/mprahboamey__atom.txt": {
+   "bytes": 1017,
+   "sha256": "68a42ca25eb5697761cc5491c9170b3965125f9d897b782f3136ebcd183acb07"
+  },
+  "envs/mraza007__echovault.txt": {
+   "bytes": 760,
+   "sha256": "9ba4d609fe3a211a79220e9d6640217d2340e5872a27078e935bc272ca9b4d07"
+  },
+  "envs/mrpaidsocial__arcads-claude-code-mrpaidsocial.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/mstan__MetroidPrimeHuntersRecomp.txt": {
+   "bytes": 256,
+   "sha256": "8c92ceddc4819029a141141f0c871717e5e23535401270d5278f280ba48d7806"
+  },
+  "envs/mtheli__philips_sonicare_ble.txt": {
+   "bytes": 2426,
+   "sha256": "ce944112e1606fa7d09e1678448e8c4068b465c16705be6e363f29cffa3140da"
+  },
+  "envs/muadzhdz__laporan-generator.txt": {
+   "bytes": 228,
+   "sha256": "80448e34a3953d2c4ca788a33e53eecae8b612744b22d63ee416565ac222c3b3"
+  },
+  "envs/mujocolab__mjviser.txt": {
+   "bytes": 642,
+   "sha256": "9c9cf9338a0b04ed52b5951e398615d509543850804660e6e3232bdc73af02b7"
+  },
+  "envs/muscriptor__muscriptor.txt": {
+   "bytes": 1660,
+   "sha256": "5fed4c8b7e9e580e2372e9e8ea837860517de941d995340502ebb2c4296fb5e0"
+  },
+  "envs/mverab__eGEOagents.txt": {
+   "bytes": 349,
+   "sha256": "d10f2f5ff47fc92895a00ce5e38e7d67f7c24a5149fe66f1e379d19254f5a74c"
+  },
+  "envs/mwalmer-umd__UPLiFT.txt": {
+   "bytes": 1097,
+   "sha256": "f77d9570e82b334dcb1ca46732d62282af882b0692b4032d428d07d17e05b78a"
+  },
+  "envs/mxmap__mxmap-ch.txt": {
+   "bytes": 466,
+   "sha256": "55c87882421d30d95832bf20ba713f91eea78cc076209c115c102452763e8ef5"
+  },
+  "envs/natolambert__colloquium.txt": {
+   "bytes": 397,
+   "sha256": "71f86b66516f5bc0dea5be09a7f8b0cabae8a03d0201b49c3cfa29bd6e78e7a9"
+  },
+  "envs/ndl-lab__ndlocr-lite.txt": {
+   "bytes": 695,
+   "sha256": "ff013535be492b3238bec6cfcb9cd473aba356141217cb6d02f9590fe23b0b4c"
+  },
+  "envs/neo4j-labs__create-context-graph.txt": {
+   "bytes": 2899,
+   "sha256": "95fcb61edbd12d1dac1e5419536a8a5c2dc92c461869c2630e46f3e799a97d72"
+  },
+  "envs/never-dry__NeverDry.txt": {
+   "bytes": 228,
+   "sha256": "80448e34a3953d2c4ca788a33e53eecae8b612744b22d63ee416565ac222c3b3"
+  },
+  "envs/niashwin__geometry-of-consolidation.txt": {
+   "bytes": 2067,
+   "sha256": "a7e387f526806187bff3b3609d94168fdb51f8a0f386f900c2d9ecdc3ed9a917"
+  },
+  "envs/nikships__muse-cli.txt": {
+   "bytes": 353,
+   "sha256": "76f896ab3dbafa719cc5a0b981fb051ef3dc0f1795ca4ecf55da8a7311db6013"
+  },
+  "envs/ninetails-io__gnucash-mcp.txt": {
+   "bytes": 1367,
+   "sha256": "f672a93ab959989c1dc35a105361c4415f11a0e879319b256946ce14dccd0076"
+  },
+  "envs/nkarasiak__qgis-mcp.txt": {
+   "bytes": 904,
+   "sha256": "da21ded98147af89967639932642fe8a1eb8b753ebfe78f57f8fa36dfda0b95a"
+  },
+  "envs/nodemaven__nodemaven-python.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/nokia-applied-research__AnyJev.txt": {
+   "bytes": 286,
+   "sha256": "05fb28d2947db3dcbea3fc480ca054e4ed5215edf7c6be1b0a2413432f3a26c4"
+  },
+  "envs/nossa-y__activity-frames.txt": {
+   "bytes": 216,
+   "sha256": "626f93bbc26960d96a6f857c98c4405f30ce5cff3ee273dbdd9cc7b5d472abe9"
+  },
+  "envs/notnotparas__pushcv-cli.txt": {
+   "bytes": 1378,
+   "sha256": "6be4c4e61a46c269a82ccaf2b163e6245aa4fdb8a4c93fc49ecf8f155414f5f9"
+  },
+  "envs/notoriouslab__doc-cleaner.txt": {
+   "bytes": 719,
+   "sha256": "7cb24e0685255070844e029178eccb198bb2a46b779d99a94b61ae0b050d26c3"
+  },
+  "envs/nujovich__hermes-telemetry.txt": {
+   "bytes": 258,
+   "sha256": "62360a992aacef12f935c42baad582c190f737647184b8a341729432d96f7dc2"
+  },
+  "envs/nums-ai__causilo.txt": {
+   "bytes": 1680,
+   "sha256": "91be76d64ba17c26e389995219dfc89ae1dc6d6a40bd633fb5171d3156490ef0"
+  },
+  "envs/oboroge0__hayamimi.txt": {
+   "bytes": 1627,
+   "sha256": "ac863b36375657df96afcaf139167cf0c6ad04f329eb967971056a025c28b988"
+  },
+  "envs/officefloor__ImpactGate.txt": {
+   "bytes": 273,
+   "sha256": "e4277592c8943f2a47762388c48dc55befaab20cd8aec8c7f0a8fb4a96f530db"
+  },
+  "envs/olalie__tapmap.txt": {
+   "bytes": 869,
+   "sha256": "ef1b33feda54d16d2a21046a6609728969d78de68c48c437944c0c305f799792"
+  },
+  "envs/oliscatt__Latent-memory.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/ondata__opensdmx.txt": {
+   "bytes": 2027,
+   "sha256": "ede412abd9224d8e1069facd78e8e1b34a7f82dae5d99fb31a036706e8c0d664"
+  },
+  "envs/onllm-dev__4DPocket.txt": {
+   "bytes": 3465,
+   "sha256": "c44e6877a8ec0220cf5365de84c3c1051a5b28682dbce754f5ff0f78c5a04e09"
+  },
+  "envs/open-bias__open-bias.txt": {
+   "bytes": 3794,
+   "sha256": "cc0a7cfaa1169e0033d66567edd8dc5f6f5f1d00fc62dfc3e203f03dcdbac1ce"
+  },
+  "envs/open-compress__claw-compactor.txt": {
+   "bytes": 216,
+   "sha256": "5b698d4490374131b30179dc5b75b466837aaecf05e7d17f01ed0027969769bc"
+  },
+  "envs/open-daimax__daimax-appbench.txt": {
+   "bytes": 529,
+   "sha256": "64bc3160b86b7ea698c366c61a62da939f1aa0cb021f5134e86dd1743e1c6344"
+  },
+  "envs/opengeos__GeoAgent.txt": {
+   "bytes": 3772,
+   "sha256": "1e1dde3eb68885666edddd9a6c844a1e23fcad4ec6a98dceab2d4f33d980d77b"
+  },
+  "envs/openlayer-ai__jevals.txt": {
+   "bytes": 2125,
+   "sha256": "a5f0a9aa080d7c87740ffc1fb6520ce74847613121ebeda700db65b4f15ec690"
+  },
+  "envs/oprogramadorreal__optimus-claude.txt": {
+   "bytes": 358,
+   "sha256": "112e03254c204408b8316d6bb8b0c32c249e0ddc2e26b243618d850d76d8e341"
+  },
+  "envs/oracle__vecdb-python-sdk.txt": {
+   "bytes": 1435,
+   "sha256": "3224554ebe49f7d6d9d1362b6f4786ee09cbb3ac8ee1769a7667f3a30911b382"
+  },
+  "envs/orcasecurity__orca-skills.txt": {
+   "bytes": 228,
+   "sha256": "a56b527b568ddd01a046247154214c5569aa88e9b4bfaa936bfc03400e23e523"
+  },
+  "envs/pachterlab__paperpush.txt": {
+   "bytes": 1679,
+   "sha256": "62a7aee474843da235abe029f852f3b579fdccc255c836cacc2727babce614f7"
+  },
+  "envs/panxiaogong__MemGuard.txt": {
+   "bytes": 2283,
+   "sha256": "d4ce46c6b7d62a5ac8e72d27de7cf32f04547a57e7417262c28cb402a2b685ad"
+  },
+  "envs/parkerhancock__patent-client-agents.txt": {
+   "bytes": 2409,
+   "sha256": "51b51b7938651544bac79d42d6d46a02ba23a2d1ac8a045fd8bf4396b2c1af78"
+  },
+  "envs/patrick-toulme__pyptx.txt": {
+   "bytes": 250,
+   "sha256": "f2ad28f964d295252b2135e127e2195480c36772916b21bb25911f7b8e1a13ed"
+  },
+  "envs/paulburgess1357__nvim-mcp.txt": {
+   "bytes": 828,
+   "sha256": "45d2f46adba3ef8546711205ac7b6442070615b2c2c7427dc12d073f60da6ece"
+  },
+  "envs/pawbytes__skill-suites.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/perplexityai__wandr.txt": {
+   "bytes": 2064,
+   "sha256": "fbac5359feb384e027ddb15f8f8acaddf2587f88cf53e720a7c1da900ae9464b"
+  },
+  "envs/petergpt__bullshit-benchmark.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/peteromallet__dataclaw.txt": {
+   "bytes": 594,
+   "sha256": "0d00309c50005e23629d61a61a22b49cac7045904d40359e461970d05e897e11"
+  },
+  "envs/petrowsky__agentic-fm.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/phira-ai__OpenPlot.txt": {
+   "bytes": 1245,
+   "sha256": "b327cc868219f5aed5bc7dd58db1714778ad58c375e94597188e16f5381e4bb7"
+  },
+  "envs/phlx0__snip.txt": {
+   "bytes": 406,
+   "sha256": "81df8fab6449ffc71da30de9c338445623f1fa668ee540f9c71e36ce75b9d427"
+  },
+  "envs/phuryn__claude-usage.txt": {
+   "bytes": 202,
+   "sha256": "03b01c0e7b47bc8d09e4829653d2c2597fcd798b4dfa1d71e33816a6983dd383"
+  },
+  "envs/pikpikcu__airecon.txt": {
+   "bytes": 1126,
+   "sha256": "c634d55bf474de3595a1394cdd5c66e14a1d282ba59f8b56562b1bf4521140d4"
+  },
+  "envs/pincetgore__amnezia-app-ru-list.txt": {
+   "bytes": 337,
+   "sha256": "d8c75d66894bc021a54473fda11d06bfc5d476229889e0d3956d6fb70b6321c2"
+  },
+  "envs/pipecat-ai__stt-benchmark.txt": {
+   "bytes": 2808,
+   "sha256": "22bc9be89fee23c2348ae9fb58448119eec573f887178b96bafe036682dc2ce3"
+  },
+  "envs/poleHansen__baibaiAIGC.txt": {
+   "bytes": 1242,
+   "sha256": "327b09393077fd9ea4fb814a3c2a29da56210c084fe13f9a7c9ca4dc6eb67ea9"
+  },
+  "envs/ppgranger__token-saver.txt": {
+   "bytes": 435,
+   "sha256": "2e31346159270c1da03af30266b997803d8a6cb78f37a4798ae82e1cd8a078cd"
+  },
+  "envs/presidio-v__presidio-hardened-fastapi.txt": {
+   "bytes": 1256,
+   "sha256": "6aa727115cdec91297b75f68e33c066571455ba1b8d811b677e6d167a437af25"
+  },
+  "envs/prime-radiant-inc__smevals.txt": {
+   "bytes": 229,
+   "sha256": "51e8e84faa309a90807f4900b0aa20d7f8953c7c8420a6c1d12f84fdb36ffab3"
+  },
+  "envs/primeline-ai__evolving-lite.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/princezuda__safestclaw.txt": {
+   "bytes": 1508,
+   "sha256": "3a337ee06b97a5c108af6a30a62542d50b10c1b1315ca8fa79aa99ce08a26918"
+  },
+  "envs/pseudo-longinus__quant-buddy-skills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/public-clis__bilibili-cli.txt": {
+   "bytes": 837,
+   "sha256": "2267c05e2f0765f91feb635f10664a242eea8018e3c732540a7750815bad8139"
+  },
+  "envs/public-clis__twitter-cli.txt": {
+   "bytes": 584,
+   "sha256": "22656b404c6aa4e678ae3047e201761de654014f7f9b56820bb558d306224ec8"
+  },
+  "envs/publora__skills.txt": {
+   "bytes": 242,
+   "sha256": "8a03c11bf337e96d87b87496e4422dd3db80560406254ab29baddcda7d340e52"
+  },
+  "envs/pzy2000__SoulBanner.txt": {
+   "bytes": 228,
+   "sha256": "62c7a99ca5cf3e9f87aefb1994701927c73c879cdc13b5197cb4111e8fcb20f1"
+  },
+  "envs/qin1473692580-ux__oh-story-claudecode.txt": {
+   "bytes": 228,
+   "sha256": "02b4427be18942e800627d9a4ebe5f0aa07f7d3ab077d74bcab277b451971955"
+  },
+  "envs/qntx__openai-python.txt": {
+   "bytes": 1602,
+   "sha256": "986d981709fcb62542c9c521d8b49a8392f06e6b0e7d039a5117624730bc835e"
+  },
+  "envs/r0b0tlab__hermes-buzz-shared-profile.txt": {
+   "bytes": 228,
+   "sha256": "06efd6e0d0f83a9695590c7c751885cffa8f2a34abdfaa753a404041e18bc356"
+  },
+  "envs/r2m-ai__load-bearing-cot.txt": {
+   "bytes": 4804,
+   "sha256": "c9a9f0fca41a651c166d86f90156dccd128955ef5079943103ba8d9c17e3889c"
+  },
+  "envs/raiyanyahya__recall.txt": {
+   "bytes": 228,
+   "sha256": "f1b0343284996211d0c1c11773ae41947509698493c74181188711c18e671d0e"
+  },
+  "envs/ramp-public__portallib.txt": {
+   "bytes": 1307,
+   "sha256": "0dcbf20e063bb4c1938f325bc7507eccd95018fd5f5200ec19dd60d58d03cdaf"
+  },
+  "envs/rasbt__mini-coding-agent.txt": {
+   "bytes": 202,
+   "sha256": "d4679f80744c73b058f0bca4be89c3e53c5bacb79d502551853e50aef83a0132"
+  },
+  "envs/rasidi3112__quantum-simulation.txt": {
+   "bytes": 624,
+   "sha256": "c51d62a00472d70c4217006cf98e62456003b2ab19c2421c9520b2e3b0bd5dff"
+  },
+  "envs/raunakpatil__youtube-agentic-ai-studio.txt": {
+   "bytes": 1333,
+   "sha256": "8324ede41c2619e193c6a390c4d78b360fb58ebed174c1d76df34f93842f7c73"
+  },
+  "envs/rebase-energy__energydb.txt": {
+   "bytes": 716,
+   "sha256": "f4d3cf19344206f2dc823303001c47acff8617189496eb34c4b75355f10bb20c"
+  },
+  "envs/recursionpharma__nesso.txt": {
+   "bytes": 1475,
+   "sha256": "a832df2f279c3ae4df9c46e536b684c290498d8b241f11d13375a9662fbf982c"
+  },
+  "envs/redis__fastapi-redis-sdk.txt": {
+   "bytes": 2197,
+   "sha256": "264c5b99afd1bbedac522e1d44f8e4bf28509971ff73f2987f55d2ed6f5b225f"
+  },
+  "envs/regaan__basilisk.txt": {
+   "bytes": 1710,
+   "sha256": "d1f4bd12565269a04cf54b297b5640407ab6dd2bf1990d417396ce861d847f7b"
+  },
+  "envs/revfactory__codex-harness.txt": {
+   "bytes": 228,
+   "sha256": "25c60e9489b0b20ec23b32978ff38c4673b755a16228c2353b862822e682b3af"
+  },
+  "envs/rfunix__tengu.txt": {
+   "bytes": 2608,
+   "sha256": "7d5f90e155858464cce6e1f3b0ca40432010669c785f06a82c3ec3e7d1577cbe"
+  },
+  "envs/riponcm__projectmem.txt": {
+   "bytes": 827,
+   "sha256": "05e4bcf9f3a519bfe77927795521a5ac59cd2553db95df0c8342a375a1dd8b04"
+  },
+  "envs/rkinas__basal.txt": {
+   "bytes": 4527,
+   "sha256": "b7515945d2b0774100d1834c78c246c43e6ac3723cb143b69677fc803f0ec097"
+  },
+  "envs/rockbenben__free-llm-intel.txt": {
+   "bytes": 368,
+   "sha256": "4e52ecaecebb6273845ef24984f4855dbc28ec9e2c4d0c02d63221c3e97b657f"
+  },
+  "envs/roomkangali__droid-llm-hunter.txt": {
+   "bytes": 522,
+   "sha256": "d6dedc8005a2e391a9aaf7b5cdd056ba4c240383ad56956bc7e1c47b40f8a8a6"
+  },
+  "envs/rootkiller6788__mathmodel-skill.txt": {
+   "bytes": 608,
+   "sha256": "3731341fea2cf60cc327e95efa045455b229a1b5da419639f4c4557e2fae8c7f"
+  },
+  "envs/rorkai__app-store-connect-cli-skills.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/rowansci__openconf.txt": {
+   "bytes": 569,
+   "sha256": "fadf3cf6657d8d7655235bf85722e54e3cb3eec9a95d5ba4bde013da0af67b81"
+  },
+  "envs/ruc-datalab__EvoOntology.txt": {
+   "bytes": 242,
+   "sha256": "260506ebe9f969fff4b4bcf7c98643eed42dec02a826412cc74d09fc112217a5"
+  },
+  "envs/runesleo__ai-health-vault.txt": {
+   "bytes": 228,
+   "sha256": "2c0aa750c712e24d560af3e922d1943aac3644cc5616ba637b9e63bca1c19ecd"
+  },
+  "envs/runwayml__confingy.txt": {
+   "bytes": 1491,
+   "sha256": "772f852f717074802f1a812dc613f30b7c7d9834c43bf7b3d3e06befbe156679"
+  },
+  "envs/rushindrasinha__youtube-shorts-pipeline.txt": {
+   "bytes": 2260,
+   "sha256": "f773af16a2fa01f39f7b0c3d74efaa0da08ca8e172297609af47203784358ab0"
+  },
+  "envs/rusty4444__gatekeeper-ha.txt": {
+   "bytes": 2414,
+   "sha256": "acde8fdc81a83541f9e1c5f4ecde026a3d65ca46c74a41b7399716e1cea91493"
+  },
+  "envs/rusty4444__hermes-voice-ha-integration.txt": {
+   "bytes": 501,
+   "sha256": "748c2e0016279d6bf3daa7d57a7d61c59ea525c7c929b741d7bc623abe1c88f5"
+  },
+  "envs/ruxinliang-dev__groomist.txt": {
+   "bytes": 228,
+   "sha256": "e30b00317c8ff4c9af12461fbcb94b1ca4656472f2abac6311645a3554e7c00d"
+  },
+  "envs/ruxinliang-dev__materialist.txt": {
+   "bytes": 228,
+   "sha256": "e30b00317c8ff4c9af12461fbcb94b1ca4656472f2abac6311645a3554e7c00d"
+  },
+  "envs/rxpelle__kdp-scout.txt": {
+   "bytes": 495,
+   "sha256": "f80d301d6dddb3838388fdf674b25c7daa21e27f4410258e941e95f1a11c4948"
+  },
+  "envs/ryan-yuuu__crypto-trading-arena.txt": {
+   "bytes": 1461,
+   "sha256": "7523d2531730238a2bf6d783251d8991f906125c8b3858b5bfd6c8cfd6251d8d"
+  },
+  "envs/ryannadel__cognitive-coverage.txt": {
+   "bytes": 228,
+   "sha256": "cd3cd9db273a931a63dd5ccef796eb66f00cf1cce91d9d8a334454eb2715111e"
+  },
+  "envs/rylena__sshdesk.txt": {
+   "bytes": 306,
+   "sha256": "eac6456678d19ad0113efedeb55ec23020547a3714193778715ac7cebd0de0f2"
+  },
+  "envs/sandbaseai__sandbase-skills.txt": {
+   "bytes": 228,
+   "sha256": "25c60e9489b0b20ec23b32978ff38c4673b755a16228c2353b862822e682b3af"
+  },
+  "envs/sandseb123__Leo-Health-Core.txt": {
+   "bytes": 306,
+   "sha256": "479262cb038f9269d0fbc5cd4d746de28a963ab4454991ff23d471138d91b26d"
+  },
+  "envs/sara-czasak__py-simple-wrap.txt": {
+   "bytes": 2174,
+   "sha256": "44ed10da1b25d55f152da526fba9e502425f527cbd04ac4294e198d5a7ab9d70"
+  },
+  "envs/savellonirourou107-hue__SLX-Studio.txt": {
+   "bytes": 241,
+   "sha256": "21ecbf6d2c2920095911f141ec6bea309bd005263e88731d19497a587b82cea4"
+  },
+  "envs/scadastrangelove__awesome-ai-security-tools.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/scheidydude__codeindex.txt": {
+   "bytes": 250,
+   "sha256": "8f6a8a778b87a99716251d7333a843555d6111928274deb52e89b4d97d7bb76a"
+  },
+  "envs/scorbo2__TalkWithMe.txt": {
+   "bytes": 636,
+   "sha256": "f4ce82b8fb45bd3c2d45f740dd022b5c11851bb833d1c5987caa7ebe167cf887"
+  },
+  "envs/sdblepas__CinePlete.txt": {
+   "bytes": 625,
+   "sha256": "0aab4e0ad5195fcfe3d753879a2510550456240fff0454c85cd7182aebbb825e"
+  },
+  "envs/sealandseacat__dbmask.txt": {
+   "bytes": 526,
+   "sha256": "34a96cd34e213670892893ae9c41eea32255aa3df465c3641fd232e6c338d989"
+  },
+  "envs/seclaw-eval__seclaw-eval.txt": {
+   "bytes": 482,
+   "sha256": "a227d3e6b82b81e45634576b238ce8e4d68937948dd801c4436cc2973871f039"
+  },
+  "envs/sepandhaghighi__pixora.txt": {
+   "bytes": 836,
+   "sha256": "79555f1059a3d47c50fee14d8d7f527c11aa7366dcb02b66abac7d43423541a0"
+  },
+  "envs/sergebulaev__linkedin-skills.txt": {
+   "bytes": 341,
+   "sha256": "8c78c18168ab54c9502d85e4427b9f1616b268b58c636ff3661d8b6e12ac1178"
+  },
+  "envs/sernote__audit-prompt-caching.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/sfw__loom.txt": {
+   "bytes": 1459,
+   "sha256": "881ddb6b96f468f008d7c3d521fffb6afd17fe075a3d8c41bb0528bd5a709604"
+  },
+  "envs/sgaofen__murmur.txt": {
+   "bytes": 327,
+   "sha256": "17deecb180f10e980bfe11338ba8d514d346edadc550fdb23e37b85a3ca6d430"
+  },
+  "envs/shahcolate__pocket-libre.txt": {
+   "bytes": 2297,
+   "sha256": "830d1febae2849bf5bbff1b4a47ba43e734f6819903173dada8b5ee4ef0d77a2"
+  },
+  "envs/shengjidaguai-china__goutoujunshi-jev-chat.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/shengshu-ai__minWM.txt": {
+   "bytes": 3403,
+   "sha256": "7b27e2d4744781d90769c43ec98fe4374d9d660800a60174476ddbee5ad7dec6"
+  },
+  "envs/shepsci__kaggle-skill.txt": {
+   "bytes": 895,
+   "sha256": "48643c650b43bdf5cc151c3d98ffbca74812f2946155721e337b9be59f717ad4"
+  },
+  "envs/shinpr__sub-agents-skills.txt": {
+   "bytes": 228,
+   "sha256": "80448e34a3953d2c4ca788a33e53eecae8b612744b22d63ee416565ac222c3b3"
+  },
+  "envs/shivprime94__file-itr.txt": {
+   "bytes": 228,
+   "sha256": "a6ac0fc6575048323b5d358952d39050ad68580fab0143f351830246c1673a0f"
+  },
+  "envs/shkyyy18__mi_fitness_data_bridge.txt": {
+   "bytes": 941,
+   "sha256": "a1c60e954a71b47e6e211310ad9223156d264f8517155e16798e3b155f89dde5"
+  },
+  "envs/siknet__FreePEP.txt": {
+   "bytes": 571,
+   "sha256": "108ef80c7668e340e2c55a0a94ca58049b24b8d0088f2c767d3fbe6e0e4b963a"
+  },
+  "envs/simchowitzlabpublic__nano-world-model.txt": {
+   "bytes": 2962,
+   "sha256": "dd613db45de39fa2c752fe3b3f420ae142bb067bc74748ff0be83be91666f5e3"
+  },
+  "envs/simion__reviewd.txt": {
+   "bytes": 634,
+   "sha256": "d003164e6154d4603727e9d9becb44b32b478bbc7169be77cad719af7231d82c"
+  },
+  "envs/simonlin1212__TradingAgents-astock.txt": {
+   "bytes": 2463,
+   "sha256": "bfc4e874b3c4cd0d3d12b8a7c9e9b2d0b54c134530189777bb2a24dd7f3fde6a"
+  },
+  "envs/simonro__edge-scanner.txt": {
+   "bytes": 1220,
+   "sha256": "bdee8cb2953c31455c84e5fea03b32a897e4efbf589971baaea275f610ef3fe4"
+  },
+  "envs/simonw__micropython-wasm.txt": {
+   "bytes": 219,
+   "sha256": "6117a12a579f5bffcf7202ad55dcc137a6ce722a19249926664c4577b98e5f12"
+  },
+  "envs/six-ddc__ccbot.txt": {
+   "bytes": 494,
+   "sha256": "b8037fc342bdec69154eed7c5269f8875c391ff9c85870696435d349efe43d4d"
+  },
+  "envs/six-nut__PocketMen-with-you.txt": {
+   "bytes": 302,
+   "sha256": "b2b9a69f83e6da2c235c6ec24764801124b3d9388bfadb3efc36b9c0419face7"
+  },
+  "envs/sjmotew__NarwalIntegration.txt": {
+   "bytes": 466,
+   "sha256": "e7aa3d4e5a164372d21cbb1caff84496a23912a698226f802621085f6dd28d44"
+  },
+  "envs/skeptrunedev__jev-recruiter.txt": {
+   "bytes": 433,
+   "sha256": "df4c2e0ebcebf092823dd822c6185ddf901cb867f30b234daf1c17cfd6f12ec6"
+  },
+  "envs/skforecast__skforecast-ai.txt": {
+   "bytes": 4067,
+   "sha256": "ef5bc1941f79fdbafc4fc009d217acbaeb85c227edf098a006d98068b2bed40f"
+  },
+  "envs/skymanbp__cc-tree.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/skyvanguard__awesome-ai-pentesting.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/smartcontractkit__chainlink-agent-skills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/snake-aabb-wtf__deepseek-web2api-free.txt": {
+   "bytes": 903,
+   "sha256": "a7b84e71a00a9229b8912f9afbd71c5f22f74cea2c585a8738a568a2e9dad458"
+  },
+  "envs/snapspecter__mitmproxy-mcp.txt": {
+   "bytes": 1539,
+   "sha256": "6df82be8fba1352b37033bbb9bb43e3e3df9f800dd96b890bd02d7e13be0c0f3"
+  },
+  "envs/sonilo-ai__sonilo-mcp.txt": {
+   "bytes": 980,
+   "sha256": "f8336779f5163ce41a4bc771acf4b321a682168c5fe3be1fa61ac3a9bbff5a82"
+  },
+  "envs/spade-rl__spade.txt": {
+   "bytes": 2030,
+   "sha256": "da623ca79716a937a4b5f59ff9138e37a9d690ad8f406c3e54b67e2f1eb6c1df"
+  },
+  "envs/spectral-mcp__spectral.txt": {
+   "bytes": 2356,
+   "sha256": "8859fa0a48be53b004e265eb0481e6ce65e6275d1bc35305c028f20b0ea9c675"
+  },
+  "envs/splitshotz__Vice.txt": {
+   "bytes": 470,
+   "sha256": "52b61a84e458c2bdd954f08bd34ec1c289db8298109ed183655cdb2544dcfd54"
+  },
+  "envs/srinivasr__nirimod.txt": {
+   "bytes": 278,
+   "sha256": "8eef795ce1f8faabbfb31f4c243a4efbdfb84678c43755f52d3001cd958880fa"
+  },
+  "envs/ssrajadh__sentrysearch.txt": {
+   "bytes": 2831,
+   "sha256": "7f91a6213ece800c45c8243de4c5b5ee55a602b13f637ae3798d2beaacc2199d"
+  },
+  "envs/sstklen__trump-code.txt": {
+   "bytes": 1218,
+   "sha256": "10f890ed482f29012999fb0a0b3faa485e2810c2e96554dbfd24bcd6d5ed999a"
+  },
+  "envs/stormzhang__ipcheck.txt": {
+   "bytes": 305,
+   "sha256": "73980085adb0651aaa420229520a27571ddbe222c938e8ec2ebaa68ae03d4248"
+  },
+  "envs/storyAura__astrbot_plugin_biliVideo.txt": {
+   "bytes": 730,
+   "sha256": "343045fd574e3f667ffaf1e587b75a508e451b0edd810dd0e8709252099a5f21"
+  },
+  "envs/strands-labs__strands-decider.txt": {
+   "bytes": 1948,
+   "sha256": "640a96bd36887fac7a0630cee0f48aa560e7fa1b676140f94a447dc5234db896"
+  },
+  "envs/study8677__architecture-copilot.txt": {
+   "bytes": 228,
+   "sha256": "355242f41d4ea87937af10ad241686578670c4875f7ca14706f59da7f03ecf76"
+  },
+  "envs/sudoHG__codex-reset-credits-skill.txt": {
+   "bytes": 228,
+   "sha256": "62c7a99ca5cf3e9f87aefb1994701927c73c879cdc13b5197cb4111e8fcb20f1"
+  },
+  "envs/sui-ni2__personal-ai-os.txt": {
+   "bytes": 688,
+   "sha256": "b6c6f9a1d373c1bf564b433c8159da168b0e895eefabb7f3f5b2ec3332b661b5"
+  },
+  "envs/sums001__Windows-Copilot-API.txt": {
+   "bytes": 552,
+   "sha256": "c3a977fcdcea9b22a84ed52aa1673a55327b497aa402141518b1a430521d00df"
+  },
+  "envs/suphotP__chatgpt-api.txt": {
+   "bytes": 401,
+   "sha256": "ff6ccd6a2cd9d7a778c45b14e1abb3a843841076dacf1afdfdfacfb97dff26aa"
+  },
+  "envs/sutro-sh__jev-align.txt": {
+   "bytes": 2657,
+   "sha256": "26f1b60a983372734c242d0f54418bcd0281276ce71704dea756413a8cdc8266"
+  },
+  "envs/svd-ai-lab__sim-cli.txt": {
+   "bytes": 648,
+   "sha256": "2c8a62e57dc2d2de7d8060ce6be4f4bf5c8d52b30afea18e2a7f0bb9a9986f9a"
+  },
+  "envs/swelljoe__nelson.txt": {
+   "bytes": 314,
+   "sha256": "ab8c88d368edba76f381fcc7a0c28aaf7f3f8d7e42ff0ee3c17673d46548a540"
+  },
+  "envs/swisskyrepo__SMBLoot.txt": {
+   "bytes": 569,
+   "sha256": "0b17b2907632d46cccf6dd76e789900179c1f9a3da63e03e92e43db1e89c6986"
+  },
+  "envs/sybil-solutions__codex-shim.txt": {
+   "bytes": 364,
+   "sha256": "b9ae0259f5967df0e0088016fdbed1a0acdd21d3bda69dd943f79ce7eed2246e"
+  },
+  "envs/syy12335__Environment-Runtime.txt": {
+   "bytes": 1091,
+   "sha256": "bbbe836aa4f183a9d7ade63cd220e6a0e8409a912a0d41b0e197119a2be96500"
+  },
+  "envs/tae0y__real-estate-mcp.txt": {
+   "bytes": 1445,
+   "sha256": "6debca5a95ec9f16805284dd9f78406ec67a34ba4d47b027a67320bf7554162e"
+  },
+  "envs/takechanman1228__claude-persona.txt": {
+   "bytes": 459,
+   "sha256": "2c40e23ab59712c30d62684a78faa7ad9cc0732caf8ab186d1716e70d928e5d2"
+  },
+  "envs/tanishq-dubey__macos-laguna-s2.1.txt": {
+   "bytes": 1464,
+   "sha256": "78fc5c4b4c2ac13c6d4df4ed3520a4cd527113607a337bcb939c3613fe3bb02b"
+  },
+  "envs/techartdev__OpenClawHomeAssistantIntegration.txt": {
+   "bytes": 228,
+   "sha256": "25c60e9489b0b20ec23b32978ff38c4673b755a16228c2353b862822e682b3af"
+  },
+  "envs/tedornitier__immich-pet-tagger.txt": {
+   "bytes": 1881,
+   "sha256": "d8bd4d4d1203b6be6be074a5e46b7dd74a320b1f472023bd10e373c0beed9a40"
+  },
+  "envs/tempoxyz__mpp-specs.txt": {
+   "bytes": 851,
+   "sha256": "ef7a7e42f81822145cc00b2ee5bd07bda5200de2d1e596c44843d22fe5e54312"
+  },
+  "envs/thecarbonlayer__carbon.txt": {
+   "bytes": 792,
+   "sha256": "deeeaeabd9fab9b62a9666e33c4db86a67bb9fef04798fb3e1762855f1f035e9"
+  },
+  "envs/theredbluepill__arc-interactive.txt": {
+   "bytes": 3123,
+   "sha256": "8d987fc8a14180f58fb762c40aa5762ddce673f6c45ac37ad676ac97b68671df"
+  },
+  "envs/thewebAI__yolo-mlx.txt": {
+   "bytes": 442,
+   "sha256": "8b7b0b19d581a3f02dde1c1a23afcfad89ea602e53dacb126ca2d6f9160a2fad"
+  },
+  "envs/thiebes__curved-text.txt": {
+   "bytes": 415,
+   "sha256": "3155b00c8dfc946f508ab9cc932a75a5fa418e69f8e635abe233881965b5d681"
+  },
+  "envs/thrill-burn__auditorr.txt": {
+   "bytes": 493,
+   "sha256": "af99dfb7b62e9d05e66b8ba83f0c4596d2f65f47b26f01676ef6dadf223daa83"
+  },
+  "envs/tiangolo__library-skills.txt": {
+   "bytes": 1168,
+   "sha256": "1b78db12029618bd3499f23426d81dcbfead64b80fb2220efc5713d1a251371f"
+  },
+  "envs/tianyilt__claude-fleet.txt": {
+   "bytes": 585,
+   "sha256": "3111e247ea2503a8d826e6fca9c76d674300b76a2542a17f4b32540492050799"
+  },
+  "envs/tigerless-labs__autoharness.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/tigerless-labs__cost-xray.txt": {
+   "bytes": 1093,
+   "sha256": "5f1a8f11361b8344a1ea5cf3a6aec57fd216b369be260312ebaad7b63ff5350c"
+  },
+  "envs/tigerless-labs__phi-boundary-gate.txt": {
+   "bytes": 720,
+   "sha256": "2ca6ba008a78701a8d1c75199b43591c3c80ec8bb655611c188e7380b3998747"
+  },
+  "envs/tigerless-labs__pr-test-guard.txt": {
+   "bytes": 242,
+   "sha256": "221e3755a4474932853e62751c6a98644fe31b3870ceeda637fb5fa8a61380e6"
+  },
+  "envs/tiiuae__Falcon-Perception.txt": {
+   "bytes": 2988,
+   "sha256": "1c7c0869cfbda9aca60b7a815e33ddf618241dc949d560df045e3ca7eab1c113"
+  },
+  "envs/timf34__arxiv2md.txt": {
+   "bytes": 1455,
+   "sha256": "527582bfc7e2208a815a60cebc765b4584ddc1f9aa3d3306cabd59e8d2acacf6"
+  },
+  "envs/timgordontg__engrim.txt": {
+   "bytes": 533,
+   "sha256": "923e68f53ae05b211a9048520eac71d448f4601b41c9867737f30f1b682effba"
+  },
+  "envs/tisu19021997__langclaw.txt": {
+   "bytes": 3848,
+   "sha256": "0fea309037827f46e7e524a34be4fcc5e75f961b54c91a2fcb5e8c7d5869f36c"
+  },
+  "envs/titanwings__distilly.txt": {
+   "bytes": 305,
+   "sha256": "4275a45124b6bfb4e1e32cab6a4635895eb9caad153a60a15f1a11ed9685841d"
+  },
+  "envs/tlennon-ie__cull.txt": {
+   "bytes": 1650,
+   "sha256": "a9a3850c3b3c4ba41149c2bc6252c901f413c23b17a6fdebe8cdabc4e63b450d"
+  },
+  "envs/tmarkovski__dbos-argus.txt": {
+   "bytes": 848,
+   "sha256": "71bc5bbddcfe11ea9097181849cc445f31a0047aea10c4d0e7a0760e3fc99bdd"
+  },
+  "envs/tmchow__illo-skill.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/toczke__polish-public-transport-card.txt": {
+   "bytes": 1927,
+   "sha256": "dcc73112dd4fd4f16df72411e9e6344c432f3e2b666e55de8734575374ce639b"
+  },
+  "envs/togethercomputer__tev1.txt": {
+   "bytes": 1285,
+   "sha256": "d138637c8092a487e641daf4fd37375f0fbf816ae5c5e6b00661c2a31d9035eb"
+  },
+  "envs/tophant-ai__ClawVault.txt": {
+   "bytes": 1560,
+   "sha256": "bea7764596de1eac750762ff38627f65a6500a54b618d551090328805e7fc433"
+  },
+  "envs/tourmind-com__Tourmind-Booking-Skills.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/touying-typ__typ2pptx.txt": {
+   "bytes": 323,
+   "sha256": "853c66d9e48e89e2c2b352b069f123922e9b516d903c10f10fe9f9d61b4a0ee5"
+  },
+  "envs/traccia-ai__traccia-py.txt": {
+   "bytes": 798,
+   "sha256": "07163fd5489cf85b8b646cd842e4730a9bc52d38ff0f16efd0f49544d976130c"
+  },
+  "envs/trailofbits__agentcov.txt": {
+   "bytes": 252,
+   "sha256": "2f63d21b77bed9a6811543e10a24505bd80afe75c1b136c69cc11df7bf91f956"
+  },
+  "envs/trailofbits__idac.txt": {
+   "bytes": 679,
+   "sha256": "767421a774ee9533d9cea5ec9e68a168d397b344a6bb8b4588e7d6e9c8a17141"
+  },
+  "envs/ttguy0707__CyberClaw.txt": {
+   "bytes": 1265,
+   "sha256": "6148e72bbad58be8173b19e87b93136f4809a95badbeb4215bbc6cfb93985a87"
+  },
+  "envs/typesafe-ai__system-one-adapter-python.txt": {
+   "bytes": 1077,
+   "sha256": "9a557adc48a84bce6e4a47d2f51af3ca07d5bb67c3d4f490a88a859b3fcf4405"
+  },
+  "envs/typesafe-ai__typesafe-sdk-python.txt": {
+   "bytes": 761,
+   "sha256": "f36701d0e517e0f3e0e0017bcbb8f9059f5ef00e0b5c9bb2ad573a54e8cbde8e"
+  },
+  "envs/ujjwalredd__Dopamine.txt": {
+   "bytes": 228,
+   "sha256": "afff731732d0ed7c63620533ac4886a499f57e93a9b9c1851cbee9de442769a1"
+  },
+  "envs/unblocked__engineering-social-graph.txt": {
+   "bytes": 382,
+   "sha256": "6cc26aadb6d1b25dd2c2d9248ddce7a1559bafef92f9e56b47f6530fb70f4118"
+  },
+  "envs/unconv-ai__Un-0.txt": {
+   "bytes": 1460,
+   "sha256": "d802e12aa591afeb2e0974ddab9e10e0a981c85e2b2f9ae9f78994e05697b937"
+  },
+  "envs/unslop-xyz__noodles.txt": {
+   "bytes": 1424,
+   "sha256": "84dd98e362bbda0916c41bffabf83232f5dfc269402df8d72c9dd469ca84d92f"
+  },
+  "envs/using-system__otelyssey.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/uw-syfi__TraceLab.txt": {
+   "bytes": 1043,
+   "sha256": "af0e43b8b7f5b4809a951bf1d79216ea171c7eded267c02aa792528918a13cdd"
+  },
+  "envs/uzh-rpg__LAFR.txt": {
+   "bytes": 922,
+   "sha256": "066c35555ca2008850d33572330bb03699c1cc85abb59953da8294a8d52f7532"
+  },
+  "envs/vakovalskii__ontoship.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/vangel76__HybridScorer.txt": {
+   "bytes": 2304,
+   "sha256": "818f5553473d934406d515b0823b899fa3192416643d2c586268aca6f5f5cef9"
+  },
+  "envs/vedaant00__opendot.txt": {
+   "bytes": 1729,
+   "sha256": "4a234879fb80d0b2853b8e89bedd7c1ba44cc91e66e5e16ebcbc003fe8d3e18c"
+  },
+  "envs/veniceai__skills.txt": {
+   "bytes": 228,
+   "sha256": "80448e34a3953d2c4ca788a33e53eecae8b612744b22d63ee416565ac222c3b3"
+  },
+  "envs/vgreg__faceoff.txt": {
+   "bytes": 1275,
+   "sha256": "f603db972c1ac7117e2cc9a9466137cf319cf98ec8128ee94fc44138869370bf"
+  },
+  "envs/vibheksoni__unbuned.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/vicarious11__agenttop.txt": {
+   "bytes": 1360,
+   "sha256": "ea1dfc4c8302ec489b368a476e490522e662536e4af799559420d83e7be906de"
+  },
+  "envs/victoryangzhijie__stt-server.txt": {
+   "bytes": 5681,
+   "sha256": "2bbd112f23f53f64f9f44703dfea72d6d5860b110b8d8ce7cae20d944f62c117"
+  },
+  "envs/vincentarelbundock__mosaic.txt": {
+   "bytes": 243,
+   "sha256": "11dc595bd25c711c18f9e7e47fc5e32024f6d0b46b5feccbff542c35d50fb242"
+  },
+  "envs/vincentkoc__dotskills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/virgiliojr94__book-to-skill.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/vorojar__Folio-OCR.txt": {
+   "bytes": 1505,
+   "sha256": "f8ba87d521f2be1bab27f79f59025e0ba0df24e3600a22ad09cc449e5851ec0a"
+  },
+  "envs/vsmutok__ytscrape.txt": {
+   "bytes": 343,
+   "sha256": "b417cdc626e5c46a486b358a618c7cef72e90bd3038628be7921c87e514b5b4c"
+  },
+  "envs/vstorm-co__agentcanvas.txt": {
+   "bytes": 2464,
+   "sha256": "70b63c2608de54e8170d511058cb244b30ca01eb40b9e6c62edbcc0b2f558809"
+  },
+  "envs/vstorm-co__subagents-pydantic-ai.txt": {
+   "bytes": 931,
+   "sha256": "bbb6d9da101f97bcff8b6fdd409a3ec3b60caed80e5a47150e4350b5f34d7f4a"
+  },
+  "envs/vstorm-co__summarization-pydantic-ai.txt": {
+   "bytes": 1356,
+   "sha256": "0b4bc6630236b2517ba41c72accfb30772fec7acc3e7c58e512bbcb1afff769c"
+  },
+  "envs/w1zardz__amnezia-vpn-russia-split-tunneling.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/wandb__skills.txt": {
+   "bytes": 228,
+   "sha256": "bd73784f68216ae5eabda2a65607020160235ccc4eb65a81df157fecd9f60972"
+  },
+  "envs/wang2122__sprix-sage-router.txt": {
+   "bytes": 790,
+   "sha256": "0dc9862d22b26047fc35da2138bed617016fb70208340e24968f68115f0d0a27"
+  },
+  "envs/wangyuxun6699__learn_claude_code_langchain.txt": {
+   "bytes": 1019,
+   "sha256": "8602c04b1150f1e21aafe670d1ec2231b2fe1d98815bc020de068cafe4b3826d"
+  },
+  "envs/wanshuiyin__Anti-Autoresearch.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/warpdotdev__oz-for-oss.txt": {
+   "bytes": 612,
+   "sha256": "f3b2cde11c7a1d112698bdbaa2507230cb82175f1c6baa521b33e09e514e3b0c"
+  },
+  "envs/wbc-mjlab__wbc-mjlab.txt": {
+   "bytes": 2970,
+   "sha256": "a3e6a66fb8188e059c061583c8223a7e4cf17edebcbcbe15e38eb2cf1d69223f"
+  },
+  "envs/wbh604__UZI-Skill.txt": {
+   "bytes": 1178,
+   "sha256": "230f696568a9e1bf4cfc49f0588673d62c14abdb72a7444350f49fcc42ef2758"
+  },
+  "envs/wdm0006__python-skills.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/weavebench__WeaveBench.txt": {
+   "bytes": 867,
+   "sha256": "9c50aadad203a71a2078997f4132ed87c232a4aac464408aca10120541293960"
+  },
+  "envs/wei63w__pm-manager.txt": {
+   "bytes": 304,
+   "sha256": "02d39a7c0b092f1adfe15f5ec5de15f4c703befbbb6c275ae9ff4803fb5a518e"
+  },
+  "envs/weidaozhong__Tongluv.txt": {
+   "bytes": 228,
+   "sha256": "62c7a99ca5cf3e9f87aefb1994701927c73c879cdc13b5197cb4111e8fcb20f1"
+  },
+  "envs/wendaochangsheng__Rapid-Inbox.txt": {
+   "bytes": 621,
+   "sha256": "1d7743a52ee0aebcbbe1b715e71e4c5c33ce56b85b9a39f7966b9a02576e7fb7"
+  },
+  "envs/wenjinliuu__Lane.txt": {
+   "bytes": 242,
+   "sha256": "4ed2404d1defef6ef4ee0762eab816828f3aedd4975e281e90ff3da3155ad25b"
+  },
+  "envs/wgpsec__hunxiang.txt": {
+   "bytes": 1591,
+   "sha256": "93566ab7da774e01b691b201649dc030cc2e1ef8c829d0eb7b6470db6470accb"
+  },
+  "envs/whanyu1212__gem-dota.txt": {
+   "bytes": 1321,
+   "sha256": "d36ff254c3f8a255ff7cce671276807172c392b2494e0e0b1203d5a19244548b"
+  },
+  "envs/whichmen__dxl-commerce-agent.txt": {
+   "bytes": 753,
+   "sha256": "4e22591300d0ee98955d3b7ff5e86f69655a0d63c42f25dfddda7ab5e36171a0"
+  },
+  "envs/whwangovo__pyre-code.txt": {
+   "bytes": 1503,
+   "sha256": "bcbfc2ad65e842a20fb6833224c22c0298aba071f36d41f80ec247b664bae954"
+  },
+  "envs/wildbyteai__digital-life.txt": {
+   "bytes": 228,
+   "sha256": "62c7a99ca5cf3e9f87aefb1994701927c73c879cdc13b5197cb4111e8fcb20f1"
+  },
+  "envs/wildlifechorus__condenseit.txt": {
+   "bytes": 1697,
+   "sha256": "634b633252e0610dbc7215b7c45b351a3153dd6881910076acd46d05eda56fee"
+  },
+  "envs/witt3rd__oh-my-hermes.txt": {
+   "bytes": 242,
+   "sha256": "d30ce3d9e9cf7a77610e08502272a30bf003fa21a4c344f0d2b88db9effc5aaf"
+  },
+  "envs/wolffcatskyy__crowdsec-blocklist-import.txt": {
+   "bytes": 353,
+   "sha256": "37333eea052940ccf46909eb85f4be307a48bdf59841dc90ec77cad312591f36"
+  },
+  "envs/worldbench__DanceOPD.txt": {
+   "bytes": 1098,
+   "sha256": "c5ea45ccba9a55dd844842547ee1b9520197f00db907a7d2ea38d3c5c81027d8"
+  },
+  "envs/worldbench__DiffusionOPSD.txt": {
+   "bytes": 2079,
+   "sha256": "cf1e693ec79a07cd685f1553b9d4206a4cb08c9dd3ed8289be835a0ab0e6ea35"
+  },
+  "envs/worldwidelaw__legal-sources.txt": {
+   "bytes": 1833,
+   "sha256": "3e5bd296310b8e8ac2facaca92fdfe5823adcd6177e32c0bbce1bc25c383f92b"
+  },
+  "envs/wp-a__nature-academic-search.txt": {
+   "bytes": 1150,
+   "sha256": "257357d48687be01fc0aceda5ce0ccad517ffede813e40e3c4eaf6ab23bc9501"
+  },
+  "envs/wstierhout__ableton-live-mcp.txt": {
+   "bytes": 839,
+   "sha256": "fe6d19a3bb74796e4a11ab20c1ecc9397d8a35026a559377a6ff2d80bd9e051c"
+  },
+  "envs/wuyoscar__GPT-Image2-Skill.txt": {
+   "bytes": 444,
+   "sha256": "d08802691799e78e9fa66870873d02fb1d2d3db67ca21b153ab8c456ffaba2fb"
+  },
+  "envs/www222fff__muse2api.txt": {
+   "bytes": 765,
+   "sha256": "31b0635500427e7ebf1e7a3a8c656805c4dfe8aebc7e49de376c3c8a044ab9c2"
+  },
+  "envs/xDarkzx__Audacity-MCP.txt": {
+   "bytes": 1123,
+   "sha256": "a5440a1b62beb9c41991591cc4dcca80b81abd2e479f5262f394ea21c47976a3"
+  },
+  "envs/xDarkzx__Reaper-MCP.txt": {
+   "bytes": 841,
+   "sha256": "549522a67b403add0aab0ad47aa7f15c832e454dfcae5f641ab3029533f7d59e"
+  },
+  "envs/xXJSONDeruloXx__decky-dlss-enabler.txt": {
+   "bytes": 228,
+   "sha256": "26efe97ba1da42d1848f1d968006c4878f0d97b220e1d0d720dc57fbc64cfdc7"
+  },
+  "envs/xhluca__session-migrate.txt": {
+   "bytes": 241,
+   "sha256": "2bd374bc191394827d35d5bdeb680d13e2256b79617b179148a9b95676208623"
+  },
+  "envs/xhonye__AI-Context-Linker.txt": {
+   "bytes": 390,
+   "sha256": "753fb0d37449fa23466db737256efd584cc6f422e886bfd78b0422a2e3c93578"
+  },
+  "envs/xiaofenggan01__aigc-reduce.txt": {
+   "bytes": 228,
+   "sha256": "bbc72cc541b31f871633bcdbd806ad0c6c592d6627109a1c0a4a09ac5d54abfa"
+  },
+  "envs/xiaoleiy__podpull.txt": {
+   "bytes": 354,
+   "sha256": "d34740cd84d83e9de780bf7c5afd1bfb0032deb5ef4f219912b6805e0ef1d58e"
+  },
+  "envs/xiaomi-research__xiaomi-tabldm.txt": {
+   "bytes": 1192,
+   "sha256": "c108d19d813f192b4671ab473bfa5dbff71f16059a06cfc80a4d109262beee5a"
+  },
+  "envs/xiaopengde__murmur.txt": {
+   "bytes": 228,
+   "sha256": "0ed8fe68906890a37d41ae77d9a4000495874936ef43d42c96afe0f3a959ee78"
+  },
+  "envs/xiaotianfotos__OPC.txt": {
+   "bytes": 228,
+   "sha256": "55e247c7a687f335e9040f41b5475b0400bec42c226f35d07e35f6563caf474d"
+  },
+  "envs/xiaowu0162__LongMemEval-V2.txt": {
+   "bytes": 1192,
+   "sha256": "d4650f992798e96fa375b6985e22144bfef2bffd640be70913114539c64bf3af"
+  },
+  "envs/xiejunjie524__handdraw-story-video.txt": {
+   "bytes": 342,
+   "sha256": "fe62c1545daa8ee502f888a33a3f8d1f54cc9b3be90b886a80e6f3a58f63e007"
+  },
+  "envs/xr997__LAMB.txt": {
+   "bytes": 894,
+   "sha256": "5c3fc49b60a7fd5e641efd101b4ddd93904da44674e5dfe13a87a963f72aaa27"
+  },
+  "envs/xzf-thu__VoiceMem.txt": {
+   "bytes": 2590,
+   "sha256": "ee4d77dc219061e7dbdda0d84beedadf595d95af4c63eb35ad86a736f12df714"
+  },
+  "envs/yang1ming__android-harness.txt": {
+   "bytes": 264,
+   "sha256": "21376eab0e8a27918eb34adb573eb727031a8bae9e1018bc4238d5c5da837d91"
+  },
+  "envs/yannickuhrig1__plugarr.txt": {
+   "bytes": 713,
+   "sha256": "5393a42667d9ed69daa656116511be3dedf3f73e96eeb8ac518c5e92ff073535"
+  },
+  "envs/yaoleifly__ai-stock-pool.txt": {
+   "bytes": 294,
+   "sha256": "ebf3b47477d1ce4ccf7979ff2d2e16eea9c9b49c00c2dc17d888fe821ea4813b"
+  },
+  "envs/yattee__yattee-server.txt": {
+   "bytes": 1069,
+   "sha256": "5667b0ac910da52610a890cf4da89a88781cb19dd92dbe7c7b7b49aa856cd0bd"
+  },
+  "envs/yfyang86__tex2word.txt": {
+   "bytes": 605,
+   "sha256": "73914129558bebad7cf1298c740241711f43a55e6ed1253105453449b72a2de2"
+  },
+  "envs/yifanfeng97__Hyper-Extract.txt": {
+   "bytes": 3256,
+   "sha256": "29e2daddba16d221021d0cc83aed60919a723f22e6ed32b9d4a5f9f13a943cc2"
+  },
+  "envs/yoloytang__BVB.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/youngfish42__PaperVault.txt": {
+   "bytes": 1300,
+   "sha256": "3c21a29be6568d61109898b974f602407d03275f00ed880eb883b54a0e8b84f9"
+  },
+  "envs/ythx-101__x-tweet-fetcher.txt": {
+   "bytes": 241,
+   "sha256": "99c340e136b4c745eb80a674a870976a7486177e672c5dfb6a14582cf3461c81"
+  },
+  "envs/yumiaura__aicommit.txt": {
+   "bytes": 327,
+   "sha256": "70e76cdffa3cd3a0addf84efbc19a955b04da1f8941ddb101cd85d5dd32106b3"
+  },
+  "envs/yusong652__itasca-mcp.txt": {
+   "bytes": 1594,
+   "sha256": "e22fe0db6f53d54c4c24f9485d123c3f4610ee7384bf675007e68cee49a637f7"
+  },
+  "envs/yxlao__deepseek-cursor-proxy.txt": {
+   "bytes": 454,
+   "sha256": "3b7a52ed67e7da94204190613392dda65a9fd762c2fec836cc792a2d3d26b321"
+  },
+  "envs/yycyyv__M-Cube.txt": {
+   "bytes": 2368,
+   "sha256": "8bae41ecfbafc5b9494c8fa49d7800ab8877739e570f41c98bad979483dea868"
+  },
+  "envs/yzhao062__awesome-auditable-ai.txt": {
+   "bytes": 228,
+   "sha256": "5109c490ff0f470dc5d71d218c1d6fb2f765a7a1e8a8ff0ffd9807352e5db9ce"
+  },
+  "envs/zai-org__GLM-OCR.txt": {
+   "bytes": 857,
+   "sha256": "f0a01bdac35ff27e091e6adfff669ad41a288bddb708af68d2d69ef609b7c545"
+  },
+  "envs/zapier__AutomationBench.txt": {
+   "bytes": 2106,
+   "sha256": "8db190d8b0fb38f60044336303c466fb4251a543a939425fb37d9bfb1ce3235b"
+  },
+  "envs/zby__commonplace.txt": {
+   "bytes": 950,
+   "sha256": "1282cec3cf87df65f1325d1cdb10a10a696233990b55784fc14feb5b6343bd7a"
+  },
+  "envs/zed123214__kitagent.txt": {
+   "bytes": 1541,
+   "sha256": "5062db77d9cb813e9c3830b00c1e2c2919b6734a54faf46b4d010dfa6aa2c3b5"
+  },
+  "envs/zephel01__CodeRouter.txt": {
+   "bytes": 918,
+   "sha256": "04e392ba186f72d51ee7d959647fbe432c3c5af652aa28d809f243fe486edb81"
+  },
+  "envs/zeroc00I__DontFeedTheAI.txt": {
+   "bytes": 803,
+   "sha256": "d8def11a95cbeaecb0cf905a3fe292ac542a899ea519cb153b97025081faf088"
+  },
+  "envs/zeroweight-ai__ZeroTTS.txt": {
+   "bytes": 582,
+   "sha256": "d95e900c00787bfe97ee9d9d2376613baf7e2dff0466358e9d3ec4912ef28a4d"
+  },
+  "envs/zhengzihaoPKU__RoboECC.txt": {
+   "bytes": 215,
+   "sha256": "5b6a4441684d70df8cca7915b9414828525979c1193a16fd5fabd7cc3306c78f"
+  },
+  "envs/zhinkgit__embeddedskills.txt": {
+   "bytes": 228,
+   "sha256": "f06a04264633c5c8db1600f7482b29e95aee9aeb84237a681f059a66b04ad133"
+  },
+  "envs/zhiwuyazhe-fjr__GZHReader.txt": {
+   "bytes": 482,
+   "sha256": "6b513f7f9f83b1d2153cd6852f4771d420e5e5f5b6152a2bf520f754d7f5a9de"
+  },
+  "envs/zilliztech__vector-graph-rag.txt": {
+   "bytes": 4567,
+   "sha256": "01fb6c5bd10b203ae97b69db114e62af724f287689d2bd5c70532938d596f469"
+  },
+  "envs/zornade__visura-api.txt": {
+   "bytes": 655,
+   "sha256": "95224c1c29af07999751e626ddb3dfe5aae41ef8533b5a9f2029129359adc751"
+  },
+  "envs/zscole__adversarial-spec.txt": {
+   "bytes": 1290,
+   "sha256": "4754fdc7cb39f8954a103d1690b11c3122fa799b0a92eee0c639a562761e7a15"
+  },
+  "envs/zwliJay__jev-forge.txt": {
+   "bytes": 1405,
+   "sha256": "5dd8dfdc447abf7edc63a38f4e5159fd41f8e217a0f5cdc6a19f39d39f8f4b5b"
+  },
+  "envs/zxyasfas__paper_format_agent.txt": {
+   "bytes": 848,
+   "sha256": "15761a99c4edfc36fa16762183d3370b0e97347047b815fb3fd81c7fed901853"
+  },
+  "envs/zylMozart__ClaudeTeam.txt": {
+   "bytes": 202,
+   "sha256": "9527c88650ee1fcc25aff07faf51a8f10c0c7a31beb508a3e72e99c8aba12185"
+  },
+  "envs/zylliondata__ABL2ABC.txt": {
+   "bytes": 356,
+   "sha256": "b23c2f6e628b7a0688735f7629a58f51ed02821e87d8f3a6ea0abcdabbf600a4"
+  },
+  "states/codellama-7b.npy": {
+   "bytes": 2317090944,
+   "sha256": "abaddac7ee5706145340b95cc63e7f26a0264ec8d7cdbd6c88148ee188fec4d7"
+  },
+  "states/deepseek-coder-6.7b.npy": {
+   "bytes": 2230321280,
+   "sha256": "6ede9c26e6143f64f9065232ca50844e97b66f02f692a1b174e74d735a0368a9"
+  },
+  "states/llama31-8b.npy": {
+   "bytes": 2318925952,
+   "sha256": "0ce2e2e672c36b71203d5595beeb661194c9592c4d5ccb2fc246545a11d24b09"
+  },
+  "states/qwen25-coder-7b.npy": {
+   "bytes": 1662029952,
+   "sha256": "6a030bfa7a8665b842be017603d0d878dfbc8c372dabfca3c7f319a3921cc127"
+  },
+  "states/starcoder2-7b.npy": {
+   "bytes": 2491121792,
+   "sha256": "b945c6c4a4f7b96274f208d528df9629bf6face2c08f8aba3e7c8973b6760248"
+  }
+ }
+}
