@@ -8,28 +8,41 @@ released tables, and scripts that recompute every number reported in the paper.
 
 | Part | Where | Size |
 |---|---|---|
-| Tables (one Parquet file per record type and split), `manifest.json` | `release/` in this repository (Git LFS) | 0.8 GB |
-| Everything, including the float16 arrays (`states/`, `attr_states/`) and the tuned lenses (`lenses/`) | Hugging Face dataset `HF_REPO` | 58 GB |
+| All tables, one Parquet file per record type and split, and `manifest.json` (counts and SHA-256 of every file) | `release/` in this repository (four files over 50 MB are in Git LFS) | 0.9 GB |
+| A sample of the float16 state arrays: 10 decision/control tokens and 20 attribute reads per model | `release/sample_states/` | 38 MB |
+| The full state arrays (`states/`, `attr_states/`) and the tuned lenses (`lenses/`) | Hugging Face only: too large for GitHub | 57 GB |
+| Everything above in one place | Hugging Face dataset `mrahman2025/CodeAutopsy`, DOI [10.57967/hf/12055](https://doi.org/10.57967/hf/12055) | 58 GB |
 
-`HF_REPO` is `codeautopsy-anon/CodeAutopsy` while the paper is under review. Load a table
-directly from Hugging Face:
+- **`SCHEMA.md`** describes every table: its key, row counts per split, and each column's
+  type and meaning, with a diagram of how the tables join. `reproduce/schema.py`
+  regenerates it from the Parquet files.
+- **`notebooks/01_tables.ipynb`** loads the tables and follows one target through the
+  dataset: repository, reference code, generations and test outcomes, the located failure
+  and its control, counterfactual pairs and static labels.
+- **`notebooks/02_states.ipynb`** opens the sample arrays: array shapes, the per-layer
+  logit-lens and attribution readings of a decision token and its control, and the
+  stored residual vectors.
+
+The notebooks are saved with their outputs, so they can be read without running them.
+
+The state arrays can also be recomputed exactly from the released prompts, generated
+token ids and pinned model revisions with the replay step of the pipeline
+(`rg5.rq1.replay`, `rg5.rq1.attrprobe capture`; GPU).
+
+Load a table directly from Hugging Face, or download a copy:
 
 ```python
 # pip install datasets
 from datasets import load_dataset
 
-targets = load_dataset("codeautopsy-anon/CodeAutopsy", "targets", split="test")
+targets = load_dataset("mrahman2025/CodeAutopsy", "targets", split="test")
 ```
-
-or download a local copy (the tables alone, or everything):
 
 ```bash
 pip install -U huggingface_hub
-hf download codeautopsy-anon/CodeAutopsy --repo-type dataset --local-dir codeautopsy \
+hf download mrahman2025/CodeAutopsy --repo-type dataset --local-dir codeautopsy \
     --include "data/*" "manifest.json"            # drop --include for the arrays as well
 ```
-
-Every file's size and SHA-256 checksum are in `manifest.json`.
 
 ## Reproducing the numbers in the paper
 
@@ -105,7 +118,9 @@ study/                repository list, split, build recipes, environment failure
 pilot/repos.csv       pilot repositories (part of the training split)
 models.lock.json      pinned model revisions
 tests/                unit tests (CPU): `pytest`
-release/              the released tables (Git LFS)
+release/              the released tables (Git LFS) and a sample of the state arrays
+SCHEMA.md             schema of every table
+notebooks/            notebooks that load and show the tables and the sample states
 reproduce/            paper_numbers.py, learnability.sh and their inputs
 label-check/          human check of the generation labels
 requirements-reproduce.lock   pinned dependencies for reproduce/
